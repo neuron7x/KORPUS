@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2399,
-  "root_sha256": "2d6e5581d7430da60afd1fa1063051020902e42aaf8fa85f335f14c9eed17a18",
+  "file_count": 2400,
+  "root_sha256": "0baaee5f2f2d376073f4ca57c6bf8b3d941cd4422c103b7eb5c4255fefbe930f",
   "files": [
     {
       "path": ".dockerignore",
@@ -6451,8 +6451,8 @@
     },
     {
       "path": "apps/api/tests/test_source_security_producer.py",
-      "bytes": 20305,
-      "sha256": "fbc040988f1ee6383822f87b20fdf5372beb2f50ef0d593aa2bb5e875de3a265",
+      "bytes": 22885,
+      "sha256": "b754190886c72a9968896c76f84657e559c634a458d8363c22046f5984c387e6",
       "mode": "0644"
     },
     {
@@ -9085,8 +9085,8 @@
     },
     {
       "path": "config/operations/module-budget.json",
-      "bytes": 818948,
-      "sha256": "6872e75271b98dba74d619ed76d47a6ceb2133e1044953f200c416b2498d0463",
+      "bytes": 819159,
+      "sha256": "b5511fa7be47ee69cbfdf53bef6335d8b84dfd017a8e5b55266fe5b709523d7f",
       "mode": "0644"
     },
     {
@@ -10849,8 +10849,8 @@
     },
     {
       "path": "docs/source-security-evidence.md",
-      "bytes": 28510,
-      "sha256": "8a51630236fee8c9d2a992d26c21d2838f73bd25ebdae2167cb5a2409658f187",
+      "bytes": 28693,
+      "sha256": "d1709cffea9b502ebefe466b1b9b701f7c6712346b79e8b5e88e7a4278cb13b1",
       "mode": "0644"
     },
     {
@@ -13765,8 +13765,8 @@
     },
     {
       "path": "scripts/run_source_security.py",
-      "bytes": 5423,
-      "sha256": "6b82098da1ea8628538c2cc8a675e807cc03f59dbc384e73011ab88e50aee033",
+      "bytes": 4965,
+      "sha256": "31d576ad2ea69314cded128d45c0df25b1796cf3517b6ee3c9948ac1b34c6636",
       "mode": "0755"
     },
     {
@@ -14007,6 +14007,12 @@
       "path": "scripts/source_security_native.py",
       "bytes": 2847,
       "sha256": "1b9a1ce17b199e77a8c3160386064fc0ca14347f465504ed8cae10be76cb1093",
+      "mode": "0644"
+    },
+    {
+      "path": "scripts/source_security_publication.py",
+      "bytes": 3712,
+      "sha256": "d7e5d969c446facdc6ad708ec85cba4a22f110e22bbe974f8417d637d04dbdeb",
       "mode": "0644"
     },
     {

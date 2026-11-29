@@ -56,9 +56,10 @@ are unchanged. The corrected merge-patch scope is specified below.
 
 ## Native reports and receipt
 
-The v2 artifact `source-security-evidence-${run_attempt}` has exactly eight members.
-These are generated at the paths below; the upload stores each basename at the
-artifact root:
+A successful v2 artifact `source-security-evidence-${run_attempt}` has exactly
+eight members. Scanners write into a private runner directory. Only verified
+captured bytes are copied to the paths below. The upload stores each basename
+at the artifact root:
 
 | Generated output path | Meaning |
 | --- | --- |
@@ -107,10 +108,11 @@ earlier scanner fails. The producer
 writes PASS only after all five exact integer exit codes are zero, all seven
 native outputs satisfy their semantics, and source remains unchanged. An absent
 scanner, timeout, stale output directory, malformed output, partial package
-census, or source mutation refuses admission. Native JSON and the original
-Gitleaks log are bound in the evidence artifact; the other logs and CPU profile
-remain diagnostic outputs. Failed jobs cannot become
-positive evidence through the `always()` upload step.
+census, or source mutation refuses admission. On scanner failure, the only published
+file is a refusal receipt with schema `korpus.source-security-diagnostics.v1`.
+Bounded hashes, sizes, fixed exit codes and recognized log signals survive.
+Native findings, logs, profiles and free-form errors stay in the private runner
+directory. The `always()` upload cannot grant admission to a failed run.
 
 The unit suite uses explicitly neutral native-format fixtures to falsify
 admission boundaries. These tests do not prove that hosted scanners executed.
@@ -323,9 +325,9 @@ garbage-collector setting, image, rule or baseline is changed.
 Gitleaks receives `--diagnostics cpu --diagnostics-dir /output/gitleaks-profile`.
 Its pinned [diagnostic implementation](https://github.com/gitleaks/gitleaks/blob/v8.30.1/cmd/diagnostics.go)
 writes `cpu.pprof` in that directory and finalizes CPU profiling when the command's
-normal completion/error handler runs. The dedicated path
-`var/source-security/gitleaks-profile/cpu.pprof` is uploaded with the diagnostic
-logs, outside the eight-member v2 evidence artifact. It cannot replace a
+normal completion/error handler runs. The profile stays in the private scanner
+output directory.
+A refusal receipt records its bounded size and SHA-256 when present. It cannot replace a
 native report, a zero exit, source identity, or verified cleanup. An abrupt parent
 timeout or job cancellation may prevent profile finalization; a missing or partial
 profile is not a successful scan. CPU-only profiling enables neither an HTTP

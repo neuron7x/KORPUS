@@ -13,11 +13,12 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "apps/api/src")]
+
+from source_security_publication import publish  # noqa: E402
 
 from scripts.coverage_execution_contract import SOURCE_INPUTS, snapshot, write_json  # noqa: E402
 from scripts.source_security_commands import scanner_commands  # noqa: E402
@@ -25,7 +26,6 @@ from scripts.source_security_contract import (  # noqa: E402
     EXECUTION_NAMES,
     OUTPUT_MEMBERS,
     PIP_AUDIT_VERSION,
-    SCHEMA,
     expected_tools,
     require,
     validate_outputs,
@@ -38,7 +38,6 @@ from scripts.source_security_native import read_native_log  # noqa: E402
 from scripts.source_security_source import (  # noqa: E402
     admit_source,
     freeze_source,
-    runner_temporary,
     verify_frozen_source,
     verify_source_after,
 )
@@ -77,7 +76,7 @@ def _outputs(output: Path) -> dict[str, bytes]:
 
 def _scan(
     root: Path, scanner_python: Path, output: Path, temporary: Path, receipt: dict[str, Any]
-) -> None:
+) -> dict[str, bytes]:
     verify_scanner_python(scanner_python, root)
     require(trusted_executable("/usr/bin/docker") is not None, "trusted Docker CLI unavailable")
     before, files = admit_source(root)
@@ -110,21 +109,14 @@ def _scan(
     )
     validate_outputs(members, source)
     receipt["status"] = "PASS"
+    return members
 
 
 def produce(root: Path, scanner_python: Path) -> dict[str, Any]:
-    output = root / "var/source-security"
-    output.mkdir(parents=True, exist_ok=False)
-    receipt: dict[str, Any] = {"schema": SCHEMA, "status": "FAIL", "production_authorized": False}
-    try:
-        with TemporaryDirectory(
-            prefix="korpus-source-security-", dir=runner_temporary(root)
-        ) as directory:
-            _scan(root, scanner_python, output, Path(directory), receipt)
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        receipt["error"] = f"{type(error).__name__}: {error}"
-    write_json(output / "source-security-receipt.json", receipt)
-    return receipt
+    return publish(
+        root,
+        lambda output, temporary, receipt: _scan(root, scanner_python, output, temporary, receipt),
+    )
 
 
 def main() -> int:

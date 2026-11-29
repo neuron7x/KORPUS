@@ -123,10 +123,17 @@ def test_complete_fixture_execution_is_bound_and_only_writes_generated_paths(
     assert receipt["source_tree_oid"] == "b" * 40
     assert receipt["source_after_sha256"] == receipt["source_before"]["sha256"]
     assert len(receipt["artifacts"]) == 7
-    assert (
-        json.loads((root / "var/source-security/source-security-receipt.json").read_bytes())
-        == receipt
-    )
+    output = root / "var/source-security"
+    assert {path.name for path in output.iterdir()} == {
+        *OUTPUT_MEMBERS,
+        "source-security-receipt.json",
+    }
+    assert json.loads((output / "source-security-receipt.json").read_bytes()) == receipt
+    for name in OUTPUT_MEMBERS:
+        assert (
+            hashlib.sha256((output / name).read_bytes()).hexdigest()
+            == (receipt["artifacts"][name]["sha256"])
+        )
     for path in root.rglob("*"):
         if path.is_file() and not path.is_relative_to(root / "var"):
             assert before[path.relative_to(root)] == path.read_bytes()
@@ -168,6 +175,45 @@ def test_source_change_missing_output_or_native_finding_refuses_pass(
     assert receipt["status"] == "FAIL"
     assert state["calls"] == list(EXECUTION_NAMES)
     assert receipt["error"]
+
+
+def test_failed_producer_exposes_only_structural_refusal_to_all_upload_paths(
+    prepared: tuple[Path, dict[str, Any]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, state = prepared
+    state["exit_code"] = 1
+    original = producer.execute
+    marker = "neutral private diagnostic context"
+    native_log = f"WRN context deadline exceeded: {marker}\n".encode()
+    report = json.dumps([{"Secret": "REDACTED", "Match": marker, "RuleID": marker, "File": marker}])
+
+    def execute(tool: str, command: list[str], output: Path, cwd: Path) -> dict[str, Any]:
+        outcome = original(tool, command, output, cwd)
+        assert not output.is_relative_to(root)
+        if tool == "gitleaks":
+            (output / "gitleaks.log").write_bytes(native_log)
+            (output / "gitleaks.json").write_text(report)
+            profile = output / "gitleaks-profile/cpu.pprof"
+            profile.parent.mkdir()
+            profile.write_bytes(marker.encode())
+            outcome["command"] = [marker]
+        return outcome
+
+    monkeypatch.setattr(producer, "execute", execute)
+    receipt = producer.produce(root, Path("/external/scanner/python"))
+    assert receipt["status"] == "FAIL"
+    output = root / "var/source-security"
+    assert {path.name for path in output.iterdir()} == {"source-security-receipt.json"}
+    data = (output / "source-security-receipt.json").read_bytes()
+    assert marker.encode() not in data
+    refusal = json.loads(data)
+    assert refusal["status"] == "FAIL" and refusal["production_authorized"] is False
+    assert refusal["exit_codes"] == {tool: int(tool == "gitleaks") for tool in EXECUTION_NAMES}
+    members = refusal["members"]
+    assert members["gitleaks.log"]["source_sha256"] == hashlib.sha256(native_log).hexdigest()
+    assert members["gitleaks.log"]["log_signals"]["native_deadline_message_observed"] is True
+    assert members["gitleaks.json"]["finding_count"] == 1
+    assert members["gitleaks-profile/cpu.pprof"]["raw_content_exported"] is False
 
 
 def test_stale_output_directory_cannot_be_reused(prepared: tuple[Path, dict[str, Any]]) -> None:
@@ -398,7 +444,10 @@ def test_zero_exit_native_input_error_refuses_producer_pass(
     receipt = producer.produce(root, Path("/external/scanner/python"))
     assert receipt["status"] == "FAIL" and "input error" in receipt["error"]
     assert receipt["executions"][0]["exit_code"] == 0
-    assert (root / "var/source-security/gitleaks.log").read_bytes() == raw
+    output = root / "var/source-security"
+    assert not (output / "gitleaks.log").exists()
+    failure = json.loads((output / "source-security-receipt.json").read_bytes())
+    assert failure["members"]["gitleaks.log"]["source_sha256"] == hashlib.sha256(raw).hexdigest()
     assert receipt["artifacts"]["gitleaks.log"]["sha256"] == hashlib.sha256(raw).hexdigest()
 
 
@@ -435,11 +484,14 @@ def test_producer_requires_positive_reported_native_census(
     monkeypatch.setattr(producer, "execute", execute)
     receipt = producer.produce(root, Path("/external/scanner/python"))
     assert receipt["executions"][0]["exit_code"] == 0
-    assert (root / "var/source-security/gitleaks.json").read_bytes() == b"[]"
     assert receipt["artifacts"]["gitleaks.log"]["sha256"] == hashlib.sha256(raw).hexdigest()
     assert receipt["status"] == expected_status
+    findings = root / "var/source-security/gitleaks.json"
     if expected_status == "FAIL":
+        assert not findings.exists()
         assert "complete success summary" in receipt["error"]
+    else:
+        assert findings.read_bytes() == b"[]"
 
 
 def test_producer_hashes_and_validates_the_same_captured_native_log_bytes(
