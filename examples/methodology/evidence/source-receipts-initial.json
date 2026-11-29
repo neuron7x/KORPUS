@@ -1,0 +1,131 @@
+[
+  {
+    "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+    "checked_utc": "2026-11-29T19:39:44.365184+00:00",
+    "http": 200,
+    "effective_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+    "bytes": 41052,
+    "mime": "text/html",
+    "content_sha256": "c3217ab46c28b5726a55b2b2017e68f6f35bb8d396018406fc582b581e2f8603"
+  },
+  {
+    "url": "https://docs.python.org/3.12/library/statistics.html",
+    "checked_utc": "2026-11-29T19:39:44.365882+00:00",
+    "http": 200,
+    "effective_url": "https://docs.python.org/3.12/library/statistics.html",
+    "bytes": 148592,
+    "mime": "text/html",
+    "content_sha256": "d352eb46f10a3c30aae7e8108ca24dd0ded58158462d06ba724b150fb1f1da5f"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/autocopl.htm",
+    "checked_utc": "2026-11-29T19:39:44.366419+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/handbook/eda/section3/autocopl.htm",
+    "bytes": 15537,
+    "mime": "text/html",
+    "content_sha256": "eb847911ad8e0b44f1abf806be8042dd030764d0177cd31d9e28bce9e5229c8d"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm",
+    "checked_utc": "2026-11-29T19:39:44.366830+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm",
+    "bytes": 10302,
+    "mime": "text/html",
+    "content_sha256": "fe554fd52f8aef57605fa0c095798bd236bca66d9123a4bbf523847fc4e343d2"
+  },
+  {
+    "url": "https://scikit-learn.org/1.8/modules/model_evaluation.html",
+    "checked_utc": "2026-11-29T19:39:44.367324+00:00",
+    "http": 200,
+    "effective_url": "https://scikit-learn.org/1.8/modules/model_evaluation.html",
+    "bytes": 435098,
+    "mime": "text/html",
+    "content_sha256": "18e1fc77450ad2529302c6366d31c77a39f3bd887653303dcca67d40f657eb16"
+  },
+  {
+    "url": "https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf",
+    "checked_utc": "2026-11-29T19:39:44.367742+00:00",
+    "http": 200,
+    "effective_url": "https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf",
+    "bytes": 9760071,
+    "mime": "application/pdf",
+    "content_sha256": "18cbba9643aa2b8a89b332f208512daf31c660248364c7ce1cefd24ef3176caf"
+  },
+  {
+    "url": "https://unstats.un.org/capacity-development/handbook/chapters/Chapter9_Handbook_2025A_202505.pdf",
+    "checked_utc": "2026-11-29T19:39:44.368346+00:00",
+    "http": 200,
+    "effective_url": "https://unstats.un.org/capacity-development/handbook/chapters/Chapter9_Handbook_2025A_202505.pdf",
+    "bytes": 2946620,
+    "mime": "application/pdf",
+    "content_sha256": "89ef1c0a8d421ce57973b1851be50c040a4cce807ea39998df208f019900c049"
+  },
+  {
+    "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf/f0e1ad45-d337-bbeb-53a6-15fe649d0ff1?download=true&version=1.8",
+    "checked_utc": "2026-11-29T19:39:44.368790+00:00",
+    "http": 200,
+    "effective_url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf/f0e1ad45-d337-bbeb-53a6-15fe649d0ff1?download=true&version=1.8",
+    "bytes": 4019623,
+    "mime": "application/pdf",
+    "content_sha256": "8a603e99d236a65d771f38b6dcf627953146fe023a5266b3307681ada30f4fe7"
+  },
+  {
+    "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf/fcf090b2-04e6-88cc-1149-c3e029ad8232",
+    "checked_utc": "2026-11-29T19:39:44.881378+00:00",
+    "http": 200,
+    "effective_url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf/fcf090b2-04e6-88cc-1149-c3e029ad8232",
+    "bytes": 3503078,
+    "mime": "application/pdf",
+    "content_sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a"
+  },
+  {
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+    "checked_utc": "2026-11-29T19:39:44.998692+00:00",
+    "http": 200,
+    "effective_url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+    "bytes": 17921,
+    "mime": "text/html",
+    "content_sha256": "58f9357a41d9a9eeb01ef589193f274c5c8a4df87022264a6a17e95113850560"
+  },
+  {
+    "url": "https://www.nationalacademies.org/read/25303/chapter/6",
+    "checked_utc": "2026-11-29T19:39:45.237621+00:00",
+    "direct_access_failure": "HTTPError",
+    "http": 403
+  },
+  {
+    "url": "https://www.nationalacademies.org/read/25303/chapter/7",
+    "checked_utc": "2026-11-29T19:39:45.382020+00:00",
+    "direct_access_failure": "HTTPError",
+    "http": 403
+  },
+  {
+    "url": "https://www.w3.org/TR/prov-overview/",
+    "checked_utc": "2026-11-29T19:39:45.543299+00:00",
+    "http": 200,
+    "effective_url": "https://www.w3.org/TR/prov-overview/",
+    "bytes": 34025,
+    "mime": "text/html",
+    "content_sha256": "fc45beed479aef763da4dd6e11d1f92e0e7b91e9c19c30a0ed9ba279de36b556"
+  },
+  {
+    "url": "https://www.w3.org/TR/skos-reference/",
+    "checked_utc": "2026-11-29T19:39:45.703335+00:00",
+    "http": 200,
+    "effective_url": "https://www.w3.org/TR/skos-reference/",
+    "bytes": 227150,
+    "mime": "text/html",
+    "content_sha256": "3aa00cd16ee4d86d3a19b75501bb317d0b0c134e1f4029e9f3098c4dd3669e4c"
+  },
+  {
+    "url": "https://www.w3.org/TR/vocab-dcat-3/",
+    "checked_utc": "2026-11-29T19:39:45.709207+00:00",
+    "http": 200,
+    "effective_url": "https://www.w3.org/TR/vocab-dcat-3/",
+    "bytes": 664822,
+    "mime": "text/html",
+    "content_sha256": "068b43f7814525ea784b7d565ada8de2b4538f5377517c4f0ec9b162a34dedfb"
+  }
+]

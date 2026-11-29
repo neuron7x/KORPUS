@@ -1,0 +1,123 @@
+import { normalize, prepareCorpus } from './corpus.mjs';
+
+const get = id => document.getElementById(id);
+const form = get('question-form');
+const question = get('question');
+const state = get('result-state');
+const answer = get('answer');
+const topics = get('topics');
+const filter = get('topic-filter');
+const topicSearch = get('topic-search');
+const announcement = get('announcement');
+const initial = 'Оберіть приклад або введіть своє запитання.';
+const noMatch = 'Для цього запитання в демо немає підтвердженої відповіді. Оберіть приклад зі списку.';
+const noLink = 'За цим посиланням немає відповіді. Оберіть приклад зі списку.';
+const evidenceLabels = {
+  SIX_PREDICATES_TRUE: 'Шість предикатів виконано',
+  PROVISIONAL: 'Попередня оцінка',
+  SOURCE_NOTE: 'Відповідь за джерелом'
+};
+
+function show(card, missing) {
+  answer.hidden = !card;
+  state.hidden = Boolean(card);
+  for (const button of topics.querySelectorAll('button')) {
+    if (button.dataset.card === card?.id) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  }
+  if (!card) {
+    state.textContent = missing;
+    announcement.textContent = missing;
+    return;
+  }
+
+  get('evidence-state').textContent = evidenceLabels[card.evidence];
+  get('permalink').href = '#' + card.id;
+  get('answer-title').textContent = card.title;
+  get('answer-text').textContent = card.answer;
+  get('answer-boundary').textContent = card.boundary;
+  get('citations').replaceChildren(...card.citations.map(citation => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = citation.url;
+    link.rel = 'noreferrer';
+    link.textContent = citation.title;
+    item.append(link, ' · ' + citation.locator);
+    return item;
+  }));
+  announcement.textContent = 'Відповідь доступна. ' + card.title;
+}
+
+function updateUrl(card) {
+  const url = new URL(location.href);
+  url.search = '';
+  url.hash = card?.id ?? '';
+  if (url.href !== location.href) history.pushState(null, '', url);
+}
+
+form.addEventListener('submit', event => event.preventDefault());
+
+try {
+  const response = await fetch('./data.json', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!response.ok) throw new Error('Дані недоступні');
+  const corpus = prepareCorpus(await response.json());
+
+  for (const card of corpus.topics) {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    const label = document.createElement('span');
+    const arrow = document.createElement('span');
+    button.type = 'button';
+    button.dataset.card = card.id;
+    item.dataset.category = card.category;
+    item.dataset.search = [card.title, card.question, ...card.aliases].map(normalize).join(' ');
+    label.textContent = card.question;
+    arrow.textContent = '↗';
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(label, arrow);
+    button.addEventListener('click', () => {
+      question.value = card.question;
+      updateUrl(card);
+      show(card);
+    });
+    item.append(button);
+    topics.append(item);
+  }
+
+  const updateTopics = () => {
+    const query = normalize(topicSearch.value);
+    const words = query ? query.split(' ') : [];
+    let count = 0;
+    for (const item of topics.children) {
+      const categoryMatch = !filter.value || filter.value === item.dataset.category;
+      const textMatch = words.every(word => item.dataset.search.includes(word));
+      item.hidden = !categoryMatch || !textMatch || topicSearch.value.length > 240;
+      if (!item.hidden) count += 1;
+    }
+    get('topic-count').textContent = count ? `Питань у покажчику: ${count}` : 'За цим фільтром питань немає.';
+  };
+  filter.addEventListener('change', updateTopics);
+  topicSearch.addEventListener('input', updateTopics);
+  filter.disabled = false;
+  topicSearch.disabled = false;
+  updateTopics();
+
+  form.addEventListener('submit', () => {
+    const card = corpus.answer(question.value);
+    updateUrl(card);
+    show(card, noMatch);
+  });
+
+  const fromLink = () => {
+    const card = corpus.card(location.hash.slice(1));
+    question.value = card?.question ?? '';
+    show(card, location.hash ? noLink : initial);
+  };
+  window.addEventListener('hashchange', fromLink);
+  window.addEventListener('popstate', fromLink);
+  question.disabled = false;
+  get('submit').disabled = false;
+  fromLink();
+} catch {
+  show(null, 'Демо тимчасово недоступне. Оновіть сторінку, щоб повторити завантаження.');
+}

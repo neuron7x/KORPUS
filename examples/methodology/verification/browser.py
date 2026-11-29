@@ -1,0 +1,74 @@
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+import sys
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, template, *args):
+        pass
+
+
+def smoke(page, url, cards):
+    errors, outside = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda request: outside.append(request.url) if not request.url.startswith(url) else None)
+    page.goto(url + "#n04-3")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n04-3")
+    expect(page.locator("#topics button:visible")).to_have_count(35)
+    query = page.get_by_label("Запитання", exact=True)
+    for card in cards:
+        query.fill(card["question"])
+        query.press("Enter")
+        expect(page.locator("#permalink")).to_have_attribute("href", "#" + card["id"])
+        expect(page.locator("#answer-title")).to_have_text(card["title"])
+        expect(page.locator("#citations a")).to_have_count(len(card["citations"]))
+    query.fill(cards[0]["question"].ljust(240) + " сторонній текст")
+    query.press("Enter")
+    expect(page.locator("#answer")).to_be_hidden()
+    expect(page.locator("#result-state")).to_contain_text("немає підтвердженої відповіді")
+    page.get_by_label("Розділ").select_option("metrology")
+    expect(page.locator("#topics button:visible")).to_have_count(5)
+    page.get_by_label("Фільтр за словами").fill("квадратні")
+    expect(page.locator("#topics button:visible")).to_have_count(1)
+    page.locator("#topics button:visible").click()
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n05-1")
+    page.go_back()
+    expect(page.locator("#answer")).to_be_hidden()
+    page.go_forward()
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n05-1")
+    if errors or outside:
+        raise ValueError({"page_errors": errors, "unexpected_requests": outside})
+    if not page.evaluate("document.documentElement.scrollWidth <= innerWidth"):
+        raise ValueError("horizontal overflow")
+
+
+def main():
+    offline = Path(sys.argv[1]).resolve().as_uri()
+    cards = json.loads((ROOT / "demo/docs/data.json").read_text())["cards"]
+    handler = partial(QuietHandler, directory=ROOT / "demo/docs")
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+            for mode, url, width in [("HTTP", f"http://127.0.0.1:{server.server_port}/", 1440),
+                                     ("offline", offline, 390)]:
+                page = browser.new_page(viewport={"width": width, "height": 940})
+                smoke(page, url, cards)
+                print(f"{mode}: 35/35 cards, abstention, filter, history, no extra resource requests")
+                page.close()
+            browser.close()
+        finally:
+            server.shutdown()
+
+
+if __name__ == "__main__":
+    main()
