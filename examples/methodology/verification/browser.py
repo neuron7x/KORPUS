@@ -1,0 +1,111 @@
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+import sys
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, template, *args):
+        pass
+
+
+def smoke(page, url, cards):
+    errors, outside = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda request: outside.append(request.url) if not request.url.startswith(url) else None)
+    page.goto(url + "#n04-3")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n04-3")
+    expect(page.locator("#topics button:visible")).to_have_count(63)
+    query = page.get_by_label("Запитання", exact=True)
+    for card in cards:
+        query.fill(card["question"])
+        query.press("Enter")
+        expect(page.locator("#permalink")).to_have_attribute("href", "#" + card["id"])
+        expect(page.locator("#answer-title")).to_have_text(card["title"])
+        expect(page.locator("#citations a")).to_have_count(len(card["citations"]))
+    query.fill(cards[0]["question"].ljust(240) + " сторонній текст")
+    query.press("Enter")
+    expect(page.locator("#answer")).to_be_hidden()
+    expect(page.locator("#result-state")).to_contain_text("немає підтвердженої відповіді")
+    query.fill("Детальніше про автокореляція")
+    query.press("Enter")
+    expect(page.locator("#related")).to_be_visible()
+    expect(page.locator("#answer")).to_be_hidden()
+    page.locator("#related-list button").first.click()
+    expect(page.locator("#answer")).to_be_visible()
+    for number in range(1, 8):
+        key = f"n{number:02}"
+        page.locator(f"#demo-route button[data-route={key}]").click()
+        expect(page.locator("#permalink")).to_have_attribute("href", "#" + key)
+    query.fill("позапрограмний артефакт")
+    query.press("Enter")
+    expect(page.locator("#related")).to_be_hidden()
+    expect(page.locator("#answer")).to_be_hidden()
+    page.get_by_label("Розділ").select_option("metrology")
+    expect(page.locator("#topics button:visible")).to_have_count(9)
+    page.get_by_label("Фільтр за словами").fill("квадратні")
+    expect(page.locator("#topics button[data-card=n05-1]")).to_be_visible()
+    page.locator("#topics button[data-card=n05-1]").click()
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n05-1")
+    page.go_back()
+    expect(page.locator("#answer")).to_be_hidden()
+    page.go_forward()
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n05-1")
+    page.get_by_role("button", name="Скинути").click()
+    expect(page.locator("#topics button:visible")).to_have_count(63)
+    expect(page.get_by_label("Фільтр за словами")).to_be_focused()
+    open_present = page.get_by_role("button", name="Режим показу")
+    open_present.click()
+    expect(page.locator("body")).to_have_class("presentation")
+    expect(page.locator("#question-form")).to_be_hidden()
+    expect(page.locator("#present-step")).to_have_text("5 / 7")
+    expect(page.locator("#demo-route button[data-route=n05]")).to_have_attribute("aria-current", "step")
+    page.keyboard.press("ArrowRight")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n06")
+    expect(page.locator("#answer")).to_have_attribute("data-evidence", "PROVISIONAL")
+    page.get_by_role("button", name="Далі", exact=True).click()
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n07")
+    expect(page.get_by_role("button", name="Далі", exact=True)).to_be_disabled()
+    page.keyboard.press("ArrowRight")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n07")
+    page.keyboard.press("ArrowLeft")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n06")
+    page.keyboard.press("Escape")
+    expect(page.locator("#question-form")).to_be_visible()
+    expect(open_present).to_be_focused()
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n06")
+    if errors or outside:
+        raise ValueError({"page_errors": errors, "unexpected_requests": outside})
+    if not page.evaluate("document.documentElement.scrollWidth <= innerWidth"):
+        raise ValueError("horizontal overflow")
+
+
+def main():
+    offline = Path(sys.argv[1]).resolve().as_uri()
+    cards = json.loads((ROOT / "demo/docs/data.json").read_text())["cards"]
+    handler = partial(QuietHandler, directory=ROOT / "demo/docs")
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+            for mode, url, width in [("HTTP", f"http://127.0.0.1:{server.server_port}/", 1440),
+                                     ("offline", offline, 390)]:
+                page = browser.new_page(viewport={"width": width, "height": 940})
+                smoke(page, url, cards)
+                print(f"{mode}: 63/63 cards, abstention, filter/reset, history, keyboard presentation, no extra resource requests")
+                page.close()
+            browser.close()
+        finally:
+            server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

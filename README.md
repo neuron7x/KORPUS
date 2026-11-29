@@ -4,6 +4,10 @@ KORPUS is a bounded-evidence, multi-tenant knowledge/inference system with fail-
 
 **Authoritative start:** `README_FIRST.md`.
 
+## Methodology demo
+
+[Open the public demo](https://neuron7x.github.io/KORPUS/) or [run it locally](examples/methodology/README.md). The demo presents 63 source-linked questions across seven civilian data-methodology topics.
+
 ## Private laptop pilot
 
 For one owner and three to five invited readers, start with the dedicated local-storage
