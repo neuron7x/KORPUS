@@ -9,6 +9,9 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,8 +42,6 @@ def test_the_declaration_comes_from_the_state_registry() -> None:
 
 def test_the_named_branch_actually_exists_in_this_repository() -> None:
     """Оголошення, яке нічого не називає в реальності, гірше за відсутнє."""
-    import subprocess
-
     if workspace_kind(ROOT) == EPHEMERAL_CHECKOUT:
         pytest.skip(NO_SUBJECT)
     branches = subprocess.run(
@@ -77,3 +78,105 @@ def test_a_registry_that_names_a_branch_is_accepted(tmp_path: Path) -> None:
     (tmp_path / REGISTRY).write_text('{"canonical_branch": "release/x"}', encoding="utf-8")
 
     assert canonical_branch(tmp_path) == "release/x"
+
+
+def _git(root: Path, *args: str) -> str:
+    return subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "-c",
+            "user.name=Clean Clone Fixture",
+            "-c",
+            "user.email=clean-clone@example.invalid",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+@pytest.mark.parametrize(
+    "source_ref", ["local", "tracked", "missing", "invalid", "newline", "blob"]
+)
+def test_topic_clean_clone_preserves_the_declared_subject(tmp_path: Path, source_ref: str) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    _git(source, "init", "-q", "-b", "topic")
+    (source / "scripts").mkdir()
+    for file in ("verify_clean_clone.sh", "canonical_declaration.py"):
+        shutil.copyfile(ROOT / "scripts" / file, source / "scripts" / file)
+    (source / REGISTRY.parent).mkdir(parents=True)
+    branch = "release/canonical"
+    declared = {"invalid": "../invalid", "newline": branch + "\n"}.get(source_ref, branch)
+    (source / REGISTRY).write_text(json.dumps({"canonical_branch": declared}), encoding="utf-8")
+    (source / "apps/api").mkdir(parents=True)
+    (source / "apps/api/payload").write_text("canonical\n", encoding="utf-8")
+    (source / "Makefile").write_text(
+        "probe:\n"
+        '\ttest "$$(git rev-parse HEAD)" = "$$EXPECTED_SUBJECT"\n'
+        f'\ttest "$$(git show-ref --verify --hash refs/heads/{branch})" = "$$EXPECTED_CANONICAL"\n'
+        '\ttest "$$(cat apps/api/payload)" = topic\n'
+        "\ttouch exercised\n",
+        encoding="utf-8",
+    )
+    _git(source, "add", ".")
+    _git(source, "commit", "-qm", "common subject")
+    common = _git(source, "rev-parse", "HEAD")
+    _git(source, "commit", "--allow-empty", "-qm", "canonical subject")
+    canonical = _git(source, "rev-parse", "HEAD")
+    if source_ref in {"local", "tracked", "newline"}:
+        prefix = "refs/remotes/origin" if source_ref == "tracked" else "refs/heads"
+        _git(source, "update-ref", f"{prefix}/{branch}", canonical)
+    elif source_ref == "missing":
+        _git(source, "update-ref", f"refs/tags/{branch}", canonical)
+    elif source_ref == "blob":
+        blob = _git(source, "hash-object", "-w", "apps/api/payload")
+        _git(source, "update-ref", f"refs/remotes/origin/{branch}", blob)
+    _git(source, "reset", "--hard", common)
+    (source / "apps/api/payload").write_text("topic\n", encoding="utf-8")
+    _git(source, "commit", "-qam", "topic subject")
+    candidate = _git(source, "rev-parse", "HEAD")
+    assert canonical != candidate
+    if source_ref == "local":
+        _git(source, "update-ref", f"refs/remotes/origin/{branch}", candidate)
+    (source / REGISTRY).write_text('{"canonical_branch":"uncommitted"}', encoding="utf-8")
+    (source / "canonical_declaration.py").write_text(
+        'NOTE = "untracked caller module"\n', encoding="utf-8"
+    )
+
+    target = tmp_path / "clone"
+    report = tmp_path / "clean-clone.json"
+    completed = subprocess.run(
+        ["bash", str(source / "scripts/verify_clean_clone.sh"), str(target)],
+        cwd=source,
+        env={
+            **os.environ,
+            "GATES": "probe",
+            "CLEAN_CLONE_REPORT": str(report),
+            "EXPECTED_SUBJECT": candidate,
+            "EXPECTED_CANONICAL": canonical,
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    receipt = json.loads(report.read_text(encoding="utf-8"))
+    assert receipt["commit"] == _git(target, "rev-parse", "HEAD") == candidate
+    if source_ref in {"local", "tracked"}:
+        assert completed.returncode == receipt["exit_code"] == 0, completed.stderr
+        assert receipt["status"] == "PASS"
+        assert _git(target, "show-ref", "--verify", "--hash", f"refs/heads/{branch}") == canonical
+        assert (target / "exercised").is_file()
+    else:
+        assert completed.returncode == receipt["exit_code"] == 1, completed.stderr
+        assert receipt["status"] == "FAIL"
+        assert "canonical branch" in completed.stderr
+        assert not (target / "exercised").exists()
