@@ -37,6 +37,41 @@ def test_sentence_offsets_preserve_decimals_abbreviations_and_rows():
     assert any("37,5 °C" in sentence for sentence, _, _ in segments)
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("  ITU-T G.652. Наступне речення.", ["ITU-T G.652.", "Наступне речення."]),
+        ("Значення 4.25.", ["Значення 4.25."]),
+        ("Значення ٤.٢.", ["Значення ٤.٢."]),
+        ("Значення ².³.", ["Значення ².³."]),
+        ("Маркер X. Наступне речення.", ["Маркер X.", "Наступне речення."]),
+        ("Перший абзац\n2. Другий абзац.", ["Перший абзац", "2.", "Другий абзац."]),
+    ],
+)
+def test_dotted_identifier_sentence_offsets(text: str, expected: list[str]) -> None:
+    segments = segment_sentences(text)
+    assert [sentence for sentence, _, _ in segments] == expected
+    assert all(text[start:end] == sentence for sentence, start, end in segments)
+
+
+def test_dotted_standard_identifier_answers_with_a_full_quote(client):
+    sentence = (
+        "Рекомендація ITU-T G.652 описує характеристики класу "
+        "одномодового телекомунікаційного волокна та кабелю."
+    )
+    result = ingest_text(client, text=sentence + "\n\nАрхівний опис оновлюється щороку.")
+    approve(client, result["version"]["id"])
+
+    answer = client.post("/v1/answers", json={"text": "Що описує ITU-T G.652?"}).json()
+    assert answer["status"] == "answered", answer["decision_reason"]
+    quote = next(citation for citation in answer["citations"] if citation["quote"] == sentence)
+    source = client.get(f"/v1/spans/{quote['span_id']}")
+    assert source.status_code == 200
+    span = source.json()
+    assert span["version_id"] == quote["version_id"] == result["version"]["id"]
+    assert span["text"][quote["quote_start"] : quote["quote_end"]] == sentence
+
+
 def test_numeric_unit_conflicts_are_detected_across_exactly_convertible_units():
     assert (
         contradiction_reason("Тиск має бути 120 кПа.", "Тиск має бути 140 кПа.")

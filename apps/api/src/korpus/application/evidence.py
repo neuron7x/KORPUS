@@ -175,14 +175,13 @@ def segment_sentences(text: str) -> list[tuple[str, int, int]]:
         if char in _SENTENCE_END:
             prefix = text[max(start, index - 12) : index + 1].strip().casefold()
             token = prefix.split()[-1] if prefix.split() else ""
-            decimal = (
+            previous = text[max(0, index - 2) : index]
+            internal_dot = (
                 char == "."
-                and index > 0
-                and index + 1 < length
-                and text[index - 1].isdigit()
-                and text[index + 1].isdigit()
+                and text[index + 1 : index + 2].isdigit()
+                and any((previous[-1:].isdigit(), re.fullmatch(r"(?:\W|^)[A-Z]", previous)))
             )
-            boundary = not decimal and token not in _ABBREVIATIONS
+            boundary = not internal_dot and token not in _ABBREVIATIONS
         elif char == "\n":
             next_chunk = text[index + 1 : index + 12]
             boundary = (
