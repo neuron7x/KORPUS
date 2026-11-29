@@ -3,7 +3,7 @@
   "kind": "source",
   "manifest_self_excluded": true,
   "file_count": 2320,
-  "root_sha256": "24c5dc37fe01503e347ef33ab8923655ceeb607ecee9599d639e65b891ec821e",
+  "root_sha256": "a40f7889ad7029972481a28ef744dd5cdbd1361a7f15c6a09e4fae29937017e2",
   "files": [
     {
       "path": ".dockerignore",
@@ -1237,8 +1237,8 @@
     },
     {
       "path": "apps/api/src/korpus/application/corpus_read_context.py",
-      "bytes": 4331,
-      "sha256": "594cbf778a13f7cf2e6747f453a2dd4f69e3b7840d09bb7fabc775ff4c42be06",
+      "bytes": 4530,
+      "sha256": "af5c93a4c5f478fe8a507443deefd53faaceae0ccea8214b39ee7e45c3a58c11",
       "mode": "0644"
     },
     {
@@ -3181,8 +3181,8 @@
     },
     {
       "path": "apps/api/tests/test_answer_request_snapshot_gate.py",
-      "bytes": 8383,
-      "sha256": "5929f236e5ddd610a26a901ad3d5c1c4ae8d021f4cb5de2ddb7c4e3e86a37554",
+      "bytes": 8412,
+      "sha256": "bae0ca780cfe204c40b47bdb83720d6198860ee0dfdbcdf1772169e3db897ed3",
       "mode": "0644"
     },
     {
@@ -5743,8 +5743,8 @@
     },
     {
       "path": "apps/api/tests/test_read_scope_boundaries.py",
-      "bytes": 9912,
-      "sha256": "87c6afb8b378dd8b2ac9af4e0288ba5298a0cb413700af097e81c9d883570e0f",
+      "bytes": 14592,
+      "sha256": "c280e23fa832ef5d8555f0b2b08b0eb8e430ffd4005a2ea90e3d1c1cb3d4523a",
       "mode": "0644"
     },
     {
@@ -13297,8 +13297,8 @@
     },
     {
       "path": "scripts/run_mutation_tests.py",
-      "bytes": 363287,
-      "sha256": "7445aee8c597a943d893d42c0f8616e8c49b4bea9f915c91f619851b195043f7",
+      "bytes": 363309,
+      "sha256": "8cd325b484cedce6cbb76185ca46e1603ac32b4508b21a72d114288da15fae78",
       "mode": "0755"
     },
     {

@@ -1,13 +1,9 @@
-"""One captured token and reader authority across nested retrieval boundaries.
-
-Only the token/authority are retained. Each validation closes its own database
-transaction before any delegate, semantic provider or model work begins.
-"""
+"""One captured token and reader authority across nested retrieval boundaries."""
 
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import date
@@ -29,6 +25,8 @@ def _reader(repository: object) -> CorpusSnapshotReader:
     reader = attached_snapshot_reader(repository)
     if reader is None:
         raise CorpusConsistencyError("corpus snapshot reader disappeared during answer")
+    if getattr(reader, "repository", repository) is not repository:
+        raise CorpusConsistencyError("snapshot reader repository authority mismatched")
     return reader
 
 
@@ -50,15 +48,13 @@ class _ReadScope:
             raise CorpusConsistencyError("retrieval borrowed a different snapshot authority")
         identity, corpus_ids, as_of = arguments
         authorized = frozenset(corpus_ids.intersection(identity.corpora))
-        if (
-            self.token.as_of != as_of
-            or self.token.corpus_ids != authorized
-            or self.token.authorization_scope_id != authorization_scope_id(identity, authorized)
-        ):
+        expected = as_of, authorized, authorization_scope_id(identity, authorized)
+        token = self.token
+        if (token.as_of, token.corpus_ids, token.authorization_scope_id) != expected:
             raise CorpusConsistencyError("cached retrieval scope differs from answer snapshot")
 
     def validate(self) -> None:
-        if self.repository is not None and _reader(self.repository) is not self.reader:
+        if _reader(self.repository) is not self.reader:
             raise CorpusConsistencyError("corpus snapshot authority changed during retrieval")
         self.reader.validate(*self.arguments, self.token)
 
@@ -67,26 +63,31 @@ _ACTIVE_SCOPE: ContextVar[_ReadScope | None] = ContextVar("korpus_corpus_read_sc
 
 
 @contextmanager
+def _bind_scope(scope: _ReadScope) -> Iterator[CorpusReadToken]:
+    scope.validate()
+    context = _ACTIVE_SCOPE.set(scope)
+    try:
+        yield scope.token
+        scope.validate()
+    finally:
+        _ACTIVE_SCOPE.reset(context)
+
+
 def _read_scope(
     reader: CorpusSnapshotReader,
     arguments: ReadArguments,
     token: CorpusReadToken | None,
     repository: object | None,
-) -> Iterator[CorpusReadToken]:
+) -> AbstractContextManager[CorpusReadToken]:
     active = _ACTIVE_SCOPE.get()
-    if token is None and active is not None:
+    if active is not None and token is not None and token != active.token:
+        raise CorpusConsistencyError("nested retrieval replaced answer snapshot")
+    if active is not None:
         active.require(reader, arguments, repository)
-        token = active.token
+        token, repository = active.token, active.repository if repository is None else repository
     if token is None:
         token = reader.capture(*arguments)
-    scope = _ReadScope(reader, token, arguments, repository)
-    scope.validate()
-    context = _ACTIVE_SCOPE.set(scope)
-    try:
-        yield token
-        scope.validate()
-    finally:
-        _ACTIVE_SCOPE.reset(context)
+    return _bind_scope(_ReadScope(reader, token, arguments, repository))
 
 
 @contextmanager
@@ -118,7 +119,6 @@ def cache_release_token(
 
 
 def validate_active_read(repository: object | None = None) -> None:
-    """Scope-free data-cache use is allowed; a bound read cannot lose its authority."""
     active = _ACTIVE_SCOPE.get()
     if active is None:
         return
