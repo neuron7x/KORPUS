@@ -709,6 +709,15 @@
       "proof_lines": 0,
       "reason": "Issue #124: initial measured ceiling for private laptop Compose ownership, local persistence paths, canonical runtime guards and exact host checks; every dimension is within the unchanged new-module defaults."
     },
+    "scripts/compose_pilot_provenance.py": {
+      "lines": 379,
+      "max_complexity": 8,
+      "max_function_args": 5,
+      "max_function_lines": 30,
+      "max_nesting": 3,
+      "proof_lines": 0,
+      "reason": "Issue #142 WP-02: initial measured ceiling for frozen Git context, prepared image IDs, and the owned Compose cohort before and after the HTTP smoke."
+    },
     "scripts/run_compose_pilot_smoke.py": {
       "lines": 384,
       "max_complexity": 6,

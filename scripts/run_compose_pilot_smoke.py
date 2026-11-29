@@ -14,12 +14,12 @@ import subprocess
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 from urllib.parse import quote
 
 from compose_pilot_environment import (
     RUNTIME_INSPECTION,
-    SERVICES,
     SmokeFailure,
     Workspace,
     check_edge,
@@ -28,6 +28,17 @@ from compose_pilot_environment import (
     parse_services,
     require,
     sanitize,
+)
+from compose_pilot_provenance import (
+    RUNTIME_FACTS,
+    Cohort,
+    FrozenSource,
+    check_service_readiness,
+    image_references,
+    inspect_owned_images,
+    resolved_image_ids,
+    safe_docker_diagnostics,
+    safe_failure,
 )
 from pilot_acceptance_contract import Credentials
 from run_pilot_acceptance import Options, PilotAcceptance
@@ -53,6 +64,8 @@ class ComposeSmoke:
         self.docker: list[str] = []
         self.workspace: Workspace | None = None
         self.started = False
+        self.frozen_source: FrozenSource | None = None
+        self.expected_images: dict[str, str] = {}
         self.secrets: list[str] = []
         self.phase = "preflight"
         self.report: dict[str, Any] = {
@@ -124,10 +137,12 @@ class ComposeSmoke:
         self.report["compose_version"] = self.execute(
             [*self.docker, "compose", "version", "--short"], 15
         ).strip()
-        self.report["source_commit"] = self.execute(["git", "rev-parse", "HEAD"]).strip()
-        self.report["tracked_source_dirty"] = bool(
-            self.execute(["git", "status", "--porcelain", "--untracked-files=no"]).strip()
-        )
+
+    def freeze_source(self, directory: Path) -> None:
+        self.phase = "frozen_git_context"
+        self.frozen_source = FrozenSource.capture(self.source, directory)
+        self.report.update(self.frozen_source.report())
+        self.source = self.frozen_source.directory
 
     def prepare(self) -> None:
         self.phase = "private_inputs"
@@ -142,12 +157,25 @@ class ComposeSmoke:
         rendered = self.execute(
             self.docker + self.workspace.arguments(frozen=False) + ["config", "--format", "json"]
         )
-        self.workspace.freeze(json.loads(rendered))
+        configuration = json.loads(rendered)
+        self.workspace.freeze(configuration)
         self.report["compose_input_sha256"] = self.workspace.frozen_digest
         require(
             not any(self.resources().values()),
             "random project already has resources; refusing to adopt it",
         )
+        self.prepare_images(configuration)
+
+    def prepare_images(self, configuration: dict[str, Any]) -> None:
+        self.phase = "image_preparation"
+        assert self.workspace is not None and self.frozen_source is not None
+        references = image_references(configuration, self.workspace.project, self.source)
+        deadline = self.startup_timeout + 1200
+        self.compose(["pull", "--ignore-buildable"], deadline)
+        self.compose(["build"], deadline)
+        self.frozen_source.verify()
+        self.expected_images = resolved_image_ids(references, self.docker, self.execute)
+        self.report["image_references"] = references
 
     def resources(self) -> dict[str, list[str]]:
         require(self.workspace is not None, "private workspace is unavailable")
@@ -155,7 +183,7 @@ class ComposeSmoke:
         self.workspace.assert_owned()
         label = "label=com.docker.compose.project=" + self.workspace.project
         commands = {
-            "containers": ["ps", "--all", "--quiet"],
+            "containers": ["ps", "--all", "--quiet", "--no-trunc"],
             "volumes": ["volume", "ls", "--quiet"],
             "networks": ["network", "ls", "--quiet"],
         }
@@ -165,41 +193,33 @@ class ComposeSmoke:
         }
 
     def start(self) -> None:
-        self.phase = "compose_build_and_readiness"
+        self.phase = "compose_readiness"
         check_port()
         self.started = True
-        self.compose(
-            [
-                "up",
-                "-d",
-                "--build",
-                "--wait",
-                "--wait-timeout",
-                str(self.startup_timeout),
-                "web",
-            ],
-            self.startup_timeout + 1200,
-        )
-        # The worker intentionally disables the image's HTTP healthcheck. Older
-        # Compose versions cannot --wait on that NONE probe; its real proof is
-        # the durable ingestion journey after dependency and running-state checks.
+        up = ["up", "-d", "--no-build", "--pull", "never"]
+        deadline = self.startup_timeout + 1200
+        self.compose([*up, "--wait", "--wait-timeout", str(self.startup_timeout), "web"], deadline)
+        # The worker has no HTTP healthcheck. Durable ingestion is its functional probe.
         self.phase = "worker_start"
-        self.compose(["up", "-d", "--build", "worker"], self.startup_timeout + 1200)
+        self.compose([*up, "worker"], deadline)
+        self.check_services()
+
+    def check_services(self) -> None:
         self.phase = "service_state"
-        output = self.compose(["ps", "--all", "--format", "json"])
-        services = parse_services(output)
-        require(set(services) == SERVICES, "Compose did not create every expected service")
-        for name, state in services.items():
-            if name == "migrate":
-                require(
-                    state["state"] == "exited" and state["exit_code"] == 0,
-                    "initialization service did not succeed",
-                )
-            else:
-                require(state["state"] == "running", "runtime service is not running")
-                if name != "worker":
-                    require(state["health"] == "healthy", "runtime service is not healthy")
+        services = parse_services(self.compose(["ps", "--all", "--format", "json"]))
+        check_service_readiness(services)
         self.report["services"] = services
+
+    def inspect_images(self) -> Cohort:
+        self.phase = "runtime_image_identity"
+        assert self.workspace is not None
+        return inspect_owned_images(
+            self.workspace.project,
+            self.resources()["containers"],
+            self.expected_images,
+            self.docker,
+            self.execute,
+        )
 
     def inspect_runtime(self) -> None:
         self.phase = "runtime_configuration"
@@ -215,24 +235,7 @@ class ComposeSmoke:
             ]
         )
         facts = json.loads(result)
-        require(
-            facts
-            == {
-                "database": "postgresql",
-                "object_store": "local",
-                "object_root": "/data/objects",
-                "quarantine_root": "/data/quarantine",
-                "process_uid": 10001,
-                "object_owner_uid": 10001,
-                "quarantine_owner_uid": 10001,
-                "malware_scan": "clamd",
-                "ingestion": "durable_async",
-                "auth": "jwt",
-                "review_separation": True,
-                "schema": "migrations",
-            },
-            "container runtime does not match the required stack",
-        )
+        require(facts == RUNTIME_FACTS, "container runtime does not match the required stack")
         self.report["runtime"] = facts
         self.phase = "nginx_readiness_and_host_boundary"
         asyncio.run(check_edge())
@@ -308,12 +311,19 @@ class ComposeSmoke:
         shutil.rmtree(self.workspace.state)
 
     def run(self) -> dict[str, Any]:
+        with TemporaryDirectory(prefix="korpus-compose-source-") as directory:
+            return self.qualify(Path(directory))
+
+    def qualify(self, directory: Path) -> dict[str, Any]:
         try:
             self.preflight()
+            self.freeze_source(directory)
             self.prepare()
             self.start()
+            initial = self.inspect_images()
             self.inspect_runtime()
             self.acceptance()
+            self.verify_provenance(initial)
         except (SmokeFailure, OSError, ValueError, KeyError, TypeError) as exc:
             self.report.update(status="FAIL", failed_phase=self.phase, failure=safe_failure(exc))
             self.failure_logs()
@@ -332,28 +342,18 @@ class ComposeSmoke:
                     self.report["private_state_retained"] = str(self.workspace.state)
         return self.report
 
+    def verify_provenance(self, initial: Cohort) -> None:
+        self.check_services()
+        observed = self.inspect_images()
+        require(observed == initial, "Compose container cohort changed during acceptance")
+        self.phase = "frozen_git_context_recheck"
+        assert self.frozen_source is not None
+        self.frozen_source.verify()
+        self.report["images"] = {"prepared": self.expected_images, "observed": observed}
+
     def failure_logs(self) -> None:
-        if not self.started:
-            return
-        commands = {"service_states_at_failure": ["ps", "--all", "--format", "json"]}
-        commands.update(
-            (f"sanitized_{name}_diagnostics", ["logs", "--no-color", "--tail", "25", name])
-            for name in sorted(SERVICES)
-        )
-        for name, arguments in commands.items():
-            try:
-                output = self.compose(arguments, 20)
-                self.report[name] = (
-                    parse_services(output)
-                    if arguments[0] == "ps"
-                    else sanitize(output, self.secrets)[-6000:]
-                )
-            except (SmokeFailure, OSError, ValueError, KeyError, TypeError):
-                self.report[name] = "unavailable"
-
-
-def safe_failure(error: Exception) -> str:
-    return str(error) if isinstance(error, SmokeFailure) else type(error).__name__
+        if self.started and self.workspace is not None:
+            self.report.update(safe_docker_diagnostics(self.compose, self.secrets))
 
 
 def interrupted(_signal: int, _frame: object) -> None:

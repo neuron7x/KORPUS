@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2315,
-  "root_sha256": "d4bdd22a7f90249209524d244ee4c039a6ef492aa33ed333e19e501d24675a3d",
+  "file_count": 2317,
+  "root_sha256": "2f23a5681d5d177f751448cb3e1b0ccd70d733de98ac5f91340022b1b4b8f155",
   "files": [
     {
       "path": ".dockerignore",
@@ -3888,9 +3888,15 @@
       "mode": "0644"
     },
     {
+      "path": "apps/api/tests/test_compose_pilot_provenance.py",
+      "bytes": 8244,
+      "sha256": "549bb3abcf7f967ff4e6cfee9ca50556d5d6c88b89fe3684d358028597d2495b",
+      "mode": "0644"
+    },
+    {
       "path": "apps/api/tests/test_compose_pilot_smoke.py",
-      "bytes": 26313,
-      "sha256": "71fe8332f4cb82744ec9d7fdadfcfc19100dae22ec0f6ee1fdbe8508e6a2e236",
+      "bytes": 26827,
+      "sha256": "8133de4a8ac88fa3dda5e461f72858267b58d6d7e44a0c104490f2fd8a29028a",
       "mode": "0644"
     },
     {
@@ -8893,8 +8899,8 @@
     },
     {
       "path": "config/operations/module-budget.json",
-      "bytes": 802637,
-      "sha256": "f107c9d75c6c20b3a15d34cfc7175c24dcf070f5b7f17e259a288a2df1386bea",
+      "bytes": 803013,
+      "sha256": "aaef74758dc00ad06dbf0a7fcdee1ce38dd5f55934c634766e6c190804f75bf6",
       "mode": "0644"
     },
     {
@@ -11730,6 +11736,12 @@
       "mode": "0644"
     },
     {
+      "path": "scripts/compose_pilot_provenance.py",
+      "bytes": 13780,
+      "sha256": "a0cb27c41bd4c0cf22022759507f79cf98a38ad50f4dafef8956ec1ca3377f84",
+      "mode": "0644"
+    },
+    {
       "path": "scripts/conversation_retention.py",
       "bytes": 5673,
       "sha256": "b64cc7a00bac813c75b2367fafddb4d4528be1ae79e278ab985a9a9c47946e17",
@@ -13153,8 +13165,8 @@
     },
     {
       "path": "scripts/run_compose_pilot_smoke.py",
-      "bytes": 14850,
-      "sha256": "63aeb303c0833913d472b5456575dfedfa067d759db2e1caeb2e048a84b7d00a",
+      "bytes": 14958,
+      "sha256": "bd507043d993437d5c7679ac2f043bf1d8f6df1c61c8f87a43ff621e28dc62f5",
       "mode": "0755"
     },
     {
