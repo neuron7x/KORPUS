@@ -10,6 +10,11 @@ const filter = get('topic-filter');
 const topicSearch = get('topic-search');
 const related = get('related');
 const announcement = get('announcement');
+const presentToggle = get('present-toggle');
+const stageControls = document.querySelector('.stage-controls');
+const presentPrev = get('present-prev');
+const presentNext = get('present-next');
+let selected = null;
 const route = [
   ['Відбір', 'n01'], ['Розкид', 'n02'], ['Похибка моделі', 'n03'],
   ['Часовий ряд', 'n04'], ['Одиниці', 'n05'], ['Повторення', 'n06'], ['Джерела', 'n07']
@@ -24,6 +29,15 @@ const evidenceLabels = {
 };
 
 function show(card, missing) {
+  selected = card;
+  const position = route.findIndex(([, id]) => id === card?.parent);
+  get('present-step').textContent = position < 0 ? 'Оберіть тему' : `${position + 1} / ${route.length}`;
+  presentPrev.disabled = position < 1;
+  presentNext.disabled = position >= route.length - 1;
+  for (const button of get('demo-route').children) {
+    if (button.dataset.route === card?.parent) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  }
   related.hidden = true;
   answer.hidden = !card;
   state.hidden = Boolean(card);
@@ -38,6 +52,7 @@ function show(card, missing) {
   }
 
   get('evidence-state').textContent = evidenceLabels[card.evidence];
+  answer.dataset.evidence = card.evidence;
   get('permalink').href = '#' + card.id;
   get('answer-title').textContent = card.title;
   get('answer-text').textContent = card.answer;
@@ -46,7 +61,9 @@ function show(card, missing) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = citation.url;
-    link.rel = 'noreferrer';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = 'Відкриється в новій вкладці';
     link.textContent = citation.title;
     item.append(link, ' · ' + citation.locator);
     return item;
@@ -61,13 +78,18 @@ function updateUrl(card) {
   if (url.href !== location.href) history.pushState(null, '', url);
 }
 
-function openCard(card) {
+function openCard(card, focusAnswer = false) {
   question.value = card.question;
   updateUrl(card);
   show(card);
+  if (focusAnswer) get('answer-title').focus();
 }
 
 form.addEventListener('submit', event => event.preventDefault());
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  question.focus();
+});
 
 try {
   const response = await fetch('./data.json', { credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -87,7 +109,7 @@ try {
     arrow.textContent = '↗';
     arrow.setAttribute('aria-hidden', 'true');
     button.append(label, arrow);
-    button.addEventListener('click', () => openCard(card));
+    button.addEventListener('click', () => openCard(card, true));
     item.append(button);
     topics.append(item);
   }
@@ -110,8 +132,15 @@ try {
       item.hidden = !categoryMatch || !textMatch || topicSearch.value.length > 240;
       if (!item.hidden) count += 1;
     }
+    get('reset-filters').hidden = !filter.value && !topicSearch.value;
     get('topic-count').textContent = count ? `Питань у покажчику: ${count}` : 'За цим фільтром питань немає.';
   };
+  get('reset-filters').addEventListener('click', () => {
+    filter.value = '';
+    topicSearch.value = '';
+    updateTopics();
+    topicSearch.focus();
+  });
   filter.addEventListener('change', updateTopics);
   topicSearch.addEventListener('input', updateTopics);
   filter.disabled = false;
@@ -129,7 +158,7 @@ try {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = candidate.question;
-      button.addEventListener('click', () => openCard(candidate));
+      button.addEventListener('click', () => openCard(candidate, true));
       item.append(button);
       return item;
     }));
@@ -141,6 +170,37 @@ try {
     question.value = card?.question ?? '';
     show(card, location.hash ? noLink : initial);
   };
+  const stageMode = () => presentToggle.getAttribute('aria-pressed') === 'true';
+  const setPresentation = enabled => {
+    presentToggle.setAttribute('aria-pressed', String(enabled));
+    presentToggle.textContent = enabled ? 'Вийти з показу' : 'Режим показу';
+    document.body.classList.toggle('presentation', enabled);
+    stageControls.hidden = !enabled;
+    if (enabled && !selected) openCard(corpus.card(route[0][1]));
+    window.scrollTo({ top: 0 });
+  };
+  const changeStage = direction => {
+    const index = route.findIndex(([, id]) => id === selected?.parent);
+    const next = route[index + direction];
+    if (next) {
+      openCard(corpus.card(next[1]));
+      window.scrollTo({ top: 0 });
+    }
+  };
+  presentToggle.addEventListener('click', () => setPresentation(!stageMode()));
+  presentPrev.addEventListener('click', () => changeStage(-1));
+  presentNext.addEventListener('click', () => changeStage(1));
+  document.addEventListener('keydown', event => {
+    if (!stageMode() || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'Escape') {
+      setPresentation(false);
+      presentToggle.focus();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      changeStage(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  presentToggle.disabled = false;
   window.addEventListener('hashchange', fromLink);
   window.addEventListener('popstate', fromLink);
   question.disabled = false;

@@ -159,3 +159,83 @@ h4 { margin: 1.2rem 0 0.4rem; }
 #related { margin-top: 1rem; }
 #related h3 { font: 700 1rem system-ui; margin-bottom: 0.6rem; }
 #related-list { display: grid; gap: 0.35rem; list-style: none; padding: 0; margin: 0; }
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  padding: 0.65rem 0.9rem;
+  z-index: 2;
+  background: #fff;
+}
+.skip-link:focus { top: 0.6rem; }
+#present-toggle, .stage-controls button, #reset-filters {
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  color: var(--accent);
+  background: #fffcf6;
+  font-weight: 700;
+}
+#present-toggle { margin-left: auto; }
+#present-toggle[aria-pressed="true"], #demo-route button[aria-current="step"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+#demo-route button, #related-list button { min-height: 2.75rem; }
+#question-help { margin: 0.55rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.filter-status { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+#reset-filters { margin-bottom: 0.55rem; }
+.boundary {
+  border-left: 2px solid #c5a6d1;
+  padding-left: 0.9rem;
+  margin-top: 1.2rem;
+}
+.boundary h4 { color: #f1e5f2; margin-top: 0; }
+.boundary #answer-boundary { border: 0; padding: 0; margin: 0; }
+article[data-evidence="PROVISIONAL"] #evidence-state { color: #ffd494; }
+.stage-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; }
+#present-step { font-weight: 700; min-width: 3.2rem; text-align: center; }
+.key-hint { color: var(--muted); font-size: 0.87rem; }
+.stage-controls button:disabled { cursor: default; opacity: 0.48; }
+.presentation main { max-width: 75rem; padding-top: 1.25rem; }
+.presentation .skip-link, .presentation .intro-block, .presentation #question-form,
+.presentation aside { display: none; }
+.presentation .demo-route { margin: 0; }
+.presentation .workspace { display: block; margin-top: 1.3rem; }
+.presentation .masthead { min-height: 3.8rem; }
+.presentation article { padding: clamp(1rem, 3vw, 2.1rem); }
+.presentation #answer-title { font-size: clamp(1.85rem, 4.5vw, 3.5rem); }
+.presentation #answer-text, .presentation #answer-boundary { font-size: clamp(1.08rem, 2.4vw, 1.8rem); }
+.presentation #citations, .presentation h4 { font-size: clamp(0.92rem, 1.65vw, 1.25rem); }
+@media (max-width: 30rem) {
+  .masthead { gap: 0.75rem; }
+  .masthead-label { display: none; }
+  .key-hint { display: none; }
+}
+.presentation .demo-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.presentation .demo-route h2, .presentation #result-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.presentation .stage-controls { margin-top: 0; }
+.presentation #answer-title { margin-top: 0.65rem; font-size: clamp(1.85rem, 3.8vw, 3.15rem); }
+.presentation #answer-text, .presentation #answer-boundary {
+  line-height: 1.45;
+  font-size: clamp(1.08rem, 2.2vw, 1.7rem);
+}
+.presentation #answer-text { margin: 0.7rem 0 0; }
+.presentation .boundary { margin-top: 0.95rem; }
+@media (max-width: 62rem) {
+  .presentation #demo-route { display: none; }
+}
