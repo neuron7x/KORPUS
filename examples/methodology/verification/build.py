@@ -36,14 +36,14 @@ def encode(value):
 
 
 def derive(root=ROOT):
-    baseline = root / "evidence/base-public.json"
+    baseline = root / "source_notes/base-public.json"
     require(sha(baseline) == BASE_SHA, "v03 base changed")
     base = read(baseline)
     indexed = {card["id"]: card for card in base["cards"]}
     require(len(indexed) == len(base["cards"]) == 35 and set(indexed) ==
             {item for parent in GROUPS for item in [parent, *(f"{parent}-{i}" for i in range(1, 5))]},
             "v03 inventory")
-    workers = read(root / "evidence/worker-digests.json")
+    workers = read(root / "source_notes/worker-digests.json")
     require(set(workers) == OWNERS.keys(), "worker registry inventory")
     additions = {}
     for owner, parents in OWNERS.items():

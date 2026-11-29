@@ -3,7 +3,7 @@
   "kind": "source",
   "manifest_self_excluded": true,
   "file_count": 2350,
-  "root_sha256": "a916bf3bef2c18411433ffb89431d7e5c3b44d6229e72c493d85b2c22a9dd4d6",
+  "root_sha256": "14a251c97a9eb5a72d2bdd3ed358356442c35b1141f5b6a14d7c1633ca2bf107",
   "files": [
     {
       "path": ".dockerignore",
@@ -10861,14 +10861,14 @@
     },
     {
       "path": "examples/methodology/README.md",
-      "bytes": 1858,
-      "sha256": "0072f7c0d24f1517f5530c42afa0a38936a27fc87736c591749cee3bb053648f",
+      "bytes": 2172,
+      "sha256": "533aebbe275ef8446815c822a3f0364e0523f26bc9e7252c1806b5bda310b208",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/SHA256SUMS.txt",
-      "bytes": 2329,
-      "sha256": "aa0cd522d891eeba32ef3695a8cbbc361f4761398a15565a1169485c601155fc",
+      "bytes": 2357,
+      "sha256": "7d383b52edf461558a945546a9e7ff0c78033cea90527c9034f4d9df0e77a66a",
       "mode": "0644"
     },
     {
@@ -10914,43 +10914,43 @@
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/INTERFACE.md",
+      "path": "examples/methodology/source_notes/INTERFACE.md",
       "bytes": 1359,
       "sha256": "1237d183316d8e9546ad53fb90ae7aecddd62a3dad3bf34d20aa550765284e2c",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/README.md",
+      "path": "examples/methodology/source_notes/README.md",
       "bytes": 1105,
       "sha256": "d40788ba560dc2866ad1aaee2d9b450443475085552b74c5a129e9bac2742d5f",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/base-public.json",
+      "path": "examples/methodology/source_notes/base-public.json",
       "bytes": 61145,
       "sha256": "bbfef6ffbc3894e93d1fcd87c0ea61754ebed94411581e45222089d5de96beef",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/selection.json",
+      "path": "examples/methodology/source_notes/selection.json",
       "bytes": 408,
       "sha256": "ee2367c84aea0c43da821c8f42e7fdee80adb4ef10be792b8fe5fc46fefc1ed4",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/source-receipts-initial.json",
+      "path": "examples/methodology/source_notes/source-receipts-initial.json",
       "bytes": 10774,
       "sha256": "cfeddcf18b559742bd969f1ffd67f818c4a3be4679bc5622ab21374d351554c0",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/source-receipts.json",
+      "path": "examples/methodology/source_notes/source-receipts.json",
       "bytes": 11527,
       "sha256": "e10af88112be0dbddcf3d2519dd67bff6c548898185ee61c026b6e0a4d3bae79",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/evidence/worker-digests.json",
+      "path": "examples/methodology/source_notes/worker-digests.json",
       "bytes": 331,
       "sha256": "9a811edd1a32c43807f2a661b23db1a1ad40710bd2d9243743992883a0432b7b",
       "mode": "0644"
@@ -10963,8 +10963,8 @@
     },
     {
       "path": "examples/methodology/verification/build.py",
-      "bytes": 3363,
-      "sha256": "99019014eabd0b9ef88f29b9bd09db21a0213fc7ac7eafec78bd9c1e8c2f1597",
+      "bytes": 3371,
+      "sha256": "974821e6bb2ec288a0b7c0d037e1418af76ac2bdbf0cc8c2d8790564aa7eb8f5",
       "mode": "0644"
     },
     {
@@ -10981,20 +10981,20 @@
     },
     {
       "path": "examples/methodology/verification/release.py",
-      "bytes": 4373,
-      "sha256": "cabaae4897b587bca0074feadcb44cfa7fcb4703d0a08c314bfa6a737b6399cb",
+      "bytes": 4387,
+      "sha256": "ee25db6deefd91bccea744cdf0e75f4ec5a51117c5312db28140eea64481b3d1",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/source_receipts.py",
-      "bytes": 1657,
-      "sha256": "45aff98fce032254dbf1f51320fd308f9f64d5780ea64672bbd51b5a60445612",
+      "bytes": 1661,
+      "sha256": "4ae1cdfcf8e1547e09ee476732d266511614d27384342e21f9cdfb8b37551570",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/structural.py",
-      "bytes": 1009,
-      "sha256": "2086c051dcbdb8779f2a9bb0b4084f7a7a873eda1b4929491d48c36464226804",
+      "bytes": 1017,
+      "sha256": "d8df250665b26c00484118509ed69065729594c7a4aa8de4f156de6c5305b297",
       "mode": "0644"
     },
     {

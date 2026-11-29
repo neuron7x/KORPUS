@@ -64,12 +64,12 @@ def main(output):
         temp = Path(scratch)
         working = temp / "working"
         working.mkdir()
-        for name in ("demo", "evidence", "workers", "verification"):
+        for name in ("demo", "source_notes", "workers", "verification"):
             shutil.copytree(ROOT / name, working / name, ignore=shutil.ignore_patterns("__pycache__"))
         delivery = temp / "delivery"
         delivery.mkdir()
         site = delivery / "KORPUS_GITHUB_05.zip"
-        evidence = delivery / "KORPUS_EVIDENCE_05.zip"
+        evidence = delivery / "KORPUS_REPOSITORY_RECORDS_05.zip"
         offline = delivery / "KORPUS_OFFLINE_05.html"
         require(inventory(working / "demo").keys() == PUBLIC, "public allowlist mismatch")
         checks = temp / "public-check"

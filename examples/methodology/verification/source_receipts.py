@@ -32,7 +32,7 @@ def main():
                    for citation in card["citations"]})
     with ThreadPoolExecutor(max_workers=8) as pool:
         result = list(pool.map(fetch, urls))
-    (ROOT / "evidence/source-receipts.json").write_bytes(encode(result))
+    (ROOT / "source_notes/source-receipts.json").write_bytes(encode(result))
     print(json.dumps({"direct_http_200": sum(row.get("http") == 200 for row in result), "total": len(result)}))
 
 
