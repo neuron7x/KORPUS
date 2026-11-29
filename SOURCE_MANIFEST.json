@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2317,
-  "root_sha256": "2f23a5681d5d177f751448cb3e1b0ccd70d733de98ac5f91340022b1b4b8f155",
+  "file_count": 2318,
+  "root_sha256": "5e46fea7147e8af76e33e66ab9252e3f061ab147f333435a1dcbb8da615f97f4",
   "files": [
     {
       "path": ".dockerignore",
@@ -3889,8 +3889,8 @@
     },
     {
       "path": "apps/api/tests/test_compose_pilot_provenance.py",
-      "bytes": 8244,
-      "sha256": "549bb3abcf7f967ff4e6cfee9ca50556d5d6c88b89fe3684d358028597d2495b",
+      "bytes": 11044,
+      "sha256": "92303af5041e7c90ca4058fdea84f61978a07e90a265f2b76855ce3014a0adff",
       "mode": "0644"
     },
     {
@@ -8899,8 +8899,8 @@
     },
     {
       "path": "config/operations/module-budget.json",
-      "bytes": 803013,
-      "sha256": "aaef74758dc00ad06dbf0a7fcdee1ce38dd5f55934c634766e6c190804f75bf6",
+      "bytes": 803351,
+      "sha256": "8086bdf7842bb893d0559db509e91890f06fc7214ab7424c73d7b23118b19e97",
       "mode": "0644"
     },
     {
@@ -11737,8 +11737,14 @@
     },
     {
       "path": "scripts/compose_pilot_provenance.py",
-      "bytes": 13780,
-      "sha256": "a0cb27c41bd4c0cf22022759507f79cf98a38ad50f4dafef8956ec1ca3377f84",
+      "bytes": 6207,
+      "sha256": "ee2e1373c95a86d1f1a7538027425fa84283eaeb0ce7a04754ed17a707985f20",
+      "mode": "0644"
+    },
+    {
+      "path": "scripts/compose_pilot_source.py",
+      "bytes": 9231,
+      "sha256": "b78ec99c1d6a9d3170292e5fb8be6eb9f27ed3f4b3d230c849ad8bb85ae85f1f",
       "mode": "0644"
     },
     {
@@ -13165,8 +13171,8 @@
     },
     {
       "path": "scripts/run_compose_pilot_smoke.py",
-      "bytes": 14958,
-      "sha256": "bd507043d993437d5c7679ac2f043bf1d8f6df1c61c8f87a43ff621e28dc62f5",
+      "bytes": 14986,
+      "sha256": "fef830af0f7f2ba2ba76b8479f6e9f46d7212a358b4123562c5406b5b7bc214f",
       "mode": "0755"
     },
     {

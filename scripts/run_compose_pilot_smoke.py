@@ -32,7 +32,6 @@ from compose_pilot_environment import (
 from compose_pilot_provenance import (
     RUNTIME_FACTS,
     Cohort,
-    FrozenSource,
     check_service_readiness,
     image_references,
     inspect_owned_images,
@@ -40,6 +39,7 @@ from compose_pilot_provenance import (
     safe_docker_diagnostics,
     safe_failure,
 )
+from compose_pilot_source import FrozenSource
 from pilot_acceptance_contract import Credentials
 from run_pilot_acceptance import Options, PilotAcceptance
 
