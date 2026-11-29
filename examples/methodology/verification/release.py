@@ -68,9 +68,9 @@ def main(output):
             shutil.copytree(ROOT / name, working / name, ignore=shutil.ignore_patterns("__pycache__"))
         delivery = temp / "delivery"
         delivery.mkdir()
-        site = delivery / "KORPUS_GITHUB_04.zip"
-        evidence = delivery / "KORPUS_EVIDENCE_04.zip"
-        offline = delivery / "KORPUS_OFFLINE_04.html"
+        site = delivery / "KORPUS_GITHUB_05.zip"
+        evidence = delivery / "KORPUS_EVIDENCE_05.zip"
+        offline = delivery / "KORPUS_OFFLINE_05.html"
         require(inventory(working / "demo").keys() == PUBLIC, "public allowlist mismatch")
         checks = temp / "public-check"
         pack(working / "demo", site, checks)

@@ -2,31 +2,31 @@ TAP version 13
 # Subtest: 63 specific questions and all aliases map to their own cards
 ok 1 - 63 specific questions and all aliases map to their own cards
   ---
-  duration_ms: 2.062775
+  duration_ms: 1.770455
   type: 'test'
   ...
 # Subtest: unknown, combined, oversized and instruction-like queries abstain
 ok 2 - unknown, combined, oversized and instruction-like queries abstain
   ---
-  duration_ms: 0.182373
+  duration_ms: 0.164493
   type: 'test'
   ...
 # Subtest: 56 source notes retain source-note status and group integrity
 ok 3 - 56 source notes retain source-note status and group integrity
   ---
-  duration_ms: 0.679859
+  duration_ms: 0.628923
   type: 'test'
   ...
 # Subtest: cross-topic alias ambiguity and invalid citations fail closed
 ok 4 - cross-topic alias ambiguity and invalid citations fail closed
   ---
-  duration_ms: 0.390388
+  duration_ms: 0.38785
   type: 'test'
   ...
 # Subtest: lexical suggestions require an explicit selection and never become answers
 ok 5 - lexical suggestions require an explicit selection and never become answers
   ---
-  duration_ms: 5.425604
+  duration_ms: 5.282573
   type: 'test'
   ...
 1..5
@@ -37,6 +37,6 @@ ok 5 - lexical suggestions require an explicit selection and never become answer
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 56.35078
-HTTP: 63/63 cards, abstention, filter, history, no extra resource requests
-offline: 63/63 cards, abstention, filter, history, no extra resource requests
+# duration_ms 55.309402
+HTTP: 63/63 cards, abstention, filter/reset, history, keyboard presentation, no extra resource requests
+offline: 63/63 cards, abstention, filter/reset, history, keyboard presentation, no extra resource requests
