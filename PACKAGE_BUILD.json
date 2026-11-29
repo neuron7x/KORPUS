@@ -1,7 +1,7 @@
 {
   "schema": "korpus.package-build.v2",
   "release": "v0.9.7",
-  "source_manifest_root_sha256": "d9c3a3728a8135b8b7a5a5448d7e19d59bc784c4bc587db3cae68aa449f33db5",
+  "source_manifest_root_sha256": "dda06142a4f7a754085d33790df949feb62b5d70f6c9cc387cf97758f700dc71",
   "history_included": false,
   "source_commit": null,
   "import_required_to_obtain_git_commit": true,

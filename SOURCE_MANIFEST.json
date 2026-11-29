@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2348,
-  "root_sha256": "d9c3a3728a8135b8b7a5a5448d7e19d59bc784c4bc587db3cae68aa449f33db5",
+  "file_count": 2349,
+  "root_sha256": "dda06142a4f7a754085d33790df949feb62b5d70f6c9cc387cf97758f700dc71",
   "files": [
     {
       "path": ".dockerignore",
@@ -428,7 +428,7 @@
     {
       "path": "README.md",
       "bytes": 3488,
-      "sha256": "3e4716fa57e43673b10711a4d9eef01fb07a8ad42f11232eada5ab9e8516039f",
+      "sha256": "daad0ffd18c13f81063d7a22fb71dbc5bb9ff92a82fc114e89ce015370fe8b01",
       "mode": "0644"
     },
     {
@@ -10856,25 +10856,25 @@
     {
       "path": "examples/methodology/IMPORT_SHA256SUMS.txt",
       "bytes": 265,
-      "sha256": "87d7fa71d023cd6f37adf1e036e2ccf3e8ceda68a11275a0823b4a8612153622",
+      "sha256": "52b0e996da8360cf33b68a35f3f078f68be21d3f9d595b81f1636e0ef6248703",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/README.md",
-      "bytes": 1787,
-      "sha256": "c3740104e0ff4248be2cee5c81300ec83c18a9bbe535d432f0ed407d6b6e190a",
+      "bytes": 1858,
+      "sha256": "0072f7c0d24f1517f5530c42afa0a38936a27fc87736c591749cee3bb053648f",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/SHA256SUMS.txt",
       "bytes": 2241,
-      "sha256": "ada9b8907b4b915454a41b4ad760964459213d6d03eef8c232ecb05ed09b9ac5",
+      "sha256": "1537a5bd6b8806151ed1521a2a7509452b9fe6693c63e94051da85d4a49a2a16",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/demo/README.md",
-      "bytes": 1145,
-      "sha256": "306a9c0f891e457b1e7fd8494b1d50bcf2f356f17a4b4893fa6940607fd914c5",
+      "bytes": 1428,
+      "sha256": "c842127fc5502c8c520071c2f4e738abda49a04dee2332ed894ebcb65f307429",
       "mode": "0644"
     },
     {
@@ -10885,86 +10885,86 @@
     },
     {
       "path": "examples/methodology/demo/docs/app.mjs",
-      "bytes": 4829,
-      "sha256": "270c8ca9bb008b1425ee3f2fb7ec007ddef7589fc631b99bb09608d5d5a53346",
+      "bytes": 5937,
+      "sha256": "2939c210484de5956747a27017c4250a020ed04b45bce546701224aa66668d87",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/demo/docs/corpus.mjs",
-      "bytes": 3220,
-      "sha256": "a727b3c606d96b352fe95c31938e8308a5c1e782ce7f40722fee85d63e63d056",
+      "bytes": 4141,
+      "sha256": "852f8a592ced510a669d12c33e185ed2bb3f3eb6c69a4f8a5d851b3554c07f43",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/demo/docs/data.json",
+      "bytes": 111150,
+      "sha256": "e64296048330230ec3aeeff3ec1d4bcd74fe38f52a9f743c9779a4f642a4e993",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/index.html",
+      "bytes": 3598,
+      "sha256": "ffad9051d66c8779879117c2bbc849821c33d1e562a9d8209fb3f9491efffb0b",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/style.css",
+      "bytes": 4795,
+      "sha256": "5d33016f1cdc69cb1750bd323cc3c916e2983fa6737c242cad6136f37180c109",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/evidence/README.md",
+      "bytes": 1105,
+      "sha256": "d40788ba560dc2866ad1aaee2d9b450443475085552b74c5a129e9bac2742d5f",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/evidence/base-public.json",
       "bytes": 61145,
       "sha256": "bbfef6ffbc3894e93d1fcd87c0ea61754ebed94411581e45222089d5de96beef",
       "mode": "0644"
     },
     {
-      "path": "examples/methodology/demo/docs/index.html",
-      "bytes": 3184,
-      "sha256": "da6f7a16fa44b82b551e0cade7a007f7c468447d6a47d891694c551368a21d21",
-      "mode": "0644"
-    },
-    {
-      "path": "examples/methodology/demo/docs/style.css",
-      "bytes": 4237,
-      "sha256": "20103083466eaa3eb4077c3d2f98866c11e5bbae337a5fd3c771d2e9f9ba3273",
-      "mode": "0644"
-    },
-    {
-      "path": "examples/methodology/evidence/README.md",
-      "bytes": 1366,
-      "sha256": "0febb8f4cc8f219720ad045e993fd6c5741b444aebbf41ffb2adffe1c93d9fb1",
-      "mode": "0644"
-    },
-    {
-      "path": "examples/methodology/evidence/base-public.json",
-      "bytes": 16270,
-      "sha256": "7253ecf0de695ffed472cc41c7732ef93b08ec00838977f3d3467b4dc9cf928a",
-      "mode": "0644"
-    },
-    {
       "path": "examples/methodology/evidence/selection.json",
-      "bytes": 398,
-      "sha256": "3941dcaf48abe87de9f0b0471bf7cd07549570e4fc913e6c7b3beaf5c02fd40e",
+      "bytes": 408,
+      "sha256": "ee2367c84aea0c43da821c8f42e7fdee80adb4ef10be792b8fe5fc46fefc1ed4",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/evidence/source-receipts-initial.json",
-      "bytes": 5530,
-      "sha256": "9deb4305cb163353ca9b57716df1a1f27649ed09815e5c3b7162b567d3b367cf",
+      "bytes": 10774,
+      "sha256": "cfeddcf18b559742bd969f1ffd67f818c4a3be4679bc5622ab21374d351554c0",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/evidence/source-receipts.json",
-      "bytes": 6008,
-      "sha256": "d2bd0c505701904c355afb2605aea80c4e036e6b08e62771a934cf663b3c7da4",
+      "bytes": 11527,
+      "sha256": "e10af88112be0dbddcf3d2519dd67bff6c548898185ee61c026b6e0a4d3bae79",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/evidence/worker-digests.json",
       "bytes": 331,
-      "sha256": "aaeaa98ae1a7bd6b1527b49f919ad640ceb29410bd5a6230147f3323eadb50a5",
+      "sha256": "9a811edd1a32c43807f2a661b23db1a1ad40710bd2d9243743992883a0432b7b",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/browser.py",
-      "bytes": 3318,
-      "sha256": "3fc91534f60f8cc982958a3b9df9645869782b396ab8c391cc9e116b8f7ea823",
+      "bytes": 4047,
+      "sha256": "ae13cf032b03e7bc7b1c00d7c471831a5d0fc0ef4c1816988f37bc4ec578770c",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/build.py",
-      "bytes": 3193,
-      "sha256": "f400a267bd9693ba44bffb6ab37d65d79b9674d782385cea7228025bd97ac739",
+      "bytes": 3363,
+      "sha256": "99019014eabd0b9ef88f29b9bd09db21a0213fc7ac7eafec78bd9c1e8c2f1597",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/execution.txt",
-      "bytes": 1049,
-      "sha256": "cbc04a566425ef7a7041ea10bfe29e8039160ab5a8da89e42da192b4874a4f6a",
+      "bytes": 1267,
+      "sha256": "459a32127b5fb6080b8cdb6c351cbc4fae554715b329e94700015a45a10a4a24",
       "mode": "0644"
     },
     {
@@ -10976,49 +10976,55 @@
     {
       "path": "examples/methodology/verification/release.py",
       "bytes": 4373,
-      "sha256": "1027a197fe71ce8ea970b7ed46c2aeab51c8ad0072f2e512fb74d512475e09d8",
+      "sha256": "7f652a6f76f942fd2825fa50e72fbe93a2e856a5be13db53e6591c9211b33ef8",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/source_receipts.py",
-      "bytes": 1629,
-      "sha256": "ec41b61b9b779b8fd936eb3db81a777804ecf132c5219d16d3d05c690bc9fc84",
+      "bytes": 1657,
+      "sha256": "45aff98fce032254dbf1f51320fd308f9f64d5780ea64672bbd51b5a60445612",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/structural.py",
       "bytes": 1009,
-      "sha256": "809735733c69748e9bc18319804dd0f392d2b711989c1b50fef43e3d33aeda45",
+      "sha256": "2086c051dcbdb8779f2a9bb0b4084f7a7a873eda1b4929491d48c36464226804",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/verification/test.mjs",
-      "bytes": 2026,
-      "sha256": "a989d99e20134db900c715c8d7b2572fb3658c97122036543951ca1a5e9bc294",
+      "bytes": 2656,
+      "sha256": "88e0ec7852155b74f32bb86f31643c3ed1dec517a222576234c170518333bd4c",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/workers/methodology.json",
-      "bytes": 9891,
-      "sha256": "4bb558a0fe8ed46229c500be85570ac1abba63820071fc474b18c0bdd9f309aa",
+      "bytes": 10726,
+      "sha256": "d8888da753d0e907795d7b50f8b24a05d2a6470bbac3db89b908c32d5c373624",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/workers/metrics.json",
-      "bytes": 11511,
-      "sha256": "f72cc4ce8ded5b0ec4b88bec92a07cbebc79c4311042361fe0424a1fca30a536",
+      "bytes": 11629,
+      "sha256": "b5d53a93e662aeafcb9932109adffd18dd88b0031deb837b4f81208addaf9f88",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/workers/metrology.json",
-      "bytes": 5910,
-      "sha256": "29d523715151372b051c3d33e504db34c6c2b4cec49db3467016127974f06d1b",
+      "bytes": 8160,
+      "sha256": "9c359080c07fb78c94bb0945697702e24153f44923e03a42726d92983ffdf7aa",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/workers/stats.json",
-      "bytes": 12288,
-      "sha256": "b957c1f53547e56eadf076cd8fda34f6957bea236c5f056367b2f2da496490d6",
+      "bytes": 15168,
+      "sha256": "eac46c25e1488cdd75c9dcbca5db7fc6b72195aab312e52f97589c7f129b1175",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/ПОКАЗ.md",
+      "bytes": 2301,
+      "sha256": "a100781a9b702b028b0878c9ce3bb1db9d835a5b89b0b4a885f1f8eba35c50d3",
       "mode": "0644"
     },
     {

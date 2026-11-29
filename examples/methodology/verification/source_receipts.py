@@ -28,7 +28,7 @@ def fetch(url):
 
 def main():
     cards = read(ROOT / "demo/docs/data.json")["cards"]
-    urls = sorted({urldefrag(citation["url"])[0] for card in cards if card["parent"] != card["id"]
+    urls = sorted({urldefrag(citation["url"])[0] for card in cards if "-" in card["id"] and int(card["id"].split("-")[1]) >= 5
                    for citation in card["citations"]})
     with ThreadPoolExecutor(max_workers=8) as pool:
         result = list(pool.map(fetch, urls))

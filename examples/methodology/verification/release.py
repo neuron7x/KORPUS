@@ -68,9 +68,9 @@ def main(output):
             shutil.copytree(ROOT / name, working / name, ignore=shutil.ignore_patterns("__pycache__"))
         delivery = temp / "delivery"
         delivery.mkdir()
-        site = delivery / "KORPUS_GITHUB_03.zip"
-        evidence = delivery / "KORPUS_EVIDENCE_03.zip"
-        offline = delivery / "KORPUS_OFFLINE_03.html"
+        site = delivery / "KORPUS_GITHUB_04.zip"
+        evidence = delivery / "KORPUS_EVIDENCE_04.zip"
+        offline = delivery / "KORPUS_OFFLINE_04.html"
         require(inventory(working / "demo").keys() == PUBLIC, "public allowlist mismatch")
         checks = temp / "public-check"
         pack(working / "demo", site, checks)
@@ -95,7 +95,7 @@ def main(output):
         (delivery / "SHA256SUMS.txt").write_text("".join(f"{sha(file)}  {file.name}\n" for file in (site, evidence, offline)),
                                                 encoding="utf-8")
         delivery.rename(output)
-    print(json.dumps({"public_files": len(PUBLIC), "cards": 35, "status": "PASS"}))
+    print(json.dumps({"public_files": len(PUBLIC), "cards": 63, "status": "PASS"}))
 
 
 if __name__ == "__main__":

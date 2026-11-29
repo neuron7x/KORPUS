@@ -1,4 +1,4 @@
-"""Derive the publication from the verified v02 corpus and frozen supplement files."""
+"""Derive the publication from the verified v03 corpus and frozen supplement files."""
 import hashlib
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = [f"n{i:02}" for i in range(1, 8)]
 OWNERS = {"stats": GROUPS[:2], "metrics": GROUPS[2:4], "metrology": GROUPS[4:5], "methodology": GROUPS[5:]}
-BASE_SHA = "7253ecf0de695ffed472cc41c7732ef93b08ec00838977f3d3467b4dc9cf928a"
+BASE_SHA = "bbfef6ffbc3894e93d1fcd87c0ea61754ebed94411581e45222089d5de96beef"
 
 
 def require(condition, message):
@@ -37,10 +37,12 @@ def encode(value):
 
 def derive(root=ROOT):
     baseline = root / "evidence/base-public.json"
-    require(sha(baseline) == BASE_SHA, "v02 base changed")
+    require(sha(baseline) == BASE_SHA, "v03 base changed")
     base = read(baseline)
     indexed = {card["id"]: card for card in base["cards"]}
-    require(list(indexed) == GROUPS and len(base["cards"]) == 7, "v02 inventory")
+    require(len(indexed) == len(base["cards"]) == 35 and set(indexed) ==
+            {item for parent in GROUPS for item in [parent, *(f"{parent}-{i}" for i in range(1, 5))]},
+            "v03 inventory")
     workers = read(root / "evidence/worker-digests.json")
     require(set(workers) == OWNERS.keys(), "worker registry inventory")
     additions = {}
@@ -48,7 +50,7 @@ def derive(root=ROOT):
         path = root / f"workers/{owner}.json"
         require(sha(path) == workers[owner], "worker digest mismatch")
         batch = read(path)
-        expected = {f"{parent}-{offset}" for parent in parents for offset in range(1, 5)}
+        expected = {f"{parent}-{offset}" for parent in parents for offset in range(5, 9)}
         require(len(batch) == len(expected) and {card["id"] for card in batch} == expected,
                 "worker allocation mismatch")
         for card in batch:
@@ -64,8 +66,9 @@ def derive(root=ROOT):
             additions[card["id"]] = card | {"category": indexed[parent]["category"], "evidence": "SOURCE_NOTE"}
     cards = []
     for parent in GROUPS:
-        cards.append(indexed[parent] | {"parent": parent})
-        cards.extend(additions[f"{parent}-{i}"] for i in range(1, 5))
+        cards.append(indexed[parent])
+        cards.extend(indexed[f"{parent}-{i}"] for i in range(1, 5))
+        cards.extend(additions[f"{parent}-{i}"] for i in range(5, 9))
     return base | {"cards": cards}
 
 

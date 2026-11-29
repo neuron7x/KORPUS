@@ -8,7 +8,12 @@ const answer = get('answer');
 const topics = get('topics');
 const filter = get('topic-filter');
 const topicSearch = get('topic-search');
+const related = get('related');
 const announcement = get('announcement');
+const route = [
+  ['Відбір', 'n01'], ['Розкид', 'n02'], ['Похибка моделі', 'n03'],
+  ['Часовий ряд', 'n04'], ['Одиниці', 'n05'], ['Повторення', 'n06'], ['Джерела', 'n07']
+];
 const initial = 'Оберіть приклад або введіть своє запитання.';
 const noMatch = 'Для цього запитання в демо немає підтвердженої відповіді. Оберіть приклад зі списку.';
 const noLink = 'За цим посиланням немає відповіді. Оберіть приклад зі списку.';
@@ -19,6 +24,7 @@ const evidenceLabels = {
 };
 
 function show(card, missing) {
+  related.hidden = true;
   answer.hidden = !card;
   state.hidden = Boolean(card);
   for (const button of topics.querySelectorAll('button')) {
@@ -55,6 +61,12 @@ function updateUrl(card) {
   if (url.href !== location.href) history.pushState(null, '', url);
 }
 
+function openCard(card) {
+  question.value = card.question;
+  updateUrl(card);
+  show(card);
+}
+
 form.addEventListener('submit', event => event.preventDefault());
 
 try {
@@ -75,15 +87,19 @@ try {
     arrow.textContent = '↗';
     arrow.setAttribute('aria-hidden', 'true');
     button.append(label, arrow);
-    button.addEventListener('click', () => {
-      question.value = card.question;
-      updateUrl(card);
-      show(card);
-    });
+    button.addEventListener('click', () => openCard(card));
     item.append(button);
     topics.append(item);
   }
 
+  for (const [label, id] of route) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.dataset.route = id;
+    button.addEventListener('click', () => openCard(corpus.card(id)));
+    get('demo-route').append(button);
+  }
   const updateTopics = () => {
     const query = normalize(topicSearch.value);
     const words = query ? query.split(' ') : [];
@@ -106,6 +122,18 @@ try {
     const card = corpus.answer(question.value);
     updateUrl(card);
     show(card, noMatch);
+    if (card) return;
+    const alternatives = corpus.suggest(question.value);
+    get('related-list').replaceChildren(...alternatives.map(candidate => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = candidate.question;
+      button.addEventListener('click', () => openCard(candidate));
+      item.append(button);
+      return item;
+    }));
+    related.hidden = !alternatives.length;
   });
 
   const fromLink = () => {

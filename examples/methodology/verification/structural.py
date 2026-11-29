@@ -22,5 +22,5 @@ def check_rejection(transform, error):
 validate()
 check_rejection(lambda root: (root / "demo/docs/data.json").write_text("{}"), "derived publication differs")
 check_rejection(lambda root: (root / "workers/metrics.json").write_text("[]"), "worker digest mismatch")
-check_rejection(lambda root: (root / "evidence/base-public.json").write_text("{}"), "v02 base changed")
+check_rejection(lambda root: (root / "evidence/base-public.json").write_text("{}"), "v03 base changed")
 print("Structural: 4/4 (control, altered publication, altered worker, altered base)")
