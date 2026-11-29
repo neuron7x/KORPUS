@@ -10,7 +10,7 @@
 python3 -m http.server 8080 --bind 127.0.0.1 --directory examples/methodology/demo/docs
 ```
 
-Відкрити `http://127.0.0.1:8080/`. Гілка `gh-pages` містить дерево `demo/docs` з перевіреного коміту. Коміт публікації вказує SHA джерела. Дані демо походять із 7 базових і 56 доданих навчальних карток, зв'язаних зі спостереженнями та хешами в `source_notes/`. У ZIP-оригіналі ці записи містяться в `evidence/`.
+Відкрити `http://127.0.0.1:8080/`. [Демо онлайн](https://neuron7x.github.io/KORPUS/). GitHub Actions перевіряє й публікує `demo/docs` після змін у цьому каталозі прикладу на `main`. Для повторної публікації запусти [Publish methodology demo](https://github.com/neuron7x/KORPUS/actions/workflows/methodology-pages.yml) з `main`. У разі відкату налаштуй Pages на гілку `gh-pages` і каталог `/`. Дані демо походять із 7 базових і 56 доданих навчальних карток, зв'язаних зі спостереженнями та хешами в `source_notes/`. У ZIP-оригіналі ці записи містяться в `evidence/`.
 
 Перевірка й повторна збірка з цієї теки:
 

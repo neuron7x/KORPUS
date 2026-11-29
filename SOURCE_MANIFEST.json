@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2350,
-  "root_sha256": "14a251c97a9eb5a72d2bdd3ed358356442c35b1141f5b6a14d7c1633ca2bf107",
+  "file_count": 2351,
+  "root_sha256": "434169a739a061620cedb6b40b03ac5be9b6e58f9b1c841b5abeaed9adb268f5",
   "files": [
     {
       "path": ".dockerignore",
@@ -87,6 +87,12 @@
       "path": ".github/workflows/gcp-production.yml",
       "bytes": 26468,
       "sha256": "268587e13d704bcd50c2c85dfe711ea282fad936f4a1840f3312ad121a9b1dfa",
+      "mode": "0644"
+    },
+    {
+      "path": ".github/workflows/methodology-pages.yml",
+      "bytes": 3087,
+      "sha256": "f9e26ec459ff1a5c4c249a1bfe269f0e2032546cb895c01bfd40b3a6fa05ad45",
       "mode": "0644"
     },
     {
@@ -8863,8 +8869,8 @@
     },
     {
       "path": "config/operations/desired-state.json",
-      "bytes": 6050,
-      "sha256": "1bf5abf20c146545cdcea11e57e5129ed7908c6cce4a4fd658f438915ea7bb10",
+      "bytes": 6224,
+      "sha256": "a5273e1cd01b2b177313b6825e231e11c6ce32ed62f49d01c0f52b2e891c81c8",
       "mode": "0644"
     },
     {
@@ -10861,8 +10867,8 @@
     },
     {
       "path": "examples/methodology/README.md",
-      "bytes": 2172,
-      "sha256": "533aebbe275ef8446815c822a3f0364e0523f26bc9e7252c1806b5bda310b208",
+      "bytes": 2487,
+      "sha256": "1f0272430b5807133dfaf27ababa4373f7b0b28411bf41df0df5e56e01b3163e",
       "mode": "0644"
     },
     {
