@@ -145,3 +145,17 @@ h4 { margin: 1.2rem 0 0.4rem; }
   scrollbar-gutter: stable;
 }
 #topics button:focus-visible { outline-offset: -3px; }
+.demo-route { margin-top: 1.3rem; }
+#demo-route { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+#demo-route button, #related-list button {
+  background: #fffcf6;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+}
+#demo-route button:hover, #related-list button:hover { background: #ebe3ed; }
+#related { margin-top: 1rem; }
+#related h3 { font: 700 1rem system-ui; margin-bottom: 0.6rem; }
+#related-list { display: grid; gap: 0.35rem; list-style: none; padding: 0; margin: 0; }
