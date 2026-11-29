@@ -7517,6 +7517,14 @@
       "max_nesting": 0,
       "proof_lines": 0,
       "reason": "Issue #136: initial measured ceiling for conservative single-letter name disambiguation; preserves existing question-module ceilings."
+    },
+    "apps/api/src/korpus/application/next_evidence_check.py": {
+      "lines": 66,
+      "max_complexity": 9,
+      "max_function_args": 2,
+      "max_function_lines": 21,
+      "max_nesting": 1,
+      "proof_lines": 0
     }
   },
   "note": "Module-size and structural-complexity ratchet. v0.9.7 hardening rebaselines only explicitly changed modules to exact measured values; unmodified growth remains forbidden. Function shape (max_function_lines / max_function_args / max_nesting) was added 2026-08-28 after an external audit found a 251-line function and a 24-parameter function inside modules that were under their line ceiling. Ceilings above the default record what was measured that day and may only be lowered.",
