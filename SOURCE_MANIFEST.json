@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2351,
-  "root_sha256": "85f3eda16786f508a106197ba8cd32407e5e66f088eab7d1b5c9c46d2b2c2376",
+  "file_count": 2353,
+  "root_sha256": "28cf01e2caf49bcd38f751c4909a54086f1e5b6012f0d593c58fffe8f7882368",
   "files": [
     {
       "path": ".dockerignore",
@@ -1503,6 +1503,12 @@
       "path": "apps/api/src/korpus/application/model_bulkhead.py",
       "bytes": 1082,
       "sha256": "a4f207d9d0fe29314bc142928afb1748798f7b67d2b7646c41ca4af1b7fb769e",
+      "mode": "0644"
+    },
+    {
+      "path": "apps/api/src/korpus/application/next_evidence_check.py",
+      "bytes": 2336,
+      "sha256": "1f57a4cf5001d8ed5365e49459246ba70004f627901f07f4c8ac6843961705ce",
       "mode": "0644"
     },
     {
@@ -5115,6 +5121,12 @@
       "path": "apps/api/tests/test_near_duplicate_governance.py",
       "bytes": 1623,
       "sha256": "85913801e30cc7f788bde7b08c2deaa24e40d5212b04027e82513604d94109a3",
+      "mode": "0644"
+    },
+    {
+      "path": "apps/api/tests/test_next_evidence_check.py",
+      "bytes": 4009,
+      "sha256": "835ad234f4b6e5c272f913d4a87d12a8a5b92601ceb4cd90c536abf2211a4365",
       "mode": "0644"
     },
     {
@@ -8911,8 +8923,8 @@
     },
     {
       "path": "config/operations/module-budget.json",
-      "bytes": 802637,
-      "sha256": "f107c9d75c6c20b3a15d34cfc7175c24dcf070f5b7f17e259a288a2df1386bea",
+      "bytes": 802863,
+      "sha256": "ce5d7866137d9f78b886171c55c8573d49bd65c196c956f913f4a7a43fb9e629",
       "mode": "0644"
     },
     {
