@@ -27,6 +27,22 @@ const evidenceLabels = {
   PROVISIONAL: 'Попередня оцінка',
   SOURCE_NOTE: 'Відповідь за джерелом'
 };
+const sourceMirrors = new Map([
+  ['https://www.nationalacademies.org/read/25303/chapter/6', 'https://www.ncbi.nlm.nih.gov/books/NBK547546/'],
+  ['https://www.nationalacademies.org/read/25303/chapter/7', 'https://www.ncbi.nlm.nih.gov/books/NBK547532/'],
+  ['https://www.nationalacademies.org/read/25303/chapter/8', 'https://www.ncbi.nlm.nih.gov/books/NBK547524/'],
+  ['https://www.nationalacademies.org/read/25303/chapter/10', 'https://www.ncbi.nlm.nih.gov/books/NBK547523/']
+]);
+
+function sourceLink(label, url) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.title = 'Відкриється в новій вкладці';
+  link.textContent = label;
+  return link;
+}
 
 function show(card, missing) {
   selected = card;
@@ -59,13 +75,13 @@ function show(card, missing) {
   get('answer-boundary').textContent = card.boundary;
   get('citations').replaceChildren(...card.citations.map(citation => {
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = citation.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.title = 'Відкриється в новій вкладці';
-    link.textContent = citation.title;
-    item.append(link, ' · ' + citation.locator);
+    item.append(sourceLink(citation.title, citation.url), ' · ' + citation.locator);
+    const mirror = sourceMirrors.get(citation.url);
+    if (mirror) {
+      const copy = sourceLink('Копія в NCBI Bookshelf', mirror);
+      copy.setAttribute('aria-label', 'Копія в NCBI Bookshelf. ' + citation.title);
+      item.append(' · ', copy);
+    }
     return item;
   }));
   announcement.textContent = 'Відповідь доступна. ' + card.title;

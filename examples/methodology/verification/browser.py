@@ -81,6 +81,13 @@ def load_recovery(browser):
 
 def smoke(page, url, cards):
     errors, outside = [], []
+    reference_chapters = {
+        6: "NBK547546",
+        7: "NBK547532",
+        8: "NBK547524",
+        10: "NBK547523",
+    }
+    publisher = "https://www.nationalacademies.org/read/25303/chapter/"
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: outside.append(request.url) if not request.url.startswith(url) else None)
     page.goto(url + "#n04-3")
@@ -93,7 +100,19 @@ def smoke(page, url, cards):
         query.press("Enter")
         expect(page.locator("#permalink")).to_have_attribute("href", "#" + card["id"])
         expect(page.locator("#answer-title")).to_have_text(card["title"])
-        expect(page.locator("#citations a")).to_have_count(len(card["citations"]))
+        expect(page.locator("#citations li")).to_have_count(len(card["citations"]))
+        for index, citation in enumerate(card["citations"]):
+            links = page.locator("#citations li").nth(index).locator("a")
+            expect(links.first).to_have_attribute("href", citation["url"])
+            if citation["url"].startswith(publisher):
+                chapter = int(citation["url"].removeprefix(publisher))
+                source = reference_chapters[chapter]
+                expect(links).to_have_count(2)
+                expect(links.nth(1)).to_have_attribute("href", f"https://www.ncbi.nlm.nih.gov/books/{source}/")
+                expect(links.nth(1)).to_have_attribute("target", "_blank")
+                expect(links.nth(1)).to_have_attribute("rel", "noopener noreferrer")
+            else:
+                expect(links).to_have_count(1)
     query.fill(cards[0]["question"].ljust(240) + " сторонній текст")
     query.press("Enter")
     expect(page.locator("#answer")).to_be_hidden()

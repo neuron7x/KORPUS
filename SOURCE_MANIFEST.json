@@ -3,7 +3,7 @@
   "kind": "source",
   "manifest_self_excluded": true,
   "file_count": 2351,
-  "root_sha256": "42fd26b1e0862371c3b858d6b4af6d29e50a4da7dac8ebf4bbbb0e6a877036f8",
+  "root_sha256": "3841dfef50493822e5d724ca75850b05404f81637ec12dcd47a9026b41b059d7",
   "files": [
     {
       "path": ".dockerignore",
@@ -10874,7 +10874,7 @@
     {
       "path": "examples/methodology/SHA256SUMS.txt",
       "bytes": 2357,
-      "sha256": "9d01419fee4b3e76fcfaf103ba1ed2bd3f6c9661f215097f416a895a5b0b8f2e",
+      "sha256": "536e330d1de33c351153e213c08a1b457ce12e8e56f5999f46697ba58a1e7941",
       "mode": "0644"
     },
     {
@@ -10891,8 +10891,8 @@
     },
     {
       "path": "examples/methodology/demo/docs/app.mjs",
-      "bytes": 8896,
-      "sha256": "0915b0ebe8e6e5b4b0abcb9851badb0c022a36ff4b6d57e363f9e99c95ae9f12",
+      "bytes": 9704,
+      "sha256": "7b0d710e1b91d943cf272b76dc2af5e3ba65467c6d48f2a37ee9cb685518bae5",
       "mode": "0644"
     },
     {
@@ -10963,8 +10963,8 @@
     },
     {
       "path": "examples/methodology/verification/browser.py",
-      "bytes": 8529,
-      "sha256": "9c22cae696febef5eb38a563c5b2754980f980cfa4c21ef1a8e0052909fdb43e",
+      "bytes": 9504,
+      "sha256": "4d1a344a39070576aae0924661a6d8fb43dd12eb232b70cb53288de11b973904",
       "mode": "0644"
     },
     {
