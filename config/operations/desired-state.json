@@ -1,7 +1,7 @@
 {
   "schema": "korpus.desired-state.v1",
   "release": "v0.9.7",
-  "root_sha256": "de02e342446a0bc3d3fc1e3f602b6a3318e677b9bc8e454e5e91fa70d0677fa1",
+  "root_sha256": "b2ef9b41f049398fb1fefc7357111dd8085f5f5b2a857ac362642aa7e8d23bc0",
   "records": [
     {
       "path": ".github/dependabot.yml",
@@ -25,7 +25,7 @@
     },
     {
       "path": ".github/workflows/dependency-review.yml",
-      "sha256": "c8c5f183533cdfe48c7e6e3b06ed9e3b2ece68f80d074b31f33b046b12f1e1a9",
+      "sha256": "93d545499612e26ab7a75674c9128131f19da03e7f79f464f1742fdb00c667e9",
       "bytes": 661
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "path": ".github/workflows/methodology-pages.yml",
-      "sha256": "f9e26ec459ff1a5c4c249a1bfe269f0e2032546cb895c01bfd40b3a6fa05ad45",
+      "sha256": "5c71cbad36e011647d2ae1133884bc315cc087e681cbda0772525c53cc33c04d",
       "bytes": 3087
     },
     {
