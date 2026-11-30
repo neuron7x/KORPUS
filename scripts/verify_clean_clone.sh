@@ -33,17 +33,83 @@ TARGET="${1:-${TMPDIR:-/tmp}/korpus-clean-clone-$$}"
 # створений для дорогого за побудовою. У `check` цього набору немає.
 TARGETS="${GATES:-eval migration-gate scale mutation operational-gate validate api-test}"
 
+prepare_canonical_branch() {
+  local branch local_ref source_ref canonical_commit clone_commit
+  # Read the declaration committed in the cloned candidate.
+  branch="$(python3 -I -B - "$TARGET" <<'PY'
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(root / "scripts"))
+from canonical_declaration import canonical_branch
+
+branch = canonical_branch(root)
+if "\0" in branch or "\n" in branch:
+    sys.exit("FAIL: invalid declared canonical branch")
+print(branch)
+PY
+  )" || return 1
+  if [ "$(git -C "$TARGET" check-ref-format --branch "$branch" 2>/dev/null)" != "$branch" ]; then
+    echo "FAIL: invalid declared canonical branch" >&2
+    return 1
+  fi
+
+  local_ref="refs/heads/$branch"
+  source_ref="$local_ref"
+  if ! canonical_commit="$(git -C "$ROOT" show-ref --verify --hash "$source_ref" 2>/dev/null)"; then
+    # A topic-only source can carry the canonical commit as an origin-tracking ref.
+    source_ref="refs/remotes/origin/$branch"
+    canonical_commit="$(git -C "$ROOT" show-ref --verify --hash "$source_ref" 2>/dev/null)" || {
+      echo "FAIL: declared canonical branch has no source ref: $branch" >&2
+      return 1
+    }
+  fi
+  if [ "$(git -C "$ROOT" cat-file -t "$canonical_commit")" != commit ]; then
+    echo "FAIL: declared canonical branch must point to a commit: $source_ref" >&2
+    return 1
+  fi
+
+  if clone_commit="$(git -C "$TARGET" show-ref --verify --hash "$local_ref" 2>/dev/null)"; then
+    if [ "$clone_commit" != "$canonical_commit" ]; then
+      echo "FAIL: cloned canonical branch differs from source ref: $source_ref" >&2
+      return 1
+    fi
+    return 0
+  fi
+  if ! git -C "$TARGET" cat-file -e "$canonical_commit^{commit}" 2>/dev/null; then
+    git -C "$TARGET" fetch --quiet --no-tags "$ROOT" "$source_ref" || return 1
+    if [ "$(git -C "$TARGET" rev-parse --verify FETCH_HEAD)" != "$canonical_commit" ]; then
+      echo "FAIL: source canonical branch moved during fetch: $source_ref" >&2
+      return 1
+    fi
+  fi
+  git -C "$TARGET" update-ref "$local_ref" "$canonical_commit" ""
+}
+
+candidate="$(git -C "$ROOT" rev-parse --verify HEAD)"
 rm -rf "$TARGET"
 git clone --quiet --no-local "$ROOT" "$TARGET"
 # The virtualenv is not in the commit and does not need to be: it is the interpreter, not
 # the artefact under test.
 ln -s "$ROOT/apps/api/.venv" "$TARGET/apps/api/.venv"
 
-COMMIT="$(git -C "$ROOT" rev-parse HEAD)"
+COMMIT="$(git -C "$TARGET" rev-parse --verify HEAD)"
 echo "clean clone of ${COMMIT:0:8} at $TARGET"
 started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 status=0
-make -C "$TARGET" $TARGETS || status=$?
+if [ "$COMMIT" != "$candidate" ]; then
+  echo "FAIL: source HEAD changed during clone" >&2
+  status=1
+elif prepare_canonical_branch; then
+  make -C "$TARGET" $TARGETS || status=$?
+  if [ "$(git -C "$TARGET" rev-parse --verify HEAD)" != "$COMMIT" ]; then
+    echo "FAIL: cloned HEAD changed during verification" >&2
+    status=1
+  fi
+else
+  status=1
+fi
 
 # Звіт пишеться ЗАВЖДИ, і в цьому весь сенс. Вимір, чий результат нікуди не лягає, не є
 # виміром: споживач читає файл від попереднього прогону й не має способу дізнатись, що
@@ -65,7 +131,6 @@ cat > "$REPORT" <<JSON
 JSON
 
 if [ "$status" -ne 0 ]; then
-  echo "FAIL: the commit does not stand on its own — $TARGETS failed in a clean clone" >&2
-  echo "The working tree passing here means the difference is untracked or uncommitted." >&2
+  echo "FAIL: clean clone verification failed for ${COMMIT:0:8}" >&2
 fi
 exit "$status"
