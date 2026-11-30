@@ -1,6 +1,7 @@
 """Derive the publication from the verified v03 corpus and frozen supplement files."""
 import hashlib
 import json
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -33,6 +34,25 @@ def read(path):
 
 def encode(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def query_key(query):
+    punctuation = str.maketrans({"’": "'", "ʼ": "'", "‘": "'", "−": "-", "–": "-"})
+    return " ".join(unicodedata.normalize("NFC", query).lower().translate(punctuation).split()).rstrip("?!….").rstrip()
+
+
+def retrieval_profiles(root, cards):
+    profiles = read(root / "source_notes/retrieval-profiles.json")
+    require(isinstance(profiles, dict) and set(profiles) == {card["id"] for card in cards}, "retrieval profile inventory")
+    registered = {query_key(query) for card in cards for query in [card["question"], *card["aliases"]]}
+    for card_id, variants in profiles.items():
+        require(isinstance(variants, list) and 3 <= len(variants) <= 8, f"retrieval variants: {card_id}")
+        for query in variants:
+            require(isinstance(query, str) and 0 < len(query) <= 200, f"retrieval query length: {card_id}")
+            key = query_key(query)
+            require(key and key not in registered, f"ambiguous retrieval query: {card_id}")
+            registered.add(key)
+    return profiles
 
 
 def derive(root=ROOT):
@@ -69,7 +89,7 @@ def derive(root=ROOT):
         cards.append(indexed[parent])
         cards.extend(indexed[f"{parent}-{i}"] for i in range(1, 5))
         cards.extend(additions[f"{parent}-{i}"] for i in range(5, 9))
-    return base | {"cards": cards}
+    return base | {"cards": cards, "retrieval": retrieval_profiles(root, cards)}
 
 
 def validate(root=ROOT):

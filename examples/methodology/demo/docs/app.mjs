@@ -20,7 +20,7 @@ const route = [
   ['Часовий ряд', 'n04'], ['Одиниці', 'n05'], ['Повторення', 'n06'], ['Джерела', 'n07']
 ];
 const initial = 'Оберіть приклад або введіть своє запитання.';
-const noMatch = 'Точного збігу з перевіреним запитанням немає. Оберіть запитання зі списку.';
+const noMatch = 'Не вдалося однозначно зіставити запит із перевіреною карткою.';
 const noLink = 'За цим посиланням немає відповіді. Оберіть приклад зі списку.';
 const evidenceLabels = {
   SIX_PREDICATES_TRUE: 'Шість предикатів виконано',
@@ -42,7 +42,7 @@ function sourceLink(label, url) {
   return link;
 }
 
-function show(card, missing) {
+function show(card, missing, paraphrase = false) {
   selected = card;
   const position = route.findIndex(([, id]) => id === card?.parent);
   get('present-step').textContent = position < 0 ? 'Оберіть тему' : `${position + 1} / ${route.length}`;
@@ -65,7 +65,8 @@ function show(card, missing) {
     return;
   }
 
-  get('evidence-state').textContent = evidenceLabels[card.evidence];
+  const evidenceLabel = evidenceLabels[card.evidence];
+  get('evidence-state').textContent = paraphrase ? evidenceLabel + ' · Збіг за змістом' : evidenceLabel;
   answer.dataset.evidence = card.evidence;
   get('permalink').href = '#' + card.id;
   get('answer-title').textContent = card.title;
@@ -82,7 +83,7 @@ function show(card, missing) {
     }
     return item;
   }));
-  announcement.textContent = 'Відповідь доступна. ' + card.title;
+  announcement.textContent = (paraphrase ? 'Картку підібрано за змістом. ' : 'Відповідь доступна. ') + card.title;
 }
 
 function updateUrl(card) {
@@ -169,7 +170,7 @@ try {
   form.addEventListener('submit', () => {
     const card = corpus.answer(question.value);
     updateUrl(card);
-    show(card, noMatch);
+    show(card, noMatch, Boolean(card) && !corpus.isRegistered(question.value));
     if (card) return;
     const alternatives = corpus.suggest(question.value);
     get('related-list').replaceChildren(...alternatives.map(candidate => {

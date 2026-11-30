@@ -112,13 +112,17 @@ def smoke(page, url, cards):
     query.fill(cards[0]["question"].ljust(240) + " сторонній текст")
     query.press("Enter")
     expect(page.locator("#answer")).to_be_hidden()
-    expect(page.locator("#result-state")).to_contain_text("Точного збігу з перевіреним запитанням немає")
+    expect(page.locator("#result-state")).to_contain_text("Не вдалося однозначно зіставити запит із перевіреною карткою")
     query.fill("Детальніше про автокореляція")
     query.press("Enter")
     expect(page.locator("#related")).to_be_visible()
     expect(page.locator("#answer")).to_be_hidden()
     page.locator("#related-list button").first.click()
     expect(page.locator("#answer")).to_be_visible()
+    query.fill("Чому середнє з тренування дає від’ємний R^2?")
+    query.press("Enter")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n03-5")
+    expect(page.locator("#evidence-state")).to_contain_text("Збіг за змістом")
     for number in range(1, 8):
         key = f"n{number:02}"
         page.locator(f"#demo-route button[data-route={key}]").click()
