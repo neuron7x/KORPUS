@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="camo">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,24 +12,35 @@
 <body>
   <a class="skip-link" href="#question">До запитання</a>
   <header class="masthead">
-    <a class="brand" href="./">КОРПУС</a>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>КОРПУС</a>
     <span class="masthead-label">Навчальне демо</span>
-    <button type="button" id="present-toggle" aria-pressed="false" disabled>Режим показу</button>
+    <div class="masthead-actions">
+      <button type="button" id="theme-toggle" aria-pressed="true" disabled>
+        <span class="theme-mark" aria-hidden="true"></span>Камуфляж
+      </button>
+      <button type="button" id="present-toggle" aria-pressed="false" disabled>Режим показу</button>
+    </div>
   </header>
   <main>
-    <div class="intro-block">
-      <h1>Наукова методологія</h1>
-    <p class="intro" id="scope">Вибірка, похибка, вимірювання та перевірка джерел. Відповіді з першоджерелами й межами застосування.</p>
-    </div>
-    <form id="question-form">
-      <label for="question">Запитання</label>
-      <div class="input-row">
-        <input id="question" type="text" autocomplete="off" spellcheck="false"
-               placeholder="Наприклад, чому у вибірковій дисперсії n−1?" aria-describedby="question-help" required disabled>
-        <button type="submit" id="submit" disabled>Знайти відповідь</button>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-art" aria-hidden="true"><span class="camo-patches"></span><span class="signal-mark"></span></div>
+      <div class="intro-block">
+        <p class="hero-label">Наукова методологія</p>
+        <h1 id="hero-heading">Запитай <strong>КОРПУС</strong></h1>
+        <p class="intro" id="scope">Вибірка, похибка, вимірювання та перевірка джерел. Відповіді з першоджерелами й межами застосування.</p>
       </div>
-      <p id="question-help">Запитай своїми словами або обери тему нижче.</p>
-    </form>
+      <search class="ask-panel">
+        <form id="question-form">
+          <label for="question">Запитання</label>
+          <div class="input-row">
+            <input id="question" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                   placeholder="Чому у вибірковій дисперсії n−1?" aria-describedby="question-help" required disabled>
+            <button type="submit" id="submit" disabled>Знайти відповідь <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="question-help">Запитай своїми словами або обери тему нижче.</p>
+        </form>
+      </search>
+    </section>
     <nav class="demo-route" aria-label="Маршрут показу">
       <h2>Маршрут показу</h2>
       <div id="demo-route"></div>

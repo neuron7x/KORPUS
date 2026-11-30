@@ -3,7 +3,7 @@
   "kind": "source",
   "manifest_self_excluded": true,
   "file_count": 2354,
-  "root_sha256": "a254048bf92551ab49352d8d0cd53b8ff04767eac8aba8abca5e9a909760662f",
+  "root_sha256": "65a0b3ff20a6dbfad974a849e909a2f9c882ea4957ca308608f0ecfc74c94077",
   "files": [
     {
       "path": ".dockerignore",
@@ -10874,13 +10874,13 @@
     {
       "path": "examples/methodology/SHA256SUMS.txt",
       "bytes": 2664,
-      "sha256": "7e1c3834cbba93f1d5d3c485848420115ca7ad9424f226a5eb3be975c0260021",
+      "sha256": "62d3fd91acd94ce6a25c532279f11db19d2e048fc0c791c1fcb8ac360e5db9c7",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/demo/README.md",
-      "bytes": 1626,
-      "sha256": "d97eb4ccbd3f8529bdac322dd20778fc9a3d36506642afc6022bfb86f55f2d9e",
+      "bytes": 1981,
+      "sha256": "af3701599241166f9210eeca2620e384b4599e011a7b40a187c7cc417f287a07",
       "mode": "0644"
     },
     {
@@ -10891,8 +10891,8 @@
     },
     {
       "path": "examples/methodology/demo/docs/app.mjs",
-      "bytes": 9703,
-      "sha256": "ba6a097374735e2ac983b5524d1c92eea84ef3a273c38683b7e42011f156ae7e",
+      "bytes": 10660,
+      "sha256": "23625f6eafb3a77ed587ab277363133bcd819bb03e592842dba7b229ccdfd40b",
       "mode": "0644"
     },
     {
@@ -10909,14 +10909,14 @@
     },
     {
       "path": "examples/methodology/demo/docs/index.html",
-      "bytes": 4597,
-      "sha256": "00a54e318577ae5dbc760aa877be4c078a75efb07cd02475e6c5f1e618439abd",
+      "bytes": 5306,
+      "sha256": "74f17e8d4bb7cf7a61deb978fa9e271f0c2993008d14638a2363b65e106b7b27",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/demo/docs/style.css",
-      "bytes": 7812,
-      "sha256": "d6c69733d20f9541dc543621c7c6386797e509456a08f5b4194db2de098c7c33",
+      "bytes": 13512,
+      "sha256": "0dc446bac5c2f0950995d83313184d93bffefcb4f3bc8f2856adc119ca8297a6",
       "mode": "0644"
     },
     {
@@ -10969,8 +10969,8 @@
     },
     {
       "path": "examples/methodology/verification/browser.py",
-      "bytes": 9778,
-      "sha256": "f20b8448fea4208994948da2a9a5617ad97770b6409c29605a3fc018d02aa9d2",
+      "bytes": 10714,
+      "sha256": "35cda77fb52b1d372a60e43ea9a264485d7008a33a627cc01e43b632ba4d2745",
       "mode": "0644"
     },
     {
