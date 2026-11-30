@@ -1,0 +1,272 @@
+[
+  {
+    "url": "https://aapor.org/wp-content/uploads/2022/11/NPS_TF_Report_Final_7_revised_FNL_6_22_13.pdf",
+    "checked_utc": "2026-11-29T20:06:49.327289+00:00",
+    "http": 200,
+    "effective_url": "https://aapor.org/wp-content/uploads/2022/11/NPS_TF_Report_Final_7_revised_FNL_6_22_13.pdf",
+    "bytes": 973662,
+    "mime": "application/pdf",
+    "content_sha256": "9de97b70c6dce33e5d1cfa45668bfc22c1277634357c583706fc41aa4b8e727f"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "checked_utc": "2026-11-29T20:06:49.327952+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "bytes": 15643,
+    "mime": "text/html",
+    "content_sha256": "dc82d38f804b9205ad1e6022c32c8161636ac6a3e598bb66d4ea111f720688c4"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm",
+    "checked_utc": "2026-11-29T20:06:49.328714+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm",
+    "bytes": 10302,
+    "mime": "text/html",
+    "content_sha256": "dfb6fbde53798ce56eaa5577fa10a4512e20c8a58557101ce16f0c5f94aa5960"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm",
+    "checked_utc": "2026-11-29T20:06:49.329241+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm",
+    "bytes": 10278,
+    "mime": "text/html",
+    "content_sha256": "ff14374a6959f38227471eba012d047a30dc16b6b87a32631fdbc6ff26844be2"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm",
+    "checked_utc": "2026-11-29T20:06:49.329662+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm",
+    "bytes": 13897,
+    "mime": "text/html",
+    "content_sha256": "4e185ef4192897e66d82c76e0bbc084359f0cb8b27dac6e53ec519d2a3a85a1b"
+  },
+  {
+    "url": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
+    "checked_utc": "2026-11-29T20:06:49.329971+00:00",
+    "http": 200,
+    "effective_url": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
+    "bytes": 14935,
+    "mime": "text/html",
+    "content_sha256": "b215d2f3cb57a6466cb245268629e367f8dc0c7da414a15dd0324d8a468272fd"
+  },
+  {
+    "url": "https://jcgm.bipm.org/vim/en/2.16.html",
+    "checked_utc": "2026-11-29T20:06:49.330352+00:00",
+    "http": 200,
+    "effective_url": "https://jcgm.bipm.org/vim/en/2.16.html",
+    "bytes": 17781,
+    "mime": "text/html",
+    "content_sha256": "b60c34c219ddba1d937533957786b41b970aa01bae3cd4aba75dfb2d948c53c3"
+  },
+  {
+    "url": "https://jcgm.bipm.org/vim/en/2.41.html",
+    "checked_utc": "2026-11-29T20:06:49.330855+00:00",
+    "http": 200,
+    "effective_url": "https://jcgm.bipm.org/vim/en/2.41.html",
+    "bytes": 21384,
+    "mime": "text/html",
+    "content_sha256": "3c06dca2ea8ad71516b027b9979e7a8381edd1576606ad10a379591c4cb6dba4"
+  },
+  {
+    "url": "https://jcgm.bipm.org/vim/en/2.47.html",
+    "checked_utc": "2026-11-29T20:06:49.724619+00:00",
+    "http": 200,
+    "effective_url": "https://jcgm.bipm.org/vim/en/2.47.html",
+    "bytes": 17820,
+    "mime": "text/html",
+    "content_sha256": "5046ed29cfceff8970f18e47f3da20be5afbaeba7d3684fbc9a4260416f58ac5"
+  },
+  {
+    "url": "https://jcgm.bipm.org/vim/en/2.53.html",
+    "checked_utc": "2026-11-29T20:06:49.736046+00:00",
+    "http": 200,
+    "effective_url": "https://jcgm.bipm.org/vim/en/2.53.html",
+    "bytes": 14731,
+    "mime": "text/html",
+    "content_sha256": "b96b5ee8e30269c1a8ddce12afed516d10b0b5a21c255b3e75c839a4a29121e4"
+  },
+  {
+    "url": "https://scikit-learn.org/1.8/modules/generated/sklearn.dummy.DummyRegressor.html",
+    "checked_utc": "2026-11-29T20:06:49.737894+00:00",
+    "http": 200,
+    "effective_url": "https://scikit-learn.org/1.8/modules/generated/sklearn.dummy.DummyRegressor.html",
+    "bytes": 144013,
+    "mime": "text/html",
+    "content_sha256": "d6fb1159e07971b87f39d2bc185156f783b2e05d0ac7ee6a71de8afb72eb0485"
+  },
+  {
+    "url": "https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.r2_score.html",
+    "checked_utc": "2026-11-29T20:06:49.964216+00:00",
+    "http": 200,
+    "effective_url": "https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.r2_score.html",
+    "bytes": 124662,
+    "mime": "text/html",
+    "content_sha256": "d82fec67725387d47d2b2809918e3fdd3db5288f81b4fa21cf07cd8967251f95"
+  },
+  {
+    "url": "https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.root_mean_squared_error.html",
+    "checked_utc": "2026-11-29T20:06:49.965784+00:00",
+    "http": 200,
+    "effective_url": "https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.root_mean_squared_error.html",
+    "bytes": 114097,
+    "mime": "text/html",
+    "content_sha256": "0a089aee1e1728180a7e3391c0e02693409e19b075b4a79b1042fe28685da854"
+  },
+  {
+    "url": "https://scikit-learn.org/1.8/modules/model_evaluation.html",
+    "checked_utc": "2026-11-29T20:06:49.977680+00:00",
+    "http": 200,
+    "effective_url": "https://scikit-learn.org/1.8/modules/model_evaluation.html",
+    "bytes": 435098,
+    "mime": "text/html",
+    "content_sha256": "18e1fc77450ad2529302c6366d31c77a39f3bd887653303dcca67d40f657eb16"
+  },
+  {
+    "url": "https://unstats.un.org/capacity-development/handbook/chapters/Chapter9_Handbook_2025A_202505.pdf",
+    "checked_utc": "2026-11-29T20:06:50.058653+00:00",
+    "http": 200,
+    "effective_url": "https://unstats.un.org/capacity-development/handbook/chapters/Chapter9_Handbook_2025A_202505.pdf",
+    "bytes": 2946620,
+    "mime": "application/pdf",
+    "content_sha256": "89ef1c0a8d421ce57973b1851be50c040a4cce807ea39998df208f019900c049"
+  },
+  {
+    "url": "https://unstats.un.org/unsd/hhsurveys/pdf/chapter_6.pdf",
+    "checked_utc": "2026-11-29T20:06:50.058917+00:00",
+    "http": 200,
+    "effective_url": "https://unstats.un.org/unsd/hhsurveys/pdf/chapter_6.pdf",
+    "bytes": 260064,
+    "mime": "application/pdf",
+    "content_sha256": "4f1bd1ee95e6f23670d5530fc7b4d5a0723b0bb3a69b8c9b27054c53b986d978"
+  },
+  {
+    "url": "https://www.itl.nist.gov/div898/handbook/ppc/section2/ppc231.htm",
+    "checked_utc": "2026-11-29T20:06:50.071782+00:00",
+    "http": 200,
+    "effective_url": "https://www.itl.nist.gov/div898/handbook/ppc/section2/ppc231.htm",
+    "bytes": 17252,
+    "mime": "text/html",
+    "content_sha256": "fc3f9571cff4e809dc9ca1393718095b067f18aa806752da478a6f47c433c709"
+  },
+  {
+    "url": "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/sdconfli.htm",
+    "checked_utc": "2026-11-29T20:06:50.097700+00:00",
+    "http": 200,
+    "effective_url": "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/sdconfli.htm",
+    "bytes": 35951,
+    "mime": "text/html",
+    "content_sha256": "6a5d0ef259bbb21a7c37075a774a22f2ccd852a661f0c699a72effe31f4179f2"
+  },
+  {
+    "url": "https://www.nationalacademies.org/read/25303/chapter/10",
+    "checked_utc": "2026-11-29T20:07:31.018611+00:00",
+    "http": 200,
+    "mime": "text/html; charset=UTF-8",
+    "effective_url": "https://www.nationalacademies.org/read/25303/chapter/10",
+    "bytes": 621792,
+    "content_sha256": "dfcd76c52c72ae538cddfac2bfcb9d074b821f84efbb9d7366d344b7389127a8"
+  },
+  {
+    "url": "https://www.nationalacademies.org/read/25303/chapter/6",
+    "checked_utc": "2026-11-29T20:07:30.349313+00:00",
+    "http": 200,
+    "mime": "text/html; charset=UTF-8",
+    "effective_url": "https://www.nationalacademies.org/read/25303/chapter/6",
+    "bytes": 549105,
+    "content_sha256": "7cf1d82726f8f02deb16f647679e59e2959e8837118b07520ca459fd301e2f97"
+  },
+  {
+    "url": "https://www.nationalacademies.org/read/25303/chapter/7",
+    "checked_utc": "2026-11-29T20:07:30.577269+00:00",
+    "http": 200,
+    "mime": "text/html; charset=UTF-8",
+    "effective_url": "https://www.nationalacademies.org/read/25303/chapter/7",
+    "bytes": 552712,
+    "content_sha256": "65c46645686de52e70f93e39259bb4c6606510f2d62d7b395c9c57d6ccaf5992"
+  },
+  {
+    "url": "https://www.nationalacademies.org/read/25303/chapter/8",
+    "checked_utc": "2026-11-29T20:07:32.470484+00:00",
+    "http": 200,
+    "mime": "text/html; charset=UTF-8",
+    "effective_url": "https://www.nationalacademies.org/read/25303/chapter/8",
+    "bytes": 876439,
+    "content_sha256": "7f3ba342cb2fd303fc94d61f20b882f95c7db9e9e1a890224875dfb19d7f5345"
+  },
+  {
+    "url": "https://www.nist.gov/metrology/metrological-traceability",
+    "checked_utc": "2026-11-29T20:06:50.314142+00:00",
+    "http": 200,
+    "effective_url": "https://www.nist.gov/metrology/metrological-traceability",
+    "bytes": 180747,
+    "mime": "text/html",
+    "content_sha256": "77f8e52210441920905de16efd046fc08add96e3bcf66552a2ed24f5ee38b2fc"
+  },
+  {
+    "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty",
+    "checked_utc": "2026-11-29T20:06:50.337319+00:00",
+    "http": 200,
+    "effective_url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty",
+    "bytes": 93958,
+    "mime": "text/html",
+    "content_sha256": "d9e51fbf1fad57557a88b5b260d7d2456ec05398cdf07b7f99678ad42b539f71"
+  },
+  {
+    "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+    "checked_utc": "2026-11-29T20:06:50.348084+00:00",
+    "http": 200,
+    "effective_url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+    "bytes": 93328,
+    "mime": "text/html",
+    "content_sha256": "a92488bfc2802c45df435fb7b54255cf4a980f65d0de7291380cc256dfbf7ffb"
+  },
+  {
+    "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+    "checked_utc": "2026-11-29T20:06:50.420312+00:00",
+    "http": 200,
+    "effective_url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+    "bytes": 94300,
+    "mime": "text/html",
+    "content_sha256": "1bda05f7a0f47c66e56dfbdf06265ac3fc1b8a4f680c3899d8b6b1e155b936c6"
+  },
+  {
+    "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+    "checked_utc": "2026-11-29T20:06:50.420618+00:00",
+    "http": 200,
+    "effective_url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+    "bytes": 93281,
+    "mime": "text/html",
+    "content_sha256": "d25d0228230c920364c9ca44bf004148f174bef9ab369e54efed942eb11d18ce"
+  },
+  {
+    "url": "https://www.w3.org/TR/prov-dm/",
+    "checked_utc": "2026-11-29T20:06:50.846055+00:00",
+    "http": 200,
+    "effective_url": "https://www.w3.org/TR/prov-dm/",
+    "bytes": 271572,
+    "mime": "text/html",
+    "content_sha256": "5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88"
+  },
+  {
+    "url": "https://www.w3.org/TR/vocab-dcat-3/",
+    "checked_utc": "2026-11-29T20:06:50.983190+00:00",
+    "http": 200,
+    "effective_url": "https://www.w3.org/TR/vocab-dcat-3/",
+    "bytes": 664822,
+    "mime": "text/html",
+    "content_sha256": "068b43f7814525ea784b7d565ada8de2b4538f5377517c4f0ec9b162a34dedfb"
+  },
+  {
+    "url": "https://www.w3.org/TR/vocab-dqv/",
+    "checked_utc": "2026-11-29T20:06:51.045079+00:00",
+    "http": 200,
+    "effective_url": "https://www.w3.org/TR/vocab-dqv/",
+    "bytes": 183523,
+    "mime": "text/html",
+    "content_sha256": "271d3e820c681127131595d2c8bf8345e925149192f6cab821f101f09d372a63"
+  }
+]
