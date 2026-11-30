@@ -21,7 +21,11 @@ def build(path, destination):
         css = read("style.css")
         corpus = read("corpus.mjs").replace("export ", "")
         app = re.sub(r"^import .*?;\n", "", read("app.mjs"), count=1)
-        old = """  const response = await fetch('./data.json', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+        old = """  const response = await fetch('./data.json', {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(8_000)
+  });
   if (!response.ok) throw new Error('Дані недоступні');
   const corpus = prepareCorpus(await response.json());"""
         if old not in app:

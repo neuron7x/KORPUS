@@ -52,3 +52,24 @@ test('lexical suggestions require an explicit selection and never become answers
   assert.deepEqual(corpus.suggest('позапрограмний артефакт'), []);
   assert.deepEqual(corpus.suggest(query.padEnd(241)), []);
 });
+
+test('Ukrainian inflections and technical notation guide topic selection', () => {
+  for (const query of ['Що таке дисперсія?', 'Поясніть дисперсію']) {
+    const candidates = corpus.suggest(query);
+    assert.ok(candidates.length > 0);
+    assert.ok(candidates.every(card => card.parent === 'n02'));
+    assert.equal(corpus.answer(query), null);
+  }
+  for (const notation of ['R2', 'R²', 'R^2']) {
+    const query = `Чому середнє з тренування дає від’ємний ${notation}?`;
+    assert.ok(corpus.suggest(query).some(card => card.id === 'n03-5'));
+    assert.equal(corpus.answer(query), null);
+  }
+  for (const query of ['ACF', 'Розкажіть про автокореляцію']) {
+    assert.ok(corpus.suggest(query).some(card => card.parent === 'n04'));
+    assert.equal(corpus.answer(query), null);
+  }
+  assert.deepEqual(corpus.suggest('Поясни значення слова лаг у комп’ютерній грі'), []);
+  assert.deepEqual(corpus.suggest('Де взяти середню температуру Києва завтра?'), []);
+  assert.deepEqual(corpus.suggest('Що це таке?'), []);
+});

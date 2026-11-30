@@ -20,13 +20,27 @@ const route = [
   ['Часовий ряд', 'n04'], ['Одиниці', 'n05'], ['Повторення', 'n06'], ['Джерела', 'n07']
 ];
 const initial = 'Оберіть приклад або введіть своє запитання.';
-const noMatch = 'Для цього запитання в демо немає підтвердженої відповіді. Оберіть приклад зі списку.';
+const noMatch = 'Точного збігу з перевіреним запитанням немає. Оберіть запитання зі списку.';
 const noLink = 'За цим посиланням немає відповіді. Оберіть приклад зі списку.';
 const evidenceLabels = {
   SIX_PREDICATES_TRUE: 'Шість предикатів виконано',
   PROVISIONAL: 'Попередня оцінка',
   SOURCE_NOTE: 'Відповідь за джерелом'
 };
+const publisherCopies = new Map([6, 7, 8, 10].map(chapter => [
+  `https://www.nationalacademies.org/read/25303/chapter/${chapter}`,
+  `https://uwnxt.nationalacademies.org/read/25303/chapter/${chapter}`
+]));
+
+function sourceLink(label, url) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.title = 'Відкриється в новій вкладці';
+  link.textContent = label;
+  return link;
+}
 
 function show(card, missing) {
   selected = card;
@@ -59,13 +73,13 @@ function show(card, missing) {
   get('answer-boundary').textContent = card.boundary;
   get('citations').replaceChildren(...card.citations.map(citation => {
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = citation.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.title = 'Відкриється в новій вкладці';
-    link.textContent = citation.title;
-    item.append(link, ' · ' + citation.locator);
+    item.append(sourceLink(citation.title, citation.url), ' · ' + citation.locator);
+    const mirror = publisherCopies.get(citation.url);
+    if (mirror) {
+      const copy = sourceLink('Резервна сторінка видавця', mirror);
+      copy.setAttribute('aria-label', 'Резервна сторінка видавця. ' + citation.title);
+      item.append(' · ', copy);
+    }
     return item;
   }));
   announcement.textContent = 'Відповідь доступна. ' + card.title;
@@ -88,11 +102,16 @@ function openCard(card, focusAnswer = false) {
 form.addEventListener('submit', event => event.preventDefault());
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault();
-  question.focus();
+  (question.disabled ? state : question).focus();
 });
 
 try {
-  const response = await fetch('./data.json', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  announcement.textContent = state.textContent;
+  const response = await fetch('./data.json', {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(8_000)
+  });
   if (!response.ok) throw new Error('Дані недоступні');
   const corpus = prepareCorpus(await response.json());
 
@@ -206,6 +225,9 @@ try {
   question.disabled = false;
   get('submit').disabled = false;
   fromLink();
-} catch {
-  show(null, 'Демо тимчасово недоступне. Оновіть сторінку, щоб повторити завантаження.');
+} catch (error) {
+  const failure = error?.name === 'TimeoutError'
+    ? 'Не вдалося завантажити запитання вчасно.'
+    : 'Демо тимчасово недоступне.';
+  show(null, `${failure} Оновіть сторінку, щоб повторити завантаження.`);
 }
