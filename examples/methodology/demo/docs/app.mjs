@@ -27,12 +27,10 @@ const evidenceLabels = {
   PROVISIONAL: 'Попередня оцінка',
   SOURCE_NOTE: 'Відповідь за джерелом'
 };
-const sourceMirrors = new Map([
-  ['https://www.nationalacademies.org/read/25303/chapter/6', 'https://www.ncbi.nlm.nih.gov/books/NBK547546/'],
-  ['https://www.nationalacademies.org/read/25303/chapter/7', 'https://www.ncbi.nlm.nih.gov/books/NBK547532/'],
-  ['https://www.nationalacademies.org/read/25303/chapter/8', 'https://www.ncbi.nlm.nih.gov/books/NBK547524/'],
-  ['https://www.nationalacademies.org/read/25303/chapter/10', 'https://www.ncbi.nlm.nih.gov/books/NBK547523/']
-]);
+const publisherCopies = new Map([6, 7, 8, 10].map(chapter => [
+  `https://www.nationalacademies.org/read/25303/chapter/${chapter}`,
+  `https://uwnxt.nationalacademies.org/read/25303/chapter/${chapter}`
+]));
 
 function sourceLink(label, url) {
   const link = document.createElement('a');
@@ -76,10 +74,10 @@ function show(card, missing) {
   get('citations').replaceChildren(...card.citations.map(citation => {
     const item = document.createElement('li');
     item.append(sourceLink(citation.title, citation.url), ' · ' + citation.locator);
-    const mirror = sourceMirrors.get(citation.url);
+    const mirror = publisherCopies.get(citation.url);
     if (mirror) {
-      const copy = sourceLink('Копія в NCBI Bookshelf', mirror);
-      copy.setAttribute('aria-label', 'Копія в NCBI Bookshelf. ' + citation.title);
+      const copy = sourceLink('Резервна сторінка видавця', mirror);
+      copy.setAttribute('aria-label', 'Резервна сторінка видавця. ' + citation.title);
       item.append(' · ', copy);
     }
     return item;

@@ -81,13 +81,8 @@ def load_recovery(browser):
 
 def smoke(page, url, cards):
     errors, outside = [], []
-    reference_chapters = {
-        6: "NBK547546",
-        7: "NBK547532",
-        8: "NBK547524",
-        10: "NBK547523",
-    }
     publisher = "https://www.nationalacademies.org/read/25303/chapter/"
+    publisher_references = {f"{publisher}{chapter}" for chapter in (6, 7, 8, 10)}
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: outside.append(request.url) if not request.url.startswith(url) else None)
     page.goto(url + "#n04-3")
@@ -104,11 +99,12 @@ def smoke(page, url, cards):
         for index, citation in enumerate(card["citations"]):
             links = page.locator("#citations li").nth(index).locator("a")
             expect(links.first).to_have_attribute("href", citation["url"])
-            if citation["url"].startswith(publisher):
-                chapter = int(citation["url"].removeprefix(publisher))
-                source = reference_chapters[chapter]
+            if citation["url"] in publisher_references:
+                chapter = citation["url"].removeprefix(publisher)
                 expect(links).to_have_count(2)
-                expect(links.nth(1)).to_have_attribute("href", f"https://www.ncbi.nlm.nih.gov/books/{source}/")
+                expect(links.nth(1)).to_have_attribute(
+                    "href", f"https://uwnxt.nationalacademies.org/read/25303/chapter/{chapter}"
+                )
                 expect(links.nth(1)).to_have_attribute("target", "_blank")
                 expect(links.nth(1)).to_have_attribute("rel", "noopener noreferrer")
             else:
