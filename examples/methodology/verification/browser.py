@@ -86,6 +86,7 @@ def smoke(page, url, cards):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: outside.append(request.url) if not request.url.startswith(url) else None)
     page.goto(url + "#n04-3")
+    expect(page.locator("html")).to_have_attribute("data-theme", "camo")
     expect(page.locator("#permalink")).to_have_attribute("href", "#n04-3")
     expect(page.locator("#topics button:visible")).to_have_count(63)
     query = page.get_by_label("Запитання", exact=True)
@@ -123,6 +124,7 @@ def smoke(page, url, cards):
     query.press("Enter")
     expect(page.locator("#permalink")).to_have_attribute("href", "#n03-5")
     expect(page.locator("#evidence-state")).to_contain_text("Збіг за змістом")
+    expect(page.locator("#answer-title")).to_be_focused()
     for number in range(1, 8):
         key = f"n{number:02}"
         page.locator(f"#demo-route button[data-route={key}]").click()
@@ -164,6 +166,20 @@ def smoke(page, url, cards):
     expect(page.locator("#question-form")).to_be_visible()
     expect(open_present).to_be_focused()
     expect(page.locator("#permalink")).to_have_attribute("href", "#n06")
+    theme = page.get_by_role("button", name="Камуфляж")
+    expect(theme).to_have_attribute("aria-pressed", "true")
+    theme.focus()
+    page.keyboard.press("Space")
+    expect(theme).to_have_attribute("aria-pressed", "false")
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+    expect(page.locator("#answer-boundary")).to_be_visible()
+    expect(page.locator("#citations a").first).to_be_visible()
+    page.reload()
+    expect(theme).to_have_attribute("aria-pressed", "false")
+    expect(page.locator("#permalink")).to_have_attribute("href", "#n06")
+    theme.click()
+    expect(theme).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("html")).to_have_attribute("data-theme", "camo")
     if errors or outside:
         raise ValueError({"page_errors": errors, "unexpected_requests": outside})
     if not page.evaluate("document.documentElement.scrollWidth <= innerWidth"):
@@ -183,7 +199,7 @@ def main():
                                      ("offline", offline, 390)]:
                 page = browser.new_page(viewport={"width": width, "height": 940})
                 smoke(page, url, cards)
-                print(f"{mode}: 63/63 cards, abstention, filter/reset, history, keyboard presentation, no extra resource requests")
+                print(f"{mode}: 63/63 cards, abstention, filters, history, keyboard presentation and theme, no extra requests")
                 page.close()
             load_recovery(browser)
             browser.close()

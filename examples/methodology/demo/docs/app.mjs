@@ -10,6 +10,7 @@ const filter = get('topic-filter');
 const topicSearch = get('topic-search');
 const related = get('related');
 const announcement = get('announcement');
+const themeToggle = get('theme-toggle');
 const presentToggle = get('present-toggle');
 const stageControls = document.querySelector('.stage-controls');
 const presentPrev = get('present-prev');
@@ -31,6 +32,31 @@ const publisherCopies = new Map([6, 7, 8, 10].map(chapter => [
   `https://www.nationalacademies.org/read/25303/chapter/${chapter}`,
   `https://uwnxt.nationalacademies.org/read/25303/chapter/${chapter}`
 ]));
+
+const themeKey = 'korpus-methodology-theme';
+const root = document.documentElement;
+
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(theme === 'camo'));
+}
+
+try {
+  if (sessionStorage.getItem(themeKey) === 'light') applyTheme('light');
+} catch (error) {
+  if (error.name !== 'SecurityError') throw error;
+}
+
+themeToggle.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'camo' ? 'light' : 'camo';
+  applyTheme(theme);
+  try {
+    sessionStorage.setItem(themeKey, theme);
+  } catch (error) {
+    if (error.name !== 'SecurityError' && error.name !== 'QuotaExceededError') throw error;
+  }
+});
+themeToggle.disabled = false;
 
 function sourceLink(label, url) {
   const link = document.createElement('a');
@@ -139,7 +165,7 @@ try {
     button.type = 'button';
     button.textContent = label;
     button.dataset.route = id;
-    button.addEventListener('click', () => openCard(corpus.card(id)));
+    button.addEventListener('click', () => openCard(corpus.card(id), true));
     get('demo-route').append(button);
   }
   const updateTopics = () => {
@@ -171,7 +197,10 @@ try {
     const card = corpus.answer(question.value);
     updateUrl(card);
     show(card, noMatch, Boolean(card) && !corpus.isRegistered(question.value));
-    if (card) return;
+    if (card) {
+      get('answer-title').focus();
+      return;
+    }
     const alternatives = corpus.suggest(question.value);
     get('related-list').replaceChildren(...alternatives.map(candidate => {
       const item = document.createElement('li');
@@ -183,6 +212,7 @@ try {
       return item;
     }));
     related.hidden = !alternatives.length;
+    state.focus();
   });
 
   const fromLink = () => {
