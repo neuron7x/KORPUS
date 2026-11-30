@@ -2,8 +2,8 @@
   "schema": "korpus.source-manifest.v2",
   "kind": "source",
   "manifest_self_excluded": true,
-  "file_count": 2400,
-  "root_sha256": "0baaee5f2f2d376073f4ca57c6bf8b3d941cd4422c103b7eb5c4255fefbe930f",
+  "file_count": 2436,
+  "root_sha256": "1030e784be5b14c3a1dd0be5bd2c5ea0245473446941d22fab9e40f1cc4dd5bc",
   "files": [
     {
       "path": ".dockerignore",
@@ -93,6 +93,12 @@
       "path": ".github/workflows/hosted-evidence.yml",
       "bytes": 1495,
       "sha256": "c727cb38b9a4e055efffbac4f494f76821193116e013fd1648c42b56371991c6",
+      "mode": "0644"
+    },
+    {
+      "path": ".github/workflows/methodology-pages.yml",
+      "bytes": 3087,
+      "sha256": "f9e26ec459ff1a5c4c249a1bfe269f0e2032546cb895c01bfd40b3a6fa05ad45",
       "mode": "0644"
     },
     {
@@ -445,8 +451,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3262,
-      "sha256": "cda2fff7c7718fa06b3673f7886756da9820783b02f1b5639933ab92505014f4",
+      "bytes": 3488,
+      "sha256": "daad0ffd18c13f81063d7a22fb71dbc5bb9ff92a82fc114e89ce015370fe8b01",
       "mode": "0644"
     },
     {
@@ -1843,8 +1849,8 @@
     },
     {
       "path": "apps/api/src/korpus/application/provenance.py",
-      "bytes": 14293,
-      "sha256": "359925f6e1b688ef7182ef25a5fff07b5cbf099fc11c0261fdde998e101e7b24",
+      "bytes": 13331,
+      "sha256": "678e571bf97770820ff243b26ad27e83d0cdb2b6c16221dec02771adf6b38ce9",
       "mode": "0644"
     },
     {
@@ -5586,6 +5592,12 @@
       "mode": "0644"
     },
     {
+      "path": "apps/api/tests/test_postgres_approval_seal_boundary.py",
+      "bytes": 9136,
+      "sha256": "cbe3fec33681e6f1b154fe12c6cc29600001f7be3c692889dd7185fabb0fb363",
+      "mode": "0644"
+    },
+    {
       "path": "apps/api/tests/test_postgres_candidate_visibility_equivalence.py",
       "bytes": 10686,
       "sha256": "22df4ccb5313b33d5e73e1a392cbc4d84662dcb6d83cc86534304d429b0d5219",
@@ -5671,14 +5683,14 @@
     },
     {
       "path": "apps/api/tests/test_postgres_runner_execution.py",
-      "bytes": 11108,
-      "sha256": "84b725d4875a20a0c14425bc3a8f462cc71cc21a3b3122b8f0a2430b619dd68e",
+      "bytes": 11192,
+      "sha256": "acb19c7be55b18e62f16f21dbb7327796d276d3844e84a4ee7a29c59d33639e8",
       "mode": "0644"
     },
     {
       "path": "apps/api/tests/test_postgres_security_gate_contract.py",
-      "bytes": 8916,
-      "sha256": "5c0f868f6f03fb6a57e1995a159130d84f1a1a026d1d51e14c3bd17004660843",
+      "bytes": 8978,
+      "sha256": "7cb4fe535d9c627d049eb78d6de1ad248943df8a4f0015c306102fe9adfa9ec4",
       "mode": "0644"
     },
     {
@@ -6399,6 +6411,12 @@
       "path": "apps/api/tests/test_source_content_probe.py",
       "bytes": 4532,
       "sha256": "d82f5c54bd58efd6b628d4a5854d3fb91f8df1a9de5c881743935fc47a368bbf",
+      "mode": "0644"
+    },
+    {
+      "path": "apps/api/tests/test_source_digest_framing.py",
+      "bytes": 6327,
+      "sha256": "270180db5c9ca93a209f1875df77d4f8fc17da6c1f3459e994eec79612808185",
       "mode": "0644"
     },
     {
@@ -9043,8 +9061,8 @@
     },
     {
       "path": "config/operations/desired-state.json",
-      "bytes": 6586,
-      "sha256": "e5056697150d8045f258e03a84974a49e3cf172ec4c8cb4b08b2e1843ad3d064",
+      "bytes": 6760,
+      "sha256": "af13d2cdc16c4d5dfb116440051dbc7b7e8c6f630eb57dc7ae21f26aa02ccf4a",
       "mode": "0644"
     },
     {
@@ -9429,6 +9447,24 @@
       "path": "docs/agent_execution/PHASE_01_ACCEPTANCE_2026_11_21.md",
       "bytes": 25101,
       "sha256": "b84edda2465665e061a683b79273ce4c21645641b5bbeb43e69f454692e807ab",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/agent_execution/PHASE_02_03_ACCEPTANCE_MATRIX.md",
+      "bytes": 18015,
+      "sha256": "dd492296d4ca41f75c4a2ae3aec04c5abc8c130dd8a7063cc1d76cfb2cf44ce5",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/agent_execution/PHASE_08_SOURCE_IDENTITY_ACCEPTANCE_2026_11_21.json",
+      "bytes": 5622,
+      "sha256": "191e710ca2467128d1ecf9422756a209bc52c9d697b7c16dd980fcc2b03463e2",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/agent_execution/PHASE_08_SOURCE_IDENTITY_ACCEPTANCE_2026_11_21.md",
+      "bytes": 9135,
+      "sha256": "2e11c01965ac25bccc0eda391819af5a3669a429af00e759037eb9ed0b546ecb",
       "mode": "0644"
     },
     {
@@ -11055,6 +11091,186 @@
       "path": "evals/military/MILITARY_TEVV_PROTOCOL.md",
       "bytes": 1049,
       "sha256": "30d7b0ac42c61c7e08f53a29a9d5234522600de012c621d1f0b6992b8a338ab6",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/IMPORT_SHA256SUMS.txt",
+      "bytes": 265,
+      "sha256": "2e397f88a5669fe4cdc205e8c793e57f28f4b039ca51d87a13b007b28df0ff22",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/README.md",
+      "bytes": 2487,
+      "sha256": "1f0272430b5807133dfaf27ababa4373f7b0b28411bf41df0df5e56e01b3163e",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/SHA256SUMS.txt",
+      "bytes": 2357,
+      "sha256": "417ead258009a98b4af57aaf039a13530a0d3cbfa35153c7c32ec2a633fc2272",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/README.md",
+      "bytes": 1512,
+      "sha256": "751cdee3d041db4f930f8e17614f0e3841963e751fc661ac82a225e18993afdd",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/.nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/app.mjs",
+      "bytes": 9473,
+      "sha256": "1fdb26da1a73196e884c449f3b76b628b87504da2d21150a6d4c7ec4332e7a3b",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/corpus.mjs",
+      "bytes": 5928,
+      "sha256": "954ad3eb975401087de2bfb065f2b87a38a7abdb2603130fd437e09bb9d5ef25",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/data.json",
+      "bytes": 111150,
+      "sha256": "e64296048330230ec3aeeff3ec1d4bcd74fe38f52a9f743c9779a4f642a4e993",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/index.html",
+      "bytes": 4597,
+      "sha256": "00a54e318577ae5dbc760aa877be4c078a75efb07cd02475e6c5f1e618439abd",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/demo/docs/style.css",
+      "bytes": 7812,
+      "sha256": "d6c69733d20f9541dc543621c7c6386797e509456a08f5b4194db2de098c7c33",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/INTERFACE.md",
+      "bytes": 1359,
+      "sha256": "1237d183316d8e9546ad53fb90ae7aecddd62a3dad3bf34d20aa550765284e2c",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/README.md",
+      "bytes": 1105,
+      "sha256": "d40788ba560dc2866ad1aaee2d9b450443475085552b74c5a129e9bac2742d5f",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/base-public.json",
+      "bytes": 61145,
+      "sha256": "bbfef6ffbc3894e93d1fcd87c0ea61754ebed94411581e45222089d5de96beef",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/selection.json",
+      "bytes": 408,
+      "sha256": "ee2367c84aea0c43da821c8f42e7fdee80adb4ef10be792b8fe5fc46fefc1ed4",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/source-receipts-initial.json",
+      "bytes": 10774,
+      "sha256": "cfeddcf18b559742bd969f1ffd67f818c4a3be4679bc5622ab21374d351554c0",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/source-receipts.json",
+      "bytes": 11527,
+      "sha256": "e10af88112be0dbddcf3d2519dd67bff6c548898185ee61c026b6e0a4d3bae79",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/source_notes/worker-digests.json",
+      "bytes": 331,
+      "sha256": "9a811edd1a32c43807f2a661b23db1a1ad40710bd2d9243743992883a0432b7b",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/browser.py",
+      "bytes": 9458,
+      "sha256": "3c5eba33938a229b7c2715fb53fdbb4f549cd84ddf40ec0d700310d93362c27f",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/build.py",
+      "bytes": 3371,
+      "sha256": "974821e6bb2ec288a0b7c0d037e1418af76ac2bdbf0cc8c2d8790564aa7eb8f5",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/execution.txt",
+      "bytes": 1325,
+      "sha256": "5c7ad26d1a07a758a97f160c89aa5976b2891aae249b29209a3078525c5f9234",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/offline.py",
+      "bytes": 1906,
+      "sha256": "f97a7325292637af6897ceb7b690df6e347f1aa3bc374a62b52a8f73ee9df1af",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/release.py",
+      "bytes": 4387,
+      "sha256": "ee25db6deefd91bccea744cdf0e75f4ec5a51117c5312db28140eea64481b3d1",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/source_receipts.py",
+      "bytes": 1661,
+      "sha256": "4ae1cdfcf8e1547e09ee476732d266511614d27384342e21f9cdfb8b37551570",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/structural.py",
+      "bytes": 1017,
+      "sha256": "d8df250665b26c00484118509ed69065729594c7a4aa8de4f156de6c5305b297",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/verification/test.mjs",
+      "bytes": 3849,
+      "sha256": "69250783de32e2fcd1ee56eecc8e763913fa19250651070f1b6b0bc52de9d94a",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/workers/methodology.json",
+      "bytes": 10726,
+      "sha256": "d8888da753d0e907795d7b50f8b24a05d2a6470bbac3db89b908c32d5c373624",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/workers/metrics.json",
+      "bytes": 11629,
+      "sha256": "b5d53a93e662aeafcb9932109adffd18dd88b0031deb837b4f81208addaf9f88",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/workers/metrology.json",
+      "bytes": 8160,
+      "sha256": "9c359080c07fb78c94bb0945697702e24153f44923e03a42726d92983ffdf7aa",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/workers/stats.json",
+      "bytes": 15168,
+      "sha256": "eac46c25e1488cdd75c9dcbca5db7fc6b72195aab312e52f97589c7f129b1175",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/methodology/ПОКАЗ.md",
+      "bytes": 2534,
+      "sha256": "d662670f67349b5a80a353817b2535f37a129a88b95e2d82b5944554788ffd22",
       "mode": "0644"
     },
     {
@@ -13141,14 +13357,14 @@
     },
     {
       "path": "scripts/postgres_gate_case_contract.json",
-      "bytes": 10378,
-      "sha256": "364b08eceaa907f49226891d0d728d45e423b6131490c830753f579aad5c90ca",
+      "bytes": 11247,
+      "sha256": "a74ee277edde097ae503970e1e1cb41bd040e17913a464ba7a8d31bcd025046c",
       "mode": "0644"
     },
     {
       "path": "scripts/postgres_gate_nodes.py",
       "bytes": 4090,
-      "sha256": "7dafdb6ec8fd913dcb2cd4ac347581c0253ef8e3cc8a2c16817d41d8b116827f",
+      "sha256": "00169919ac69b093f99e9dc8e41be385e2a35efd4267abbe85e3610942d4f734",
       "mode": "0644"
     },
     {
@@ -13615,8 +13831,8 @@
     },
     {
       "path": "scripts/run_mutation_tests.py",
-      "bytes": 375196,
-      "sha256": "bd687b18705e8e483fcd6cacf77ca7f207900be44e8466f47bed70cf7e07b6c3",
+      "bytes": 376091,
+      "sha256": "cc85466ad49e54ed8f9512b6b63af57a07f84b2235d9efc472389e1b49b2283a",
       "mode": "0755"
     },
     {
@@ -13681,8 +13897,8 @@
     },
     {
       "path": "scripts/run_postgres_security_gate.py",
-      "bytes": 4319,
-      "sha256": "73ecb65853b446f80e0fcc3c11df1483b7e69ff41980847bda2253a8646ad408",
+      "bytes": 3925,
+      "sha256": "a14abb2ac92d1e55940adc064a116d811d509d7326da2b64bf652d72fa172a74",
       "mode": "0755"
     },
     {
