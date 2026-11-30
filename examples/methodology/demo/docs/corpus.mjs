@@ -114,9 +114,10 @@ function oneEdit(left, right) {
 const explicitQuestion = /^(?:будь ласка[, ]+)?(?:чи|що|як|чим|чого|чому|коли|скільки|де|навіщо|як\p{L}+|поясни|поясніть|скажи|скажіть|розкажи|розкажіть|підкажи|підкажіть)(?=[^\p{L}]|$)/u;
 
 function partsOfQuestion(key) {
-  const clauses = key.split(/[?!]+\s*(?=\S)|\s(?:і|й|та|а ще|а також)\s+(?=(?:чи|що|як|чим|чого|чому|коли|скільки|як[аеиі]|який)\s)/u);
+  const clauses = key.split(/[?!;]+\s*(?=\S)|\s(?:і|й|та|а ще|а також)\s+(?=(?:чи|що|як|чим|чого|чому|коли|скільки|як[аеиі]|який)\s)/u);
   return clauses.flatMap(clause => {
-    const sentences = clause.split(/[;…]+\s*(?=\S)|\.+(?=\s+\S|\p{L})\s*/u);
+    const sentences = clause.replace(/(^|[^\p{L}])(напр|прибл|див|пор|рис|табл)\.(?=\s)/gu, '$1$2')
+      .split(/…+\s*(?=\S)|\.+(?=\s+\S|[а-щьюяєіїґ])\s*/u);
     if (sentences.length === 1) return [clause];
     // A declarative preamble supplies context to the first explicit request.
     const first = sentences.findIndex(sentence => explicitQuestion.test(sentence) || requestsAnOutput(sentence));
@@ -125,17 +126,20 @@ function partsOfQuestion(key) {
   });
 }
 
-function competingTopics(parts, rank) {
+function competingMatches(parts, rank, identify) {
   const matches = parts.map(part => rank(part)[0])
     .filter(match => match && match.score >= 0.30 && match.exactAnchors > 0);
-  return new Set(matches.map(match => match.card.parent)).size > 1;
+  return new Set(matches.map(match => identify(match.card))).size > 1;
 }
 
 function conflictingInlineQuestions(key, rank) {
   // After a comma, a definition request is a stronger signal than a question word alone.
-  const parts = key.split(/:\s*(?=\p{L})|,\s*(?=що\s+(?:таке|означає|означають)\s)/u)
-    .filter(part => explicitQuestion.test(part));
-  return parts.length > 1 && competingTopics(parts, rank);
+  const [first, ...rest] = key.split(/:\s*(?=\p{L})|,\s*(?=що\s+(?:таке|означає|означають)\s)/u);
+  const followups = rest.filter(part => explicitQuestion.test(part));
+  if (!followups.length) return false;
+  // A heading counts as a separate request only if it could have been answered on its own.
+  if (!explicitQuestion.test(first) && !admissible(rank(first))) return false;
+  return competingMatches([first, ...followups], rank, card => card.id);
 }
 
 function requestsAnOutput(key) {
@@ -148,6 +152,14 @@ function quantities(text) {
     .replace(/\b(?:r\^?2|sha-?256)\b/gu, ' ')
     .match(/[+\-±]?\s*\p{N}+(?:[.,]\p{N}+)?(?:\s*[%‰])?/gu) ?? [])
     .map(number => number.replace(/\s+/gu, '').replace(',', '.')).join('|');
+}
+
+function admissible([best, next]) {
+  if (!best || best.exactAnchors < 2 || best.coverage < 0.42 || best.score < 0.43) return false;
+  const lead = best.score - (next?.score ?? 0.12);
+  const nearby = best.admissionSimilarity >= 0.52 && lead >= 0.12;
+  const separated = best.admissionSimilarity >= 0.24 && lead >= 0.275;
+  return nearby || separated;
 }
 
 function makeSearch(topics, profiles) {
@@ -263,7 +275,7 @@ export function prepareCorpus(data) {
     suggest(value) {
       const key = normalize(value);
       const parts = partsOfQuestion(key);
-      if ((parts.length > 1 && competingTopics(parts, rank)) || conflictingInlineQuestions(key, rank)) return [];
+      if ((parts.length > 1 && competingMatches(parts, rank, card => card.parent)) || conflictingInlineQuestions(key, rank)) return [];
       return rank(key).slice(0, 4).map(entry => entry.card);
     },
     answer(value) {
@@ -287,14 +299,10 @@ export function prepareCorpus(data) {
         return resolved[0] && resolved.every(card => card === resolved[0]) && rank(key)[0]?.card === resolved[0]
           ? resolved[0] : null;
       }
-      const [best, next] = rank(key);
+      const ranked = rank(key);
       // Admit a paraphrase only with two independent exact terms, sufficient
       // overlap with one verified formulation, and a clear lead over alternatives.
-      if (!best || best.exactAnchors < 2 || best.coverage < 0.42 || best.score < 0.43) return null;
-      const lead = best.score - (next?.score ?? 0.12);
-      const nearby = best.admissionSimilarity >= 0.52 && lead >= 0.12;
-      const separated = best.admissionSimilarity >= 0.24 && lead >= 0.275;
-      return nearby || separated ? best.card : null;
+      return admissible(ranked) ? ranked[0].card : null;
     },
     card: id => byId.get(id) ?? null
   };
