@@ -1,7 +1,7 @@
 {
   "schema": "korpus.desired-state.v1",
   "release": "v0.9.7",
-  "root_sha256": "773dd74a7f7e174e8af1a5969fa91253460bda955f551c37e80e963fbb437d8b",
+  "root_sha256": "de02e342446a0bc3d3fc1e3f602b6a3318e677b9bc8e454e5e91fa70d0677fa1",
   "records": [
     {
       "path": ".github/dependabot.yml",
@@ -47,6 +47,11 @@
       "path": ".github/workflows/gcp-production.yml",
       "sha256": "268587e13d704bcd50c2c85dfe711ea282fad936f4a1840f3312ad121a9b1dfa",
       "bytes": 26468
+    },
+    {
+      "path": ".github/workflows/methodology-pages.yml",
+      "sha256": "f9e26ec459ff1a5c4c249a1bfe269f0e2032546cb895c01bfd40b3a6fa05ad45",
+      "bytes": 3087
     },
     {
       "path": ".github/workflows/pec-production-evidence.yml",

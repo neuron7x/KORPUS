@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Навчальне демо КОРПУСа з питаннями про наукову методологію та посиланнями на першоджерела.">
+  <title>КОРПУС · Наукова методологія</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">До запитання</a>
+  <header class="masthead">
+    <a class="brand" href="./">КОРПУС</a>
+    <span class="masthead-label">Навчальне демо</span>
+    <button type="button" id="present-toggle" aria-pressed="false" disabled>Режим показу</button>
+  </header>
+  <main>
+    <div class="intro-block">
+      <h1>Наукова методологія</h1>
+    <p class="intro" id="scope">Вибірка, похибка, вимірювання та перевірка джерел. Відповіді з першоджерелами й межами застосування.</p>
+    </div>
+    <form id="question-form">
+      <label for="question">Запитання</label>
+      <div class="input-row">
+        <input id="question" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Наприклад, чому у вибірковій дисперсії n−1?" aria-describedby="question-help" required disabled>
+        <button type="submit" id="submit" disabled>Знайти відповідь</button>
+      </div>
+      <p id="question-help">Запитай своїми словами або обери тему нижче.</p>
+    </form>
+    <nav class="demo-route" aria-label="Маршрут показу">
+      <h2>Маршрут показу</h2>
+      <div id="demo-route"></div>
+      <div class="stage-controls" hidden>
+        <button type="button" id="present-prev">Назад</button>
+        <span id="present-step" aria-live="polite"></span>
+        <button type="button" id="present-next">Далі</button>
+        <span class="key-hint">← → · Esc для виходу</span>
+      </div>
+    </nav>
+    <div id="announcement" role="status" class="visually-hidden"></div>
+    <div class="workspace">
+      <section id="result" aria-labelledby="result-heading">
+        <h2 id="result-heading">Відповідь</h2>
+        <p id="result-state" tabindex="-1">Завантаження запитань… Поле стане доступним після завантаження.</p>
+        <section id="related" aria-labelledby="related-heading" hidden>
+          <h3 id="related-heading">Можливо, підходить одне з цих запитань</h3>
+          <ul id="related-list"></ul>
+        </section>
+        <article id="answer" hidden>
+          <header class="answer-header">
+            <span id="evidence-state"></span>
+            <a id="permalink">Посилання на відповідь</a>
+          </header>
+          <h3 id="answer-title" tabindex="-1"></h3>
+          <p id="answer-text"></p>
+          <div class="boundary"><h4>Межа застосування</h4><p id="answer-boundary"></p></div>
+          <h4>Першоджерела</h4>
+          <ul id="citations"></ul>
+        </article>
+      </section>
+      <aside aria-labelledby="topics-heading">
+        <h2 id="topics-heading">Покажчик запитань</h2>
+        <label for="topic-filter">Розділ</label>
+        <select id="topic-filter" disabled>
+          <option value="">Усі розділи</option>
+          <option value="statistics">Статистика</option>
+          <option value="metrology">Метрологія</option>
+          <option value="methodology">Відтворюваність і джерела</option>
+        </select>
+        <label for="topic-search">Фільтр за словами</label>
+        <input id="topic-search" type="search" autocomplete="off" disabled>
+        <div class="filter-status">
+          <p id="topic-count" aria-live="polite"></p>
+          <button type="button" id="reset-filters" hidden>Скинути</button>
+        </div>
+        <ul id="topics"></ul>
+      </aside>
+    </div>
+    <noscript>Для роботи демо потрібен JavaScript.</noscript>
+  </main>
+</body>
+</html>
