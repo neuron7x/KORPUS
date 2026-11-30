@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import sys
-from threading import Thread
+from threading import Event, Thread
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -16,6 +16,69 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def skip_to_question(page, target):
+    page.keyboard.press("Tab")
+    expect(page.get_by_role("link", name="До запитання")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(target).to_be_focused()
+
+
+def load_recovery(browser):
+    for response_status in (503, None):
+        requests = []
+        retry = Event()
+
+        class RecoveryHandler(QuietHandler):
+            def do_GET(self):
+                if self.path == "/data.json":
+                    requests.append(self.path)
+                    if not retry.is_set():
+                        if response_status is None:
+                            retry.wait(16)
+                            self.close_connection = True
+                        else:
+                            self.send_error(response_status)
+                        return
+                super().do_GET()
+
+        handler = partial(RecoveryHandler, directory=ROOT / "demo/docs")
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            page = browser.new_page()
+            try:
+                url = f"http://127.0.0.1:{server.server_port}/"
+                page.goto(url, wait_until="domcontentloaded")
+                status = page.locator("#result-state")
+                announcement = page.get_by_role("status")
+                query = page.get_by_label("Запитання", exact=True)
+                expect(query).to_be_disabled()
+                if response_status is None:
+                    expect(announcement).to_contain_text("Завантаження запитань")
+                    skip_to_question(page, status)
+                    expect(status).to_contain_text("Не вдалося завантажити запитання вчасно", timeout=12_000)
+                    expect(status).to_be_focused()
+                else:
+                    expect(status).to_contain_text("Демо тимчасово недоступне")
+                    skip_to_question(page, status)
+                expect(status).to_contain_text("Оновіть сторінку")
+                expect(announcement).to_have_text(status.inner_text())
+                expect(query).to_be_disabled()
+                expect(page.locator("#answer")).to_be_hidden()
+                expect(page.locator("#topics button")).to_have_count(0)
+                if requests != ["/data.json"]:
+                    raise ValueError(f"expected one data request, observed {requests!r}")
+
+                retry.set()
+                page.reload()
+                expect(query).to_be_enabled()
+                skip_to_question(page, query)
+            finally:
+                retry.set()
+                page.close()
+                server.shutdown()
+    print("HTTP load recovery: 503, 8 s deadline, keyboard focus, single request and manual reload")
+
+
 def smoke(page, url, cards):
     errors, outside = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -24,6 +87,7 @@ def smoke(page, url, cards):
     expect(page.locator("#permalink")).to_have_attribute("href", "#n04-3")
     expect(page.locator("#topics button:visible")).to_have_count(63)
     query = page.get_by_label("Запитання", exact=True)
+    skip_to_question(page, query)
     for card in cards:
         query.fill(card["question"])
         query.press("Enter")
@@ -33,7 +97,7 @@ def smoke(page, url, cards):
     query.fill(cards[0]["question"].ljust(240) + " сторонній текст")
     query.press("Enter")
     expect(page.locator("#answer")).to_be_hidden()
-    expect(page.locator("#result-state")).to_contain_text("немає підтвердженої відповіді")
+    expect(page.locator("#result-state")).to_contain_text("Точного збігу з перевіреним запитанням немає")
     query.fill("Детальніше про автокореляція")
     query.press("Enter")
     expect(page.locator("#related")).to_be_visible()
@@ -102,6 +166,7 @@ def main():
                 smoke(page, url, cards)
                 print(f"{mode}: 63/63 cards, abstention, filter/reset, history, keyboard presentation, no extra resource requests")
                 page.close()
+            load_recovery(browser)
             browser.close()
         finally:
             server.shutdown()

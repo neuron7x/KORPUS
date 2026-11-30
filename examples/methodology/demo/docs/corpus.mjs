@@ -39,11 +39,36 @@ function validCitation(citation) {
   }
 }
 
-const ignored = new Set(['чому', 'треба', 'можна', 'потрібно', 'відрізняється', 'означає', 'впливає', 'робити']);
+const stopWords = new Set([
+  'буде', 'бути', 'взагалі', 'відрізняється', 'відрізняються', 'впливає', 'дати',
+  'детальніше', 'загалом', 'значення', 'його', 'коли', 'може', 'можна', 'означає', 'один',
+  'перед', 'після', 'поясни', 'поясніть', 'потрібно', 'робити', 'розкажи',
+  'розкажіть', 'саме', 'таке', 'такий', 'такого', 'такої', 'треба', 'чому',
+  'яка', 'яке', 'який', 'яких', 'якщо'
+]);
+const shortTerms = new Set(['acf', 'si', 'r²', 'лаг']);
+const contextTerms = new Set(['дат', 'графік', 'кожн', 'лаг', 'одн', 'середн', 'таблиц']);
+const topicSynonyms = new Map([
+  ['acf', 'автокореляц'],
+  ['навчальн', 'тренуванн'],
+  ['train', 'тренуванн']
+]);
+
+function topicTerm(word) {
+  // Match common inflections for suggestions without changing exact answer keys.
+  if (/^[а-щьюяєіїґ']{5,}$/u.test(word)) {
+    return word.replace(/(?:іями|ією|ія|ію|ії|істю|ість|остей|ості|ами|ями|ого|ому|ої|ими|ий|ій|их|им|[аеєиіїоюяу])$/u, '');
+  }
+  return word;
+}
 
 function words(value) {
-  return [...new Set(normalize(value).split(/[^\p{L}\p{N}²]+/u)
-    .filter(word => word.length >= 4 && !ignored.has(word)))];
+  const tokens = normalize(value).match(/r\^2|[\p{L}\p{N}²]+(?:'[\p{L}]+)*/gu) ?? [];
+  const terms = tokens.map(token => token === 'r2' || token === 'r^2' ? 'r²' : token);
+  return new Set(terms
+    .filter(term => (shortTerms.has(term) || term.length >= 4 && /\p{L}/u.test(term)) && !stopWords.has(term))
+    .map(topicTerm)
+    .map(term => topicSynonyms.get(term) ?? term));
 }
 
 export function prepareCorpus(data) {
@@ -71,17 +96,24 @@ export function prepareCorpus(data) {
     require(byId.get(card.parent)?.category === card.category, 'Некоректний розділ');
   }
   const topics = ids.map(id => byId.get(id));
-  const catalogue = topics.map(card => ({
-    card, terms: new Set([card.question, card.title, ...card.aliases].flatMap(words))
-  }));
+  const documentFrequency = new Map();
+  const catalogue = topics.map(card => {
+    const terms = new Set([card.question, card.title, ...card.aliases].flatMap(value => [...words(value)]));
+    for (const term of terms) documentFrequency.set(term, (documentFrequency.get(term) ?? 0) + 1);
+    return { card, terms };
+  });
   return {
     topics,
     suggest(value) {
-      const query = words(value);
+      const query = [...words(value)];
       if (!query.length) return [];
-      return catalogue.map(({ card, terms }) => ({
-        card, score: query.filter(word => terms.has(word)).length
-      })).filter(entry => entry.score > 0)
+      return catalogue.map(({ card, terms }) => {
+        const matched = query.filter(term => terms.has(term));
+        const score = matched.some(term => !contextTerms.has(term))
+          ? matched.reduce((total, term) => total + 1 / documentFrequency.get(term), 0)
+          : 0;
+        return { card, score };
+      }).filter(entry => entry.score > 0)
         .sort((a, b) => b.score - a.score || a.card.id.localeCompare(b.card.id))
         .slice(0, 4).map(entry => entry.card);
     },

@@ -20,7 +20,7 @@ const route = [
   ['Часовий ряд', 'n04'], ['Одиниці', 'n05'], ['Повторення', 'n06'], ['Джерела', 'n07']
 ];
 const initial = 'Оберіть приклад або введіть своє запитання.';
-const noMatch = 'Для цього запитання в демо немає підтвердженої відповіді. Оберіть приклад зі списку.';
+const noMatch = 'Точного збігу з перевіреним запитанням немає. Оберіть запитання зі списку.';
 const noLink = 'За цим посиланням немає відповіді. Оберіть приклад зі списку.';
 const evidenceLabels = {
   SIX_PREDICATES_TRUE: 'Шість предикатів виконано',
@@ -88,11 +88,16 @@ function openCard(card, focusAnswer = false) {
 form.addEventListener('submit', event => event.preventDefault());
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault();
-  question.focus();
+  (question.disabled ? state : question).focus();
 });
 
 try {
-  const response = await fetch('./data.json', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  announcement.textContent = state.textContent;
+  const response = await fetch('./data.json', {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(8_000)
+  });
   if (!response.ok) throw new Error('Дані недоступні');
   const corpus = prepareCorpus(await response.json());
 
@@ -206,6 +211,9 @@ try {
   question.disabled = false;
   get('submit').disabled = false;
   fromLink();
-} catch {
-  show(null, 'Демо тимчасово недоступне. Оновіть сторінку, щоб повторити завантаження.');
+} catch (error) {
+  const failure = error?.name === 'TimeoutError'
+    ? 'Не вдалося завантажити запитання вчасно.'
+    : 'Демо тимчасово недоступне.';
+  show(null, `${failure} Оновіть сторінку, щоб повторити завантаження.`);
 }

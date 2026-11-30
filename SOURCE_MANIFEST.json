@@ -3,7 +3,7 @@
   "kind": "source",
   "manifest_self_excluded": true,
   "file_count": 2351,
-  "root_sha256": "434169a739a061620cedb6b40b03ac5be9b6e58f9b1c841b5abeaed9adb268f5",
+  "root_sha256": "42fd26b1e0862371c3b858d6b4af6d29e50a4da7dac8ebf4bbbb0e6a877036f8",
   "files": [
     {
       "path": ".dockerignore",
@@ -10874,7 +10874,7 @@
     {
       "path": "examples/methodology/SHA256SUMS.txt",
       "bytes": 2357,
-      "sha256": "7d383b52edf461558a945546a9e7ff0c78033cea90527c9034f4d9df0e77a66a",
+      "sha256": "9d01419fee4b3e76fcfaf103ba1ed2bd3f6c9661f215097f416a895a5b0b8f2e",
       "mode": "0644"
     },
     {
@@ -10891,14 +10891,14 @@
     },
     {
       "path": "examples/methodology/demo/docs/app.mjs",
-      "bytes": 8625,
-      "sha256": "725a2bbd2c86f85b594f6fc8b9dc35dd6ac34855329a293dce820ef63032aaa0",
+      "bytes": 8896,
+      "sha256": "0915b0ebe8e6e5b4b0abcb9851badb0c022a36ff4b6d57e363f9e99c95ae9f12",
       "mode": "0644"
     },
     {
       "path": "examples/methodology/demo/docs/corpus.mjs",
-      "bytes": 4141,
-      "sha256": "852f8a592ced510a669d12c33e185ed2bb3f3eb6c69a4f8a5d851b3554c07f43",
+      "bytes": 5928,
+      "sha256": "954ad3eb975401087de2bfb065f2b87a38a7abdb2603130fd437e09bb9d5ef25",
       "mode": "0644"
     },
     {
@@ -10909,8 +10909,8 @@
     },
     {
       "path": "examples/methodology/demo/docs/index.html",
-      "bytes": 4503,
-      "sha256": "64078328e5481b2f8bf2a9dd8f24ccea51728717d77f04942a2b2c2bb68e03e1",
+      "bytes": 4597,
+      "sha256": "00a54e318577ae5dbc760aa877be4c078a75efb07cd02475e6c5f1e618439abd",
       "mode": "0644"
     },
     {
@@ -10963,8 +10963,8 @@
     },
     {
       "path": "examples/methodology/verification/browser.py",
-      "bytes": 5533,
-      "sha256": "3676b1edd6ef0c0e3efebc6fea0aa77aa81f742b455ae7ea043ae13d3bba7f10",
+      "bytes": 8529,
+      "sha256": "9c22cae696febef5eb38a563c5b2754980f980cfa4c21ef1a8e0052909fdb43e",
       "mode": "0644"
     },
     {
@@ -10981,8 +10981,8 @@
     },
     {
       "path": "examples/methodology/verification/offline.py",
-      "bytes": 1856,
-      "sha256": "bddbc9125e8c1762df89428955fe862b6569ce4191eb4e58385ed00fb44affca",
+      "bytes": 1906,
+      "sha256": "f97a7325292637af6897ceb7b690df6e347f1aa3bc374a62b52a8f73ee9df1af",
       "mode": "0644"
     },
     {
@@ -11005,8 +11005,8 @@
     },
     {
       "path": "examples/methodology/verification/test.mjs",
-      "bytes": 2656,
-      "sha256": "88e0ec7852155b74f32bb86f31643c3ed1dec517a222576234c170518333bd4c",
+      "bytes": 3849,
+      "sha256": "69250783de32e2fcd1ee56eecc8e763913fa19250651070f1b6b0bc52de9d94a",
       "mode": "0644"
     },
     {
