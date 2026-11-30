@@ -271,6 +271,7 @@ a:hover { text-decoration-thickness: 0.14em; }
 .workspace > * { border: 1px solid var(--line); background: var(--surface); padding: clamp(0.8rem, 0.65rem + 1.2vw, 1.3rem); }
 .workspace h2 { margin: 0 0 0.85rem; font-size: 1.05rem; }
 #result { min-block-size: 9rem; }
+#answer-title, #result-state { scroll-margin-block: 0.9rem; }
 #result-state { margin: 0; color: var(--muted); line-height: 1.55; }
 #topic-filter, #topic-search { inline-size: 100%; margin-block-end: 0.7rem; }
 #topic-count { margin: 0.15rem 0 0.6rem; font-size: 0.85rem; color: var(--muted); }

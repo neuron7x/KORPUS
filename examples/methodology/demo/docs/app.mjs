@@ -119,11 +119,16 @@ function updateUrl(card) {
   if (url.href !== location.href) history.pushState(null, '', url);
 }
 
+function focusResult(target) {
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'nearest' });
+}
+
 function openCard(card, focusAnswer = false) {
   question.value = card.question;
   updateUrl(card);
   show(card);
-  if (focusAnswer) get('answer-title').focus();
+  if (focusAnswer) focusResult(get('answer-title'));
 }
 
 form.addEventListener('submit', event => event.preventDefault());
@@ -198,7 +203,7 @@ try {
     updateUrl(card);
     show(card, noMatch, Boolean(card) && !corpus.isRegistered(question.value));
     if (card) {
-      get('answer-title').focus();
+      focusResult(get('answer-title'));
       return;
     }
     const alternatives = corpus.suggest(question.value);
@@ -212,7 +217,7 @@ try {
       return item;
     }));
     related.hidden = !alternatives.length;
-    state.focus();
+    focusResult(state);
   });
 
   const fromLink = () => {

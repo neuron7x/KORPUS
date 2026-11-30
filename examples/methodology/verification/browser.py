@@ -125,6 +125,7 @@ def smoke(page, url, cards):
     expect(page.locator("#permalink")).to_have_attribute("href", "#n03-5")
     expect(page.locator("#evidence-state")).to_contain_text("Збіг за змістом")
     expect(page.locator("#answer-title")).to_be_focused()
+    expect(page.locator("#answer-title")).to_be_in_viewport(ratio=0.95)
     for number in range(1, 8):
         key = f"n{number:02}"
         page.locator(f"#demo-route button[data-route={key}]").click()
