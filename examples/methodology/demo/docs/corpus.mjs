@@ -111,8 +111,31 @@ function oneEdit(left, right) {
     left.slice(offset + 2) === right.slice(offset + 2);
 }
 
+const explicitQuestion = /^(?:будь ласка[, ]+)?(?:чи|що|як|чим|чого|чому|коли|скільки|де|навіщо|як\p{L}+|поясни|поясніть|скажи|скажіть|розкажи|розкажіть|підкажи|підкажіть)(?=[^\p{L}]|$)/u;
+
 function partsOfQuestion(key) {
-  return key.split(/[?!]\s*(?=\S)|\s(?:і|й|та|а ще|а також)\s+(?=(?:чи|що|як|чим|чого|чому|коли|скільки|як[аеиі]|який)\s)/u);
+  const clauses = key.split(/[?!]+\s*(?=\S)|\s(?:і|й|та|а ще|а також)\s+(?=(?:чи|що|як|чим|чого|чому|коли|скільки|як[аеиі]|який)\s)/u);
+  return clauses.flatMap(clause => {
+    const sentences = clause.split(/[;…]+\s*(?=\S)|\.+(?=\s+\S|\p{L})\s*/u);
+    if (sentences.length === 1) return [clause];
+    // A declarative preamble supplies context to the first explicit request.
+    const first = sentences.findIndex(sentence => explicitQuestion.test(sentence) || requestsAnOutput(sentence));
+    if (first === -1 || first === sentences.length - 1) return [clause];
+    return [sentences.slice(0, first + 1).join(' '), ...sentences.slice(first + 1)];
+  });
+}
+
+function competingTopics(parts, rank) {
+  const matches = parts.map(part => rank(part)[0])
+    .filter(match => match && match.score >= 0.30 && match.exactAnchors > 0);
+  return new Set(matches.map(match => match.card.parent)).size > 1;
+}
+
+function conflictingInlineQuestions(key, rank) {
+  // After a comma, a definition request is a stronger signal than a question word alone.
+  const parts = key.split(/:\s*(?=\p{L})|,\s*(?=що\s+(?:таке|означає|означають)\s)/u)
+    .filter(part => explicitQuestion.test(part));
+  return parts.length > 1 && competingTopics(parts, rank);
 }
 
 function requestsAnOutput(key) {
@@ -240,11 +263,7 @@ export function prepareCorpus(data) {
     suggest(value) {
       const key = normalize(value);
       const parts = partsOfQuestion(key);
-      if (parts.length > 1) {
-        const topicsByClause = parts.map(part => rank(part)[0])
-          .filter(match => match && match.score >= 0.30 && match.exactAnchors > 0);
-        if (new Set(topicsByClause.map(match => match.card.parent)).size > 1) return [];
-      }
+      if ((parts.length > 1 && competingTopics(parts, rank)) || conflictingInlineQuestions(key, rank)) return [];
       return rank(key).slice(0, 4).map(entry => entry.card);
     },
     answer(value) {
@@ -252,6 +271,7 @@ export function prepareCorpus(data) {
       const exact = byQuery.get(key);
       if (exact) return exact;
       if (!key || !profiles.size) return null;
+      if (conflictingInlineQuestions(key, rank)) return null;
       const clauses = partsOfQuestion(key);
       if (clauses.length > 1) {
         const resolved = clauses.map(clause => {

@@ -110,6 +110,22 @@ test('each part of a combined question must resolve to one sourced card', () => 
   assert.equal(corpus.answer(card.question + ' Назви сьогоднішнє значення ACF для Києва.'), null);
 });
 
+test('punctuation between questions cannot hide a second topic', () => {
+  const first = 'Чому середнє з тренування дає від’ємний R²';
+  const next = 'що таке автокореляція?';
+  assert.equal(corpus.answer(first)?.id, 'n03-5');
+  for (const separator of ['; ', '. ', '.', '… ', ': ', ', ']) {
+    const combined = first + separator + next;
+    assert.equal(corpus.answer(combined), null, combined);
+    assert.deepEqual(corpus.suggest(combined), [], combined);
+  }
+  const contextual = 'У формі залишили відповіді тільки охочі. Чи коректно вказувати звичну похибку опитування для всієї громади?';
+  assert.equal(corpus.answer(contextual)?.id, 'n01-6');
+  const version = 'Що повертає R² у scikit-learn 1.8 для сталої цілі з вимкненою підстановкою скінченних значень?';
+  assert.equal(corpus.answer(version)?.id, 'n03');
+  assert.equal(corpus.suggest(version)[0]?.id, 'n03');
+});
+
 test('replays labeled retrieval cases without silently promoting suggestions', context => {
   const rows = readFileSync(new URL('./retrieval-benchmarks.jsonl', import.meta.url), 'utf8').trimEnd()
     .split('\n').map(line => JSON.parse(line));
