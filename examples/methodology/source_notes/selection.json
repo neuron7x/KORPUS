@@ -1,0 +1,8 @@
+{
+  "parent_public_zip_sha256": "00074e2f54c696f60f488ec8d647365c37cfaa9b2ab1801d4d7e7e6456b0769d",
+  "parent_public_data_sha256": "bbfef6ffbc3894e93d1fcd87c0ea61754ebed94411581e45222089d5de96beef",
+  "topics": ["n01", "n02", "n03", "n04", "n05", "n06", "n07"],
+  "new_per_topic": 4,
+  "scope": "Civilian data literacy for a military audience; civilian and synthetic examples",
+  "canonical_admissions": 0
+}
