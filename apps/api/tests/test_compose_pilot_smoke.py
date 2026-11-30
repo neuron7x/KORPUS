@@ -358,6 +358,7 @@ def test_start_failure_cleans_only_own_project(
 ) -> None:
     smoke = prepared_smoke(workspace)
     monkeypatch.setattr(smoke, "preflight", lambda: None)
+    monkeypatch.setattr(smoke, "freeze_source", lambda _directory: None)
     monkeypatch.setattr(smoke, "prepare", lambda: None)
     monkeypatch.setattr(runner, "check_port", lambda: None)
     calls: list[list[str]] = []
@@ -417,6 +418,8 @@ def test_start_preserves_readiness_with_disabled_worker_http_probe(
 
     def compose(arguments: list[str], timeout: int = 30) -> str:
         if arguments[0] == "up":
+            assert "--no-build" in arguments and "--build" not in arguments
+            assert arguments[arguments.index("--pull") + 1] == "never"
             if "--wait" in arguments and "worker" in arguments:
                 raise SmokeFailure("worker has no healthcheck configured")
             started.append(arguments[-1])
@@ -439,6 +442,7 @@ def test_existing_project_is_never_adopted_or_torn_down(
 ) -> None:
     smoke = runner.ComposeSmoke(workspace.source, 600, 5)
     monkeypatch.setattr(smoke, "preflight", lambda: None)
+    monkeypatch.setattr(smoke, "freeze_source", lambda _directory: None)
     monkeypatch.setattr(smoke, "resources", lambda: {"containers": ["preexisting"]})
     calls: list[list[str]] = []
 
@@ -463,8 +467,17 @@ def test_incomplete_cleanup_changes_pass_to_fail_and_preserves_state(
     smoke = prepared_smoke(workspace)
     smoke.started = True
     smoke.report["status"] = "PASS"
-    for name in ("preflight", "prepare", "start", "inspect_runtime", "acceptance"):
+    for name in (
+        "preflight",
+        "prepare",
+        "start",
+        "inspect_images",
+        "inspect_runtime",
+        "acceptance",
+    ):
         monkeypatch.setattr(smoke, name, lambda: None)
+    monkeypatch.setattr(smoke, "freeze_source", lambda _directory: None)
+    monkeypatch.setattr(smoke, "verify_provenance", lambda _initial: None)
 
     def failed_down(arguments: list[str], timeout: int = 30) -> str:
         raise SmokeFailure("synthetic cleanup failure")
