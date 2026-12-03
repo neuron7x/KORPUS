@@ -4,7 +4,7 @@ import hashlib
 from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import date
-from typing import cast
+from typing import Any, cast
 
 from korpus.application.answer_adjudication import AxisVerdict, adjudicate, presentation
 from korpus.application.answer_analysis import (
@@ -62,6 +62,12 @@ from korpus.application.risk import (
     RiskThresholds,
     classify_query_risk,
     risk_adjusted_thresholds,
+)
+from korpus.application.semantic_witness import (
+    SEMANTIC_LIMITATION,
+    SEMANTIC_PRESENTATION,
+    SemanticWitnessPolicy,
+    witness_sentences,
 )
 from korpus.domain.models import (
     AccessTier,
@@ -128,8 +134,11 @@ class ExtractiveAnswerService:
         answer_composer: AnswerComposer | None = None,
         egress_policy: ModelEgressPolicy | None = None,
         predictive_controller: PredictiveEvidenceController | None = None,
+        semantic_witness: tuple[SemanticWitnessPolicy, Any] | None = None,
     ) -> None:
         self.repository = repository
+        #: (поріг, семантичне джерело). Absent or disabled, refusals stay refusals.
+        self.semantic_witness = semantic_witness
         self.retriever = retriever
         self.policy_engine = policy_engine
         self.answer_policy = answer_policy
@@ -234,6 +243,10 @@ class ExtractiveAnswerService:
             self._audit(identity, query, answer, [], [], risk, plan=plan, pec_trace=pec_trace)
             return answer
 
+        if not self.answer_policy.eligible(retrieved, risk, query.text):
+            witnessed = self._witness_answer(identity, query, release_id, corpora, risk, retrieved)
+            if witnessed is not None:
+                return witnessed
         gated, eligible = apply_retrieval_gate(
             self,
             identity=identity,
@@ -292,6 +305,9 @@ class ExtractiveAnswerService:
         if unmet:
             answer = self._obligation_refusal(unmet, release_id, retrieval_score, query_coverage)
         elif not claims or not coverage_admits(query_coverage, thresholds.minimum_query_coverage):
+            witnessed = self._witness_answer(identity, query, release_id, corpora, risk, retrieved)
+            if witnessed is not None:
+                return witnessed
             answer = self._abstain(
                 release_id,
                 "claim_support_gate_failed",
@@ -560,6 +576,101 @@ class ExtractiveAnswerService:
             if len(claims) >= self.answer_policy.max_claims:
                 break
         return claims, citations, covered_tokens
+
+    def _witness_answer(
+        self,
+        identity: Identity,
+        query: QueryRequest,
+        release_id: str,
+        corpora: frozenset[str],
+        risk: QueryRisk,
+        retrieved: list[RetrievedEvidence],
+    ) -> Answer | None:
+        """Відповідь свідка за змістом після лексичної відмови, або None (відмова лишається).
+
+        Власний семантичний пошук, а не `retrieved`: гібридне ранжування ставить клас
+        авторитету вище за бал і обрізає список, тож уривок, знайдений лише за змістом,
+        міг не дожити до цього місця.
+        """
+        if self.semantic_witness is None or not self.semantic_witness[0].enabled:
+            return None
+        policy, source = self.semantic_witness
+        if risk is QueryRisk.OPERATIONAL:
+            return None
+        hits = source.search(identity, query.text, corpora, query.as_of, 8)
+        scores = {str(span_id): score for span_id, score in hits}
+        rows = self.repository.get_retrievable_spans_by_ids(
+            identity, corpora, query.as_of, [span_id for span_id, _ in hits]
+        )
+        candidates = [
+            RetrievedEvidence(
+                span=span,
+                document=document,
+                version=version,
+                score=scores[str(span.id)],
+                query_coverage=0.0,
+                semantic_score=scores[str(span.id)],
+            )
+            for span, document, version in rows
+            if str(span.id) in scores
+        ]
+        chosen = witness_sentences(query.text, candidates, source.provider, policy)
+        if not chosen:
+            return None
+        claims = [
+            Claim(
+                text=one.text,
+                evidence_span_ids=(one.evidence.span.id,),
+                support_state=SupportState.EXTRACTIVE,
+                support_score=extractive_support(one.text, one.evidence.span.text),
+                query_coverage=0.0,
+            )
+            for one in chosen
+        ]
+        citations = [
+            Citation(
+                document_id=one.evidence.document.id,
+                version_id=one.evidence.version.id,
+                span_id=one.evidence.span.id,
+                title=one.evidence.document.canonical_title,
+                revision=one.evidence.version.revision,
+                page=one.evidence.span.page,
+                section=one.evidence.span.section,
+                quote=one.text,
+                quote_start=one.start,
+                quote_end=one.end,
+                quote_hash=hashlib.sha256(one.text.encode("utf-8")).hexdigest(),
+                span_hash=one.evidence.span.text_hash,
+                source_uri=one.evidence.version.source_uri,
+                source_hash=one.evidence.version.source_hash,
+                quote_starts_mid_sentence=starts_mid_sentence(one.text),
+                presentation=SEMANTIC_PRESENTATION,
+                adjudication_reason=f"косинус змісту {one.score:.3f}",
+            )
+            for one in chosen
+        ]
+        eligible = [one.evidence for one in chosen]
+        if self._unsourced_quotes(eligible, citations):
+            return None
+        answer = Answer(
+            status=AnswerStatus.ANSWERED,
+            text="\n\n".join(claim.text for claim in claims),
+            claims=claims,
+            citations=citations,
+            retrieval_score=max(one.score for one in chosen),
+            evidence_coverage=1.0,
+            query_coverage=0.0,
+            decision_reason="semantic_witness_passed",
+            calibration_id=self.answer_policy.calibration_id,
+            limitations=[
+                SEMANTIC_LIMITATION,
+                "Відповідь екстрактивна: система не додає фактів"
+                " поза точними цитованими реченнями.",
+            ],
+            corpus_release=release_id,
+        )
+        self._audit(identity, query, answer, retrieved, eligible, risk)
+        return answer
 
     @staticmethod
     def _candidates(text: str, query_tokens: frozenset[str]) -> list[SentenceCandidate]:
