@@ -529,6 +529,14 @@ for (const action of document.querySelectorAll(".quick-action[data-template]")) 
   });
 }
 
+for (const example of document.querySelectorAll(".example-question[data-question]")) {
+  example.addEventListener("click", () => {
+    query.value = example.dataset.question ?? "";
+    resizeComposer();
+    $("query-form").requestSubmit();
+  });
+}
+
 query.addEventListener("input", resizeComposer);
 query.addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
