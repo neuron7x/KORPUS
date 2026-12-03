@@ -25,6 +25,7 @@ from korpus.application.question_labels import (
     normalize_question as _normal,
 )
 from korpus.application.retrieval_math import tokenize
+from korpus.domain.colloquial import names_subject
 
 _WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+|\.\d+)*", re.UNICODE)
 _PROPERTY = re.compile(r"^(?:який|яка|яке|які|якого|якої|яких|what|which)\s+", re.IGNORECASE)
@@ -82,7 +83,11 @@ class Obligation:
             return bool(needle) and any(
                 words[index : index + len(needle)] == needle for index in range(len(words))
             )
-        return self.tokens <= (frozenset(tokenize(text)) | context)
+        missing = self.tokens - (frozenset(tokenize(text)) | context)
+        if not missing:
+            return True
+        words = tuple(word.group().casefold() for word in _WORD.finditer(text))
+        return all(names_subject(token, words) for token in missing)
 
 
 @dataclass(frozen=True)

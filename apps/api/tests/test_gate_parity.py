@@ -3314,3 +3314,16 @@ def test_the_cold_start_probe_records_how_cold_it_actually_was() -> None:
     source = (ROOT / "scripts/load_probe.py").read_text(encoding="utf-8")
     assert "service_ages_seconds" in source
     assert "def service_ages(" in source
+
+
+def test_the_importer_honours_the_schema_mode_like_the_api() -> None:
+    """Under `schema_mode=migrations` the runtime role owns no table.
+
+    The importer called `repository.initialize()` with the default `create_schema=True`
+    and so issued DDL as `korpus_app`; on the migrated pilot PostgreSQL that raised
+    InsufficientPrivilege before the first document. The API (`main.py`) and
+    `korpus init-db` (`cli.py`) already gate schema creation on the mode.
+    """
+    source = (ROOT / "scripts/import_corpus.py").read_text(encoding="utf-8")
+    assert 'repository.initialize(create_schema=settings.schema_mode == "auto")' in source
+    assert "repository.initialize()" not in source

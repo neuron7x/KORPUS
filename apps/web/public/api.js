@@ -130,6 +130,11 @@ export async function call(path, {method = "GET", body, form} = {}) {
   return response.json();
 }
 
+export async function loginAvailable(returnTo) {
+  const probe = await fetch(loginUrl(returnTo), {redirect: "manual"}).catch(() => null);
+  return probe?.status !== 404;
+}
+
 export function loginUrl(returnTo) {
   return `${apiUrl()}/v1/auth/login?return_to=${encodeURIComponent(returnTo)}`;
 }

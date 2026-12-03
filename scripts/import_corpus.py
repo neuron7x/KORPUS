@@ -261,7 +261,11 @@ def main() -> int:
     settings = get_settings()
     policy = PolicyEngine()
     repository = create_repository(settings, policy)
-    repository.initialize()
+    # The API and `korpus init-db` create schema only in `schema_mode=auto`. Under
+    # `migrations` the runtime role is least-privilege and owns no table, so the DDL
+    # in create_all/_initialize_search_index failed with InsufficientPrivilege
+    # ("must be owner of table evidence_spans") before a single file was read.
+    repository.initialize(create_schema=settings.schema_mode == "auto")
     service = build_ingestion_service(
         repository,
         create_object_store(settings),

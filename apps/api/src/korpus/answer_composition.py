@@ -13,6 +13,7 @@ from korpus.application.policy import PolicyEngine
 from korpus.application.ports import Repository
 from korpus.application.query_plan import QueryPlanner
 from korpus.application.retrieval import BM25Parameters, HybridLexicalRetriever, RetrievalWeights
+from korpus.application.semantic_witness import SemanticWitnessPolicy
 from korpus.config import Settings
 from korpus.model_composition import build_answer_composer, build_query_planner
 from korpus.pec_composition import build_predictive_controller
@@ -89,4 +90,16 @@ def build_answer_service(
         ),
         egress_policy=build_egress_policy(settings),
         predictive_controller=build_predictive_controller(settings),
+        semantic_witness=(
+            (
+                SemanticWitnessPolicy(
+                    settings.semantic_witness_span_score,
+                    settings.semantic_witness_sentence_score,
+                    claim_floor=settings.semantic_witness_claim_floor,
+                ),
+                semantic_source,
+            )
+            if semantic_source is not None
+            else None
+        ),
     )

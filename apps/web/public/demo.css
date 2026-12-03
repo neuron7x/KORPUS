@@ -1,0 +1,70 @@
+/* Демо-вигляд (#163). Підключає лише демо-сервер (scripts/serve.mjs за KORPUS_DEMO_*):
+   одна колонка, один шрифт, питання → дослівна відповідь → джерело. Службові плашки,
+   коди рішень, маршрут перевірки й навігація приховані; дані відповіді не змінено. */
+
+:root { --mono: var(--font); }
+* { letter-spacing: normal !important; }
+
+/* шум */
+.skip-link, .brand-sub, .header-actions > :not(#logout), #logout, .scan,
+.left-rail, .chat-topline, #evidence-trace, #mobile-nav,
+.verdict-code, .claim .chip, .claim .note, .decision-field,
+.primary-evidence > h3, .citation-index, .citation-body > h3, .citation blockquote,
+.limits-heading, .limits, .composer-foot > span, .composer-hint,
+.empty-symbol, .quick-actions:not(.example-questions) { display: none !important; }
+
+/* шапка */
+.topbar { justify-content: center; background: var(--bg); backdrop-filter: none; }
+.brand, .pixel-wordmark, .pixel-wordmark .ltr { color: var(--text) !important; }
+.pixel-wordmark { font: 600 1rem/1 var(--font); letter-spacing: .32em !important; }
+.pixel-wordmark .ltr { animation: none !important; text-shadow: none !important; }
+
+/* одна колонка */
+.product-shell { display: block !important; }
+.chat-stage { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 10rem; }
+#ask-section { max-width: 46rem; margin-inline: auto; }
+
+/* порожній екран */
+.empty-chat { text-align: left; padding-top: 3rem; }
+.empty-chat h2 { font: 600 1.6rem/1.25 var(--font); margin: 0 0 .5rem; }
+.empty-chat p { color: var(--muted); margin: 0 0 1.5rem; }
+.example-questions { gap: 0 !important; border-top: 1px solid var(--line, #262b27); }
+.example-questions .example-question {
+  border: 0; border-bottom: 1px solid var(--line, #262b27); border-radius: 0;
+  background: none; padding: .9rem 0 !important; font: 400 1rem/1.4 var(--font);
+  color: var(--text); text-align: left;
+}
+.example-questions .example-question:hover { color: var(--accent); }
+
+/* відповідь */
+.turn { padding: 1.5rem 0; border-bottom: 1px solid var(--line, #262b27); }
+.turn-question { font: 600 1.15rem/1.4 var(--font); margin: 0 0 1rem; }
+.turn-mark, .verdict-mark { display: none; }
+.verdict { margin: 0 0 .75rem; }
+.verdict h2 { font: 500 .8rem/1 var(--font); text-transform: none; color: var(--muted); }
+.claim { border: 0 !important; padding: 0 !important; margin: 0 0 1.25rem; }
+.claim-text { white-space: normal !important; font: 400 1.05rem/1.6 var(--font); margin: 0 0 .4rem; }
+.claim .meta { display: block; }
+.claim-source { font: 400 .85rem/1.4 var(--font); color: var(--muted); }
+
+/* логотип без рамки-кутиків */
+.pixel-wordmark::before, .pixel-wordmark::after { display: none !important; }
+
+/* поле запиту: одна рамка, кнопка праворуч у тому ж рядку */
+.composer { display: flex; align-items: flex-end; gap: .5rem; box-shadow: none; background: var(--bg); }
+.composer textarea { flex: 1; }
+#query:focus, #query:focus-visible { outline: none; }
+.composer:focus-within { border-color: var(--muted); }
+.composer-foot { padding: 0 0 .2rem; }
+.claim .meta { line-height: 1.4; }
+.pixel-wordmark .ltr::before, .pixel-wordmark .ltr::after { display: none !important; }
+
+/* докази за потреби: розділ документа, відбиток і кнопка повного фрагмента; деталі згорнуті */
+.primary-evidence { margin: .25rem 0 0; }
+.citation { display: block; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 0 .5rem; box-shadow: none !important; }
+.citation .meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font: 400 .8rem/1.4 var(--font); color: var(--muted); margin: 0 0 .35rem; }
+.citation-open { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important;
+  font: 500 .85rem/1.4 var(--font) !important; color: var(--accent) !important; text-decoration: underline; text-underline-offset: 3px; }
+.answer-meta, .decision-field { border: 0 !important; background: none !important; padding: 0 !important; margin: .5rem 0 0 !important; }
+.answer-meta > summary, .decision-field > summary { font: 400 .8rem/1.4 var(--font) !important; color: var(--muted); cursor: pointer; text-transform: none; }
+.decision-field > summary * { font: inherit !important; color: inherit !important; text-transform: none !important; }

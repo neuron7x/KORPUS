@@ -1,5 +1,5 @@
 import {
-  ApiRefusal, NetworkError, call, clearBearerToken, describeError, escapeHtml, loginUrl, setBearerToken,
+  ApiRefusal, NetworkError, call, clearBearerToken, describeError, escapeHtml, loginAvailable, loginUrl, setBearerToken,
 } from "./api.js";
 import {CHAT_STATE, createChatMachine, replayServerOutcome} from "./chat_fsm.js";
 import {askIn} from "./conversations.js";
@@ -205,8 +205,13 @@ $("check-auth")?.addEventListener("click", async () => {
   }
 });
 
-$("login")?.addEventListener("click", () => {
-  window.location.assign(loginUrl(window.location.pathname));
+$("login")?.addEventListener("click", async () => {
+  const target = loginUrl(window.location.pathname);
+  if (!(await loginAvailable(window.location.pathname))) {
+    document.querySelector(".token-access").open = true;
+    return;
+  }
+  window.location.assign(target);
 });
 
 $("logout")?.addEventListener("click", async () => {
@@ -314,6 +319,7 @@ const CLAIM_VERDICT = {
   supported: "ПІДТВЕРДЖЕНО",
   tangential: "ДОТИЧНО",
   contested: "СПІРНО",
+  semantic: "ЗА ЗМІСТОМ",
 };
 
 // Твердження нарізно: кожне зі своїм присудом і своїм джерелом.
@@ -335,7 +341,7 @@ function claimBlocks(answer) {
     const verdict = cited?.presentation ?? "supported";
     const reason = cited?.adjudication_reason ?? "";
     return `<section class="claim ${escapeHtml(verdict)}">`
-      + `<p class="claim-text">${escapeHtml(claim.text ?? "").replaceAll("\n", "<br>")}</p>`
+      + `<p class="claim-text">${escapeHtml(claim.text ?? "")}</p>`
       + `<p class="meta"><span class="chip">${escapeHtml(CLAIM_VERDICT[verdict] ?? verdict)}</span>`
       + `<span class="claim-source">${escapeHtml(cited?.title ?? "джерело не назване")}</span></p>`
       + (reason ? `<p class="note">${escapeHtml(reason)}</p>` : "")
@@ -527,6 +533,14 @@ for (const action of document.querySelectorAll(".quick-action[data-template]")) 
   });
 }
 
+for (const example of document.querySelectorAll(".example-question[data-question]")) {
+  example.addEventListener("click", () => {
+    query.value = example.dataset.question ?? "";
+    resizeComposer();
+    $("query-form").requestSubmit();
+  });
+}
+
 query.addEventListener("input", resizeComposer);
 query.addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
@@ -621,6 +635,9 @@ const conversationsPanel = $("conversations");
 if (conversationsPanel) conversationsPanel.open = false;
 
 wireCorpus({corpus: $("corpus"), body: $("corpus-body")});
+
+const fragmentToken = new URLSearchParams(window.location.hash.slice(1)).get("t");
+if (fragmentToken) setBearerToken(fragmentToken);
 
 loadIdentity()
   .then(async () => {
