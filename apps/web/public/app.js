@@ -314,7 +314,6 @@ const CLAIM_VERDICT = {
   supported: "ПІДТВЕРДЖЕНО",
   tangential: "ДОТИЧНО",
   contested: "СПІРНО",
-  // Свідок за змістом: цитата дослівна, але знайдена близькістю змісту, не збігом слів.
   semantic: "ЗА ЗМІСТОМ",
 };
 
@@ -632,8 +631,6 @@ if (conversationsPanel) conversationsPanel.open = false;
 
 wireCorpus({corpus: $("corpus"), body: $("corpus-body")});
 
-// Демо-посилання для телефону: читацький токен у фрагменті (#t=…). Фрагмент не йде на
-// сервер і лишається в адресі, тож перезавантаження сторінки не губить вхід.
 const fragmentToken = new URLSearchParams(window.location.hash.slice(1)).get("t");
 if (fragmentToken) setBearerToken(fragmentToken);
 
