@@ -1,5 +1,5 @@
 import {
-  ApiRefusal, NetworkError, call, clearBearerToken, describeError, escapeHtml, loginUrl, setBearerToken,
+  ApiRefusal, NetworkError, call, clearBearerToken, describeError, escapeHtml, loginAvailable, loginUrl, setBearerToken,
 } from "./api.js";
 import {CHAT_STATE, createChatMachine, replayServerOutcome} from "./chat_fsm.js";
 import {askIn} from "./conversations.js";
@@ -205,8 +205,13 @@ $("check-auth")?.addEventListener("click", async () => {
   }
 });
 
-$("login")?.addEventListener("click", () => {
-  window.location.assign(loginUrl(window.location.pathname));
+$("login")?.addEventListener("click", async () => {
+  const target = loginUrl(window.location.pathname);
+  if (!(await loginAvailable(window.location.pathname))) {
+    document.querySelector(".token-access").open = true;
+    return;
+  }
+  window.location.assign(target);
 });
 
 $("logout")?.addEventListener("click", async () => {

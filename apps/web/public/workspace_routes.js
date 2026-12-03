@@ -183,13 +183,13 @@ export function createWorkspaceRouter({view, nav, chatNodes, isAuthenticated, ge
   async function render(pathname = window.location.pathname) {
     const epoch = ++renderEpoch;
     let route = resolveRoute(pathname);
-    if (pathname === "/" && route?.path === "/chat") window.history.replaceState({}, "", "/chat");
+    if (pathname === "/" && route?.path === "/chat") window.history.replaceState({}, "", "/chat" + window.location.hash);
     const authenticated = Boolean(isAuthenticated?.());
     const bootstrap = getBootstrap?.() ?? null;
     const access = routeAccess(route, authenticated, bootstrap);
     if (!access.allowed) {
       const destination = access.redirect;
-      if (window.location.pathname !== destination) window.history.replaceState({}, "", destination);
+      if (window.location.pathname !== destination) window.history.replaceState({}, "", destination + window.location.hash);
       route = resolveRoute(destination);
     }
     current = route;
@@ -256,8 +256,9 @@ export function createWorkspaceRouter({view, nav, chatNodes, isAuthenticated, ge
   function navigate(path, {replace = false} = {}) {
     const route = resolveRoute(path);
     const target = route?.path ?? "/access-denied";
-    if (replace) window.history.replaceState({}, "", target);
-    else window.history.pushState({}, "", target);
+    const url = target + window.location.hash;
+    if (replace) window.history.replaceState({}, "", url);
+    else window.history.pushState({}, "", url);
     return render(target);
   }
 
