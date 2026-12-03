@@ -26,6 +26,7 @@ from typing import Any, Protocol
 
 from korpus.application.evidence import segment_sentences
 from korpus.application.evidence_admission import structurally_admissible
+from korpus.application.retrieval import AUTHORITY_PRIOR
 from korpus.domain.models import RetrievedEvidence
 
 SEMANTIC_PRESENTATION = "semantic"
@@ -100,14 +101,19 @@ def witness_sentences(
     retrieved: list[RetrievedEvidence],
     embedder: SentenceEmbedder,
     policy: SemanticWitnessPolicy,
+    min_authority: float = 0.0,
 ) -> list[WitnessSentence]:
+    """`min_authority` — та сама стеля класу джерела, що й у лексичного шляху для ризику
+    питання (`risk_adjusted_thresholds`): оперативне питання цитує лише офіційне."""
     if not policy.enabled:
         return []
     spans = sorted(
         (
             item
             for item in retrieved
-            if structurally_admissible(item) and item.semantic_score >= policy.min_span_score
+            if structurally_admissible(item)
+            and AUTHORITY_PRIOR[item.version.authority] >= min_authority
+            and item.semantic_score >= policy.min_span_score
         ),
         key=lambda item: (-item.semantic_score, str(item.span.id)),
     )[: policy.max_spans]

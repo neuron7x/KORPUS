@@ -115,3 +115,11 @@ def test_number_table_with_words_is_layout_but_specs_are_prose() -> None:
     assert is_layout(table)
     spec = "Апаратура на борту БпЛА «Ланцет» дозволяє працювати в діапазоні 1900 – 2700 МГц."
     assert not is_layout(spec)
+
+
+def test_operational_risk_cites_only_official_sources() -> None:
+    analytical = _evidence(ANSWER, 0.99, authority=AuthorityClass.ANALYTICAL)
+    official = _evidence(ANSWER, 0.99)
+    assert witness_sentences("q", [analytical], FakeEmbedder(), POLICY, 0.74) == []
+    assert witness_sentences("q", [official], FakeEmbedder(), POLICY, 0.74)
+    assert witness_sentences("q", [analytical], FakeEmbedder(), POLICY, 0.0)

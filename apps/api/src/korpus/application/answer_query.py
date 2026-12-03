@@ -313,6 +313,9 @@ class ExtractiveAnswerService:
         retrieval_score = max((item.score for item in eligible), default=0.0)
         unmet = unmet_answer_obligations(query.text, claims, citations, eligible)
         if unmet:
+            witnessed = self._witness_answer(identity, query, release_id, corpora, risk, retrieved)
+            if witnessed is not None:
+                return witnessed
             answer = self._obligation_refusal(unmet, release_id, retrieval_score, query_coverage)
         elif not claims or not coverage_admits(query_coverage, thresholds.minimum_query_coverage):
             witnessed = self._witness_answer(identity, query, release_id, corpora, risk, retrieved)
@@ -605,8 +608,12 @@ class ExtractiveAnswerService:
         if self.semantic_witness is None or not self.semantic_witness[0].enabled:
             return None
         policy, source = self.semantic_witness
-        if risk is QueryRisk.OPERATIONAL:
-            return None
+        min_authority = risk_adjusted_thresholds(
+            risk,
+            minimum_score=self.answer_policy.minimum_score,
+            minimum_query_coverage=self.answer_policy.minimum_query_coverage,
+            minimum_support_score=self.answer_policy.minimum_support_score,
+        ).minimum_authority
         hits = source.search(identity, query.text, corpora, query.as_of, 8)
         scores = {str(span_id): score for span_id, score in hits}
         rows = self.repository.get_retrievable_spans_by_ids(
@@ -624,7 +631,7 @@ class ExtractiveAnswerService:
             for span, document, version in rows
             if str(span.id) in scores
         ]
-        chosen = witness_sentences(query.text, candidates, source.provider, policy)
+        chosen = witness_sentences(query.text, candidates, source.provider, policy, min_authority)
         if not chosen:
             return None
         claims = [
