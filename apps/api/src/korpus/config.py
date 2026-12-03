@@ -237,6 +237,7 @@ class Settings(BaseSettings):
     #: 0 вимикає; вмикається лише разом із семантичним пошуком.
     semantic_witness_span_score: float = Field(default=0.0, ge=0, le=1)
     semantic_witness_sentence_score: float = Field(default=0.0, ge=0, le=1)
+    semantic_witness_claim_floor: float = Field(default=0.0, ge=0, le=1)
     embedding_endpoint: str | None = None
     embedding_model_id: str | None = None
     embedding_dimensions: int = Field(default=768, ge=8, le=4000)

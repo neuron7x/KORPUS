@@ -98,3 +98,11 @@ def test_layout_is_not_prose() -> None:
     assert not is_prose("41,1 26,7 402 15,0 33,3 12,8 44,4 19,9 ")
     assert not is_prose("Коротко.")
     assert is_prose(ANSWER)
+
+
+def test_claim_floor_drops_word_matches_far_in_meaning() -> None:
+    from korpus.application.semantic_witness import relevant_mask
+
+    texts = [ANSWER, OTHER]
+    assert relevant_mask("q", texts, FakeEmbedder(), 0.85) == [True, False]
+    assert relevant_mask("q", texts, FakeEmbedder(), 0.0) == [True, True]

@@ -67,6 +67,7 @@ from korpus.application.semantic_witness import (
     SEMANTIC_LIMITATION,
     SEMANTIC_PRESENTATION,
     SemanticWitnessPolicy,
+    relevant_mask,
     witness_sentences,
 )
 from korpus.domain.models import (
@@ -269,6 +270,15 @@ class ExtractiveAnswerService:
         claims, citations, covered_tokens = self._extract(
             eligible, query_tokens, thresholds, query.text
         )
+        if self.semantic_witness is not None and self.semantic_witness[0].claim_floor > 0:
+            keep = relevant_mask(
+                query.text,
+                [claim.text for claim in claims],
+                self.semantic_witness[1].provider,
+                self.semantic_witness[0].claim_floor,
+            )
+            claims = [claim for claim, kept in zip(claims, keep, strict=True) if kept]
+            citations = [cite for cite, kept in zip(citations, keep, strict=True) if kept]
 
         unsourced = self._unsourced_quotes(eligible, citations)
         if unsourced:

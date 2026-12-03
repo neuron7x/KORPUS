@@ -95,6 +95,7 @@ def build_answer_service(
                 SemanticWitnessPolicy(
                     settings.semantic_witness_span_score,
                     settings.semantic_witness_sentence_score,
+                    claim_floor=settings.semantic_witness_claim_floor,
                 ),
                 semantic_source,
             )

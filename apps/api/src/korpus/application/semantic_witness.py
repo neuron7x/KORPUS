@@ -52,6 +52,9 @@ class SemanticWitnessPolicy:
     min_sentence_score: float
     max_spans: int = 2
     max_claims: int = 2
+    #: Підлога змісту для речень ЛЕКСИЧНОГО шляху: збіг слів без близькості змісту
+    #: («борщ» → норми харчування) — не відповідь. 0 вимикає.
+    claim_floor: float = 0.0
 
     @property
     def enabled(self) -> bool:
@@ -131,3 +134,13 @@ def witness_sentences(
 def embedder_of(semantic_source: Any | None) -> SentenceEmbedder | None:
     provider = getattr(semantic_source, "provider", None)
     return provider if provider is not None and hasattr(provider, "embed_many") else None
+
+
+def relevant_mask(
+    question: str, texts: list[str], embedder: SentenceEmbedder, floor: float
+) -> list[bool]:
+    """Які речення лексичної відповіді близькі до питання за змістом (усі, якщо floor=0)."""
+    if floor <= 0 or not texts:
+        return [True] * len(texts)
+    query_vector = embedder.embed(question)
+    return [_cosine(query_vector, vector) >= floor for vector in embedder.embed_many(texts)]
