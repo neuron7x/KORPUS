@@ -106,3 +106,12 @@ def test_claim_floor_drops_word_matches_far_in_meaning() -> None:
     texts = [ANSWER, OTHER]
     assert relevant_mask("q", texts, FakeEmbedder(), 0.85) == [True, False]
     assert relevant_mask("q", texts, FakeEmbedder(), 0.0) == [True, True]
+
+
+def test_number_table_with_words_is_layout_but_specs_are_prose() -> None:
+    from korpus.application.semantic_witness import is_layout
+
+    table = "41,1 26,7 402 Каша вівсяна і овочеве рагу (по 150 і 150) 4,9 12,8 36,4 271 Кисіль (180) 0,2 39,6 147"
+    assert is_layout(table)
+    spec = "Апаратура на борту БпЛА «Ланцет» дозволяє працювати в діапазоні 1900 – 2700 МГц."
+    assert not is_layout(spec)

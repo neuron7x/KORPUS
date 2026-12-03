@@ -76,7 +76,12 @@ def is_layout(sentence: str) -> bool:
     if len(lines) >= 2 and sum(bool(_TOC_LINE.search(line)) for line in lines) * 2 >= len(lines):
         return True
     compact = sentence.replace(" ", "").replace("\n", "")
-    return bool(compact) and sum(char.isalpha() for char in sentence) < 0.6 * len(compact)
+    if not compact:
+        return False
+    digits = sum(char.isdigit() for char in compact)
+    return digits >= 0.25 * len(compact) or sum(char.isalpha() for char in compact) < 0.6 * len(
+        compact
+    )
 
 
 def is_prose(sentence: str) -> bool:
