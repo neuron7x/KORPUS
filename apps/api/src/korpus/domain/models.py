@@ -10,6 +10,8 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from korpus.domain.colloquial import canonicalize
+
 CORPUS_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 ROLE_PATTERN = re.compile(r"^[a-z][a-z0-9:_-]{0,63}$")
 
@@ -366,7 +368,7 @@ class QueryRequest(BaseModel):
         value = unicodedata.normalize("NFC", value.strip())
         if any(char == "\x00" for char in value):
             raise ValueError("query contains NUL")
-        return value
+        return canonicalize(value)
 
     @field_validator("corpus_ids")
     @classmethod
