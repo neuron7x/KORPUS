@@ -8,8 +8,9 @@
 /* шум */
 .skip-link, .brand-sub, .header-actions > :not(#logout), #logout, .scan,
 .left-rail, .chat-topline, #evidence-trace, #mobile-nav,
-.verdict-code, .claim .chip, .claim .note, .answer-meta, .decision-field,
-.primary-evidence, .limits-heading, .limits, .composer-foot > span, .composer-hint,
+.verdict-code, .claim .chip, .claim .note, .decision-field,
+.primary-evidence > h3, .citation-index, .citation-body > h3, .citation blockquote,
+.limits-heading, .limits, .composer-foot > span, .composer-hint,
 .empty-symbol, .quick-actions:not(.example-questions) { display: none !important; }
 
 /* шапка */
@@ -57,3 +58,13 @@
 .composer-foot { padding: 0 0 .2rem; }
 .claim .meta { line-height: 1.4; }
 .pixel-wordmark .ltr::before, .pixel-wordmark .ltr::after { display: none !important; }
+
+/* докази за потреби: розділ документа, відбиток і кнопка повного фрагмента; деталі згорнуті */
+.primary-evidence { margin: .25rem 0 0; }
+.citation { display: block; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 0 .5rem; box-shadow: none !important; }
+.citation .meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font: 400 .8rem/1.4 var(--font); color: var(--muted); margin: 0 0 .35rem; }
+.citation-open { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important;
+  font: 500 .85rem/1.4 var(--font) !important; color: var(--accent) !important; text-decoration: underline; text-underline-offset: 3px; }
+.answer-meta, .decision-field { border: 0 !important; background: none !important; padding: 0 !important; margin: .5rem 0 0 !important; }
+.answer-meta > summary, .decision-field > summary { font: 400 .8rem/1.4 var(--font) !important; color: var(--muted); cursor: pointer; text-transform: none; }
+.decision-field > summary * { font: inherit !important; color: inherit !important; text-transform: none !important; }
