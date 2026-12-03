@@ -67,17 +67,20 @@ class WitnessSentence:
     score: float
 
 
+def is_layout(sentence: str) -> bool:
+    """Верстка, а не речення: рядки змісту з номерами сторінок або таблиця цифр."""
+    lines = [line for line in sentence.splitlines() if line.strip()]
+    if len(lines) >= 2 and sum(bool(_TOC_LINE.search(line)) for line in lines) * 2 >= len(lines):
+        return True
+    compact = sentence.replace(" ", "").replace("\n", "")
+    return bool(compact) and sum(char.isalpha() for char in sentence) < 0.6 * len(compact)
+
+
 def is_prose(sentence: str) -> bool:
     """Речення документа, а не верстка: зміст, таблиця цифр, титул."""
     if not MIN_SENTENCE_CHARS <= len(sentence) <= MAX_SENTENCE_CHARS:
         return False
-    lines = [line for line in sentence.splitlines() if line.strip()]
-    if len(lines) >= 2 and sum(bool(_TOC_LINE.search(line)) for line in lines) * 2 >= len(lines):
-        return False
-    letters = sum(char.isalpha() for char in sentence)
-    if letters < 0.6 * len(sentence.replace(" ", "").replace("\n", "")):
-        return False
-    return len(_WORD.findall(sentence)) >= 6
+    return not is_layout(sentence) and len(_WORD.findall(sentence)) >= 6
 
 
 def _cosine(left: list[float], right: list[float]) -> float:

@@ -12,6 +12,7 @@ from korpus.application.evidence import starts_mid_sentence
 from korpus.application.evidence_admission import coverage_admits
 from korpus.application.question_obligations import QuestionObligations
 from korpus.application.risk import RiskThresholds
+from korpus.application.semantic_witness import is_layout
 from korpus.domain.models import RetrievedEvidence
 
 MAX_QUOTE_CHARS = 1600
@@ -133,6 +134,7 @@ def candidate_offers(
             for candidate in candidates(item.span.text, effective)
             if len(candidate.text) <= MAX_QUOTE_CHARS
             and not contains_control_injection(candidate.text)
+            and not is_layout(candidate.text)
             and not obligations.missing_subjects(candidate.text, declared)
             and (not obligations.facets or obligations.facet_hits(candidate.text, declared))
         ]
