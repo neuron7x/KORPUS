@@ -123,3 +123,13 @@ def test_operational_risk_cites_only_official_sources() -> None:
     assert witness_sentences("q", [analytical], FakeEmbedder(), POLICY, 0.74) == []
     assert witness_sentences("q", [official], FakeEmbedder(), POLICY, 0.74)
     assert witness_sentences("q", [analytical], FakeEmbedder(), POLICY, 0.0)
+
+
+def test_table_rows_split_into_lines_are_layout() -> None:
+    from korpus.application.semantic_witness import is_layout
+
+    rows = "Галети з борошна пшеничного\n50/50\n50\n150\nГотова перша страва (борщ)\n500\n500\nКава\n2/0\n2"
+    assert is_layout(rows)
+    assert not is_layout(
+        "Оператор зобов'язаний:\nзнати керівництво з льотної експлуатації;\nвміти готувати БпЛА."
+    )

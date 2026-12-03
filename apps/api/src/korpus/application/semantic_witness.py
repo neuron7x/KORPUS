@@ -38,6 +38,8 @@ MIN_SENTENCE_CHARS = 40
 MAX_SENTENCE_CHARS = 900
 _WORD = re.compile(r"[^\W\d_]{2,}", re.UNICODE)
 #: Рядок змісту: текст, потім крапки/пробіли й номер сторінки в кінці рядка.
+#: Рядок таблиці, що несе лише число: «50», «50/50», «0,3», «1050».
+_NUMBER_LINE = re.compile(r"^\s*[\d.,/–-]+\s*$")
 _TOC_LINE = re.compile(r"[\s.·…_-]{2,}\d{1,4}\s*$")
 
 
@@ -75,6 +77,8 @@ def is_layout(sentence: str) -> bool:
     """Верстка, а не речення: рядки змісту з номерами сторінок або таблиця цифр."""
     lines = [line for line in sentence.splitlines() if line.strip()]
     if len(lines) >= 2 and sum(bool(_TOC_LINE.search(line)) for line in lines) * 2 >= len(lines):
+        return True
+    if len(lines) >= 4 and sum(bool(_NUMBER_LINE.match(line)) for line in lines) * 3 >= len(lines):
         return True
     compact = sentence.replace(" ", "").replace("\n", "")
     if not compact:

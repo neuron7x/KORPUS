@@ -16,12 +16,16 @@
 // traffic.
 
 import { createServer, request as httpRequest } from "node:http";
+import { timingSafeEqual } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
 const root = normalize(join(process.cwd(), process.argv[2] ?? "public"));
 const apiOrigin = new URL(process.env.KORPUS_API_ORIGIN ?? "http://127.0.0.1:8000");
 const port = Number(process.env.KORPUS_WEB_PORT ?? 3000);
+const DEMO_INVITE = process.env.KORPUS_DEMO_INVITE_CODE && process.env.KORPUS_DEMO_TOKEN_FILE
+  ? {code: process.env.KORPUS_DEMO_INVITE_CODE, tokenFile: process.env.KORPUS_DEMO_TOKEN_FILE}
+  : null;
 const mime = {".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json",".webmanifest":"application/manifest+json"};
 
 //: Mirrors `location /api/` in apps/web/nginx.conf: the prefix is stripped, so
@@ -89,6 +93,19 @@ createServer(async (request, response) => {
     if (raw.startsWith(API_PREFIX)) {
       proxy(request, response, raw);
       return;
+    }
+    // Демо-запрошення (#163): /t/<код> -> /#t=<свіжий читацький токен з файла>. Код і файл
+    // лише з оточення; без них маршрут не існує. Код порівнюється сталим часом.
+    if (DEMO_INVITE && raw.startsWith("/t/")) {
+      const given = Buffer.from(raw.slice(3));
+      const expected = Buffer.from(DEMO_INVITE.code);
+      if (given.length === expected.length && timingSafeEqual(given, expected)) {
+        const token = (await readFile(DEMO_INVITE.tokenFile, "utf8")).trim();
+        response.writeHead(302, {Location: `/#t=${token}`, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"});
+        response.end();
+        return;
+      }
+      response.writeHead(404); response.end("not found"); return;
     }
     let path = normalize(join(root, raw === "/" ? "index.html" : raw));
     if (!path.startsWith(root)) throw new Error("path traversal");
