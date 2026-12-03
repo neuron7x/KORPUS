@@ -759,3 +759,5 @@ html{font-size:16px}body{line-height:1.6}
 /* Приклади запитань демо (#163): стовпчиком, повний текст питання. */
 .example-questions{display:flex;flex-direction:column;gap:.45rem;margin-top:.6rem;text-align:left;}
 .example-questions .example-question{width:100%;justify-content:flex-start;white-space:normal;line-height:1.35;padding:.6rem .8rem;}
+
+.claim-text{white-space:pre-line;}

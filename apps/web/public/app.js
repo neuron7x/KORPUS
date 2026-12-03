@@ -341,7 +341,7 @@ function claimBlocks(answer) {
     const verdict = cited?.presentation ?? "supported";
     const reason = cited?.adjudication_reason ?? "";
     return `<section class="claim ${escapeHtml(verdict)}">`
-      + `<p class="claim-text">${escapeHtml(claim.text ?? "").replaceAll("\n", "<br>")}</p>`
+      + `<p class="claim-text">${escapeHtml(claim.text ?? "")}</p>`
       + `<p class="meta"><span class="chip">${escapeHtml(CLAIM_VERDICT[verdict] ?? verdict)}</span>`
       + `<span class="claim-source">${escapeHtml(cited?.title ?? "джерело не назване")}</span></p>`
       + (reason ? `<p class="note">${escapeHtml(reason)}</p>` : "")

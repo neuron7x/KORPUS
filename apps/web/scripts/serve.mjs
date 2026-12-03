@@ -111,7 +111,12 @@ createServer(async (request, response) => {
     if (!path.startsWith(root)) throw new Error("path traversal");
     try { if ((await stat(path)).isDirectory()) path = join(path,"index.html"); } catch { path = join(root,"index.html"); }
     response.writeHead(200,{"Content-Type":mime[extname(path)] ?? "application/octet-stream","Cache-Control":"no-store"});
-    response.end(await readFile(path));
+    let body = await readFile(path);
+    // Демо-вигляд лише на демо-сервері: основний інтерфейс без KORPUS_DEMO_* не змінюється.
+    if (DEMO_INVITE && path.endsWith("index.html")) {
+      body = body.toString("utf8").replace("</head>", '<link rel="stylesheet" href="/demo.css"></head>');
+    }
+    response.end(body);
   } catch { response.writeHead(404); response.end("not found"); }
 }).listen(port, BIND_HOST, () => {
   console.log(`KORPUS web http://127.0.0.1:${port}`);
